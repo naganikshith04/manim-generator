@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-03-18T18:25:29.335098",
+  "requested_count": 5,
+  "problems_selected": 5,
+  "scripts_approved": 5,
+  "videos_rendered": 0,
+  "failed": [
+    {
+      "problem_id": "algebra_001",
+      "stage": "render",
+      "error": "Rendering failed"
+    },
+    {
+      "problem_id": "logic_001",
+      "stage": "render",
+      "error": "Rendering failed"
+    },
+    {
+      "problem_id": "prob_002",
+      "stage": "render",
+      "error": "Rendering failed"
+    },
+    {
+      "problem_id": "num_001",
+      "stage": "render",
+      "error": "Rendering failed"
+    },
+    {
+      "problem_id": "geo_003",
+      "stage": "render",
+      "error": "Rendering failed"
+    }
+  ],
+  "supervision_stats": [
+    {
+      "problem_id": "algebra_001",
+      "quality_score": 80,
+      "grade": "B",
+      "attempts": 1,
+      "success": true
+    },
+    {
+      "problem_id": "logic_001",
+      "quality_score": 95,
+      "grade": "A",
+      "attempts": 2,
+      "success": true
+    },
+    {
+      "problem_id": "prob_002",
+      "quality_score": 100,
+      "grade": "A",
+      "attempts": 1,
+      "success": true
+    },
+    {
+      "problem_id": "num_001",
+      "quality_score": 85,
+      "grade": "B",
+      "attempts": 1,
+      "success": true
+    },
+    {
+      "problem_id": "geo_003",
+      "quality_score": 90,
+      "grade": "A",
+      "attempts": 2,
+      "success": true
+    }
+  ],
+  "total_attempts": 7,
+  "duration_seconds": 208.366441
+}

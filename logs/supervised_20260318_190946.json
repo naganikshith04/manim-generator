@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-03-18T19:02:39.983145",
+  "requested_count": 2,
+  "problems_selected": 2,
+  "scripts_approved": 2,
+  "videos_rendered": 2,
+  "failed": [],
+  "supervision_stats": [
+    {
+      "problem_id": "prob_001",
+      "quality_score": 85,
+      "grade": "B",
+      "attempts": 1,
+      "success": true
+    },
+    {
+      "problem_id": "num_002",
+      "quality_score": 100,
+      "grade": "A",
+      "attempts": 2,
+      "success": true
+    }
+  ],
+  "total_attempts": 3,
+  "duration_seconds": 426.052979
+}

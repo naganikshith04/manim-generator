@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-03-18T20:16:24.614894",
+  "requested_count": 5,
+  "problems_selected": 5,
+  "scripts_approved": 5,
+  "videos_rendered": 5,
+  "failed": [],
+  "supervision_stats": [
+    {
+      "problem_id": "prob_002",
+      "quality_score": 95,
+      "grade": "A",
+      "attempts": 1,
+      "success": true
+    },
+    {
+      "problem_id": "combinatorics_001",
+      "quality_score": 95,
+      "grade": "A",
+      "attempts": 1,
+      "success": true
+    },
+    {
+      "problem_id": "geo_002",
+      "quality_score": 95,
+      "grade": "A",
+      "attempts": 1,
+      "success": true
+    },
+    {
+      "problem_id": "logic_001",
+      "quality_score": 100,
+      "grade": "A",
+      "attempts": 1,
+      "success": true
+    },
+    {
+      "problem_id": "num_001",
+      "quality_score": 85,
+      "grade": "B",
+      "attempts": 1,
+      "success": true
+    }
+  ],
+  "total_attempts": 5,
+  "duration_seconds": 570.334622
+}
