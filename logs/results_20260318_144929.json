@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-03-18T14:48:02.164784",
+  "requested_count": 2,
+  "problems_selected": 2,
+  "audio_generated": 0,
+  "scripts_generated": 2,
+  "videos_rendered": 0,
+  "videos_uploaded": 0,
+  "failed": [
+    {
+      "problem_id": "num_002",
+      "stage": "render",
+      "error": "Rendering failed"
+    },
+    {
+      "problem_id": "geo_002",
+      "stage": "render",
+      "error": "Rendering failed"
+    }
+  ],
+  "successful": [],
+  "duration_seconds": 87.256501
+}

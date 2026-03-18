@@ -1,0 +1,190 @@
+[
+  {
+    "id": "geo_001",
+    "category": "geometry",
+    "difficulty": "easy",
+    "title": "Square Inside a Circle",
+    "hook": "Can you find the area of this shaded region in 10 seconds?",
+    "problem_statement": "A square with side length 4 is inscribed in a circle. What is the area of the shaded region between the circle and the square?",
+    "visual_description": "Show a circle with a square inside it, the corners touching the circle. Shade the region between them.",
+    "solution_steps": [
+      "First, find the diagonal of the square using the Pythagorean theorem",
+      "The diagonal equals 4√2, which is also the diameter of the circle",
+      "Calculate the circle's area: π × (2√2)² = 8π",
+      "Calculate the square's area: 4² = 16",
+      "Subtract to get the shaded area: 8π - 16 ≈ 9.13 square units"
+    ],
+    "answer": "8π - 16 ≈ 9.13 square units",
+    "narration_script": "Imagine a square perfectly inscribed in a circle. The square has side length 4. What's the area between them? Here's the trick: the diagonal of the square equals the circle's diameter. Using the Pythagorean theorem, that's 4 root 2. So the circle's area is 8 pi. The square's area is 16. Subtract them, and you get 8 pi minus 16, which is about 9.13 square units!",
+    "tags": ["geometry", "circle", "square", "area", "pythagorean"]
+  },
+  {
+    "id": "prob_001",
+    "category": "probability",
+    "difficulty": "medium",
+    "title": "The Monty Hall Problem",
+    "hook": "Should you switch doors? This counterintuitive answer will surprise you!",
+    "problem_statement": "You're on a game show with 3 doors. Behind one is a car, behind the others are goats. You pick door 1. The host, who knows what's behind each door, opens door 3 revealing a goat. Should you switch to door 2?",
+    "visual_description": "Show 3 doors, contestant picks one, host reveals goat behind another, then show probability tree.",
+    "solution_steps": [
+      "When you first pick, you have 1/3 chance of choosing the car",
+      "That means there's a 2/3 chance the car is behind one of the other doors",
+      "When the host reveals a goat, he doesn't change this probability",
+      "The 2/3 probability is now concentrated on the remaining door",
+      "Therefore, switching gives you 2/3 chance of winning!"
+    ],
+    "answer": "Yes! Switching doubles your chances from 1/3 to 2/3",
+    "narration_script": "Three doors. One car. Two goats. You pick door one. The host reveals a goat behind door three. Should you switch? Your intuition says it doesn't matter, but math says otherwise! When you first picked, you had only a one in three chance. That means there's a two in three chance the car is behind another door. When the host reveals a goat, that two-thirds probability concentrates on door two. So switching doubles your chances! Always switch!",
+    "tags": ["probability", "monty hall", "counterintuitive", "game theory"]
+  },
+  {
+    "id": "num_001",
+    "category": "number_theory",
+    "difficulty": "easy",
+    "title": "The Missing Number Trick",
+    "hook": "How can you find a missing number instantly? Watch this mental math trick!",
+    "problem_statement": "The numbers 1 through 100 are written down, but one number is erased. How can you instantly find which number is missing?",
+    "visual_description": "Show numbers 1-100 appearing, then one disappears. Show the formula approach.",
+    "solution_steps": [
+      "The sum of numbers from 1 to 100 is (n × (n+1)) / 2",
+      "That equals (100 × 101) / 2 = 5050",
+      "Add up all the numbers you can see",
+      "Subtract from 5050",
+      "The difference is your missing number!"
+    ],
+    "answer": "Use formula: 5050 - (sum of visible numbers)",
+    "narration_script": "Numbers one through one hundred, but one is missing. How do you find it instantly? Here's the secret: the sum of one to one hundred is always 5050. Just add up what you see, subtract from 5050, and boom! You've found your missing number. This works because we're using the formula n times n plus one, divided by two. A mathematician's shortcut!",
+    "tags": ["number theory", "mental math", "sum formula", "trick"]
+  },
+  {
+    "id": "geo_002",
+    "category": "geometry",
+    "difficulty": "medium",
+    "title": "Triangle Area Shortcut",
+    "hook": "Find this triangle's area without the height formula!",
+    "problem_statement": "A triangle has vertices at coordinates (0,0), (6,0), and (3,4). Find its area without using the height formula.",
+    "visual_description": "Show coordinate plane with triangle, then demonstrate the shoelace formula visually.",
+    "solution_steps": [
+      "Use the shoelace formula: area = |x₁(y₂-y₃) + x₂(y₃-y₁) + x₃(y₁-y₂)| / 2",
+      "Plug in: |0(0-4) + 6(4-0) + 3(0-0)| / 2",
+      "Simplify: |0 + 24 + 0| / 2",
+      "Calculate: 24 / 2 = 12"
+    ],
+    "answer": "12 square units",
+    "narration_script": "How do you find a triangle's area when you only have coordinates? Meet the shoelace formula! Take the x coordinates, multiply by differences in y coordinates, and divide by two. For vertices at zero-zero, six-zero, and three-four, we get: zero times zero minus four, plus six times four minus zero, plus three times zero minus zero. That's 24, divided by two equals 12 square units. No height needed!",
+    "tags": ["geometry", "coordinates", "shoelace formula", "area"]
+  },
+  {
+    "id": "logic_001",
+    "category": "logic_puzzles",
+    "difficulty": "hard",
+    "title": "The Two Guards Riddle",
+    "hook": "One guard always lies, one always tells the truth. Can you escape?",
+    "problem_statement": "You're at a fork with two paths: one leads to freedom, one to doom. Two guards stand there: one always tells the truth, one always lies. You can ask ONE guard ONE question. What do you ask?",
+    "visual_description": "Show two paths, two guards, then visualize the question logic tree.",
+    "solution_steps": [
+      "Ask either guard: 'If I asked the OTHER guard which path leads to freedom, what would they say?'",
+      "If you ask the truth-teller, he'll tell you what the liar would say (wrong path)",
+      "If you ask the liar, he'll lie about what the truth-teller would say (wrong path)",
+      "Either way, you get the WRONG path",
+      "So take the OPPOSITE path!"
+    ],
+    "answer": "Ask 'What would the other guard say?' then choose the opposite path",
+    "narration_script": "Two guards. Two paths. One question. Here's the brilliant solution: ask either guard what the OTHER guard would say about the correct path. If you ask the truth-teller, he honestly tells you the liar's false answer. If you ask the liar, he lies about the truth-teller's honest answer. Either way, you get pointed to the wrong path. So do the opposite! This works because you're essentially asking the lie twice, which cancels out. Mind. Blown.",
+    "tags": ["logic", "puzzle", "guards", "truth", "lies"]
+  },
+  {
+    "id": "algebra_001",
+    "category": "algebra",
+    "difficulty": "easy",
+    "title": "The Sum Equals Product Puzzle",
+    "hook": "Two numbers where addition equals multiplication?!",
+    "problem_statement": "Find two positive numbers where their sum equals their product. Can you find all solutions?",
+    "visual_description": "Show equation x + y = xy, then solve algebraically and visually.",
+    "solution_steps": [
+      "Set up equation: x + y = xy",
+      "Rearrange: xy - x - y = 0",
+      "Add 1 to both sides: xy - x - y + 1 = 1",
+      "Factor: (x-1)(y-1) = 1",
+      "Solution: x = 2, y = 2"
+    ],
+    "answer": "2 and 2 (or in general: 2 + 2 = 2 × 2 = 4)",
+    "narration_script": "Can you find two numbers where adding them equals multiplying them? Let's call them x and y. We need x plus y equals x times y. Rearrange to get x-y minus x minus y equals zero. Now here's the trick: add one to both sides and factor! We get x minus one times y minus one equals one. The only solution? Two and two! Two plus two equals four, and two times two also equals four. Beautiful symmetry!",
+    "tags": ["algebra", "equations", "factoring", "puzzle"]
+  },
+  {
+    "id": "prob_002",
+    "category": "probability",
+    "difficulty": "medium",
+    "title": "The Birthday Paradox",
+    "hook": "In a room of just 23 people, what are the odds two share a birthday?",
+    "problem_statement": "In a group of 23 randomly selected people, what's the probability that at least two people share the same birthday?",
+    "visual_description": "Show people appearing one by one, with probability calculations updating.",
+    "solution_steps": [
+      "It's easier to calculate the probability that NO one shares a birthday",
+      "First person: 365/365 chance of unique birthday",
+      "Second person: 364/365 chance (must avoid first person's date)",
+      "Third person: 363/365 chance, and so on...",
+      "Multiply all probabilities: ≈ 0.493",
+      "Probability of shared birthday: 1 - 0.493 = 50.7%!"
+    ],
+    "answer": "About 50.7% - over half!",
+    "narration_script": "Twenty-three people walk into a room. What are the odds two share a birthday? Your intuition says low, but math says over fifty percent! Here's why: the first person has a unique birthday for sure. The second has a 364 out of 365 chance of being different. The third, 363 out of 365. Keep multiplying, and by person 23, you're down to about 49 percent that everyone's different. Flip it around, and there's a 51 percent chance of a match! Counterintuitive but true!",
+    "tags": ["probability", "birthday paradox", "counterintuitive", "statistics"]
+  },
+  {
+    "id": "geo_003",
+    "category": "geometry",
+    "difficulty": "easy",
+    "title": "Pizza Slice Angles",
+    "hook": "How many slices to make the perfect pizza party?",
+    "problem_statement": "If you want each pizza slice to have an angle of exactly 30 degrees, how many slices will you get from one pizza?",
+    "visual_description": "Show pizza circle being divided into equal slices, with angles marked.",
+    "solution_steps": [
+      "A full circle has 360 degrees",
+      "Each slice has 30 degrees",
+      "Divide: 360 ÷ 30 = 12 slices"
+    ],
+    "answer": "12 slices",
+    "narration_script": "Pizza night! You want each slice to be exactly 30 degrees. How many slices do you get? Remember, a full circle is 360 degrees. Divide 360 by 30, and you get 12 perfect slices! Now here's a bonus thought: if you wanted 20-degree slices, you'd get 18 pieces. The smaller the angle, the more slices you get. Simple math, delicious results!",
+    "tags": ["geometry", "angles", "circle", "division", "real world"]
+  },
+  {
+    "id": "num_002",
+    "category": "number_theory",
+    "difficulty": "medium",
+    "title": "The Fibonacci Surprise",
+    "hook": "This pattern appears in nature, art, and even your hand!",
+    "problem_statement": "In the Fibonacci sequence (1,1,2,3,5,8,13...), what's the surprising pattern when you divide consecutive numbers?",
+    "visual_description": "Show Fibonacci spiral, then show division ratios converging.",
+    "solution_steps": [
+      "Divide each number by the previous: 1/1=1, 2/1=2, 3/2=1.5, 5/3≈1.67",
+      "Continue: 8/5=1.6, 13/8=1.625, 21/13≈1.615",
+      "The ratios converge to a special number",
+      "That number is the golden ratio: φ ≈ 1.618",
+      "This ratio appears throughout nature and art!"
+    ],
+    "answer": "The ratios converge to the golden ratio (1.618...)",
+    "narration_script": "The Fibonacci sequence: one, one, two, three, five, eight, thirteen. Each number is the sum of the previous two. But here's the magic: divide each by the previous number. You get one, then two, then one-point-five, then one-point-six-seven. Keep going, and these ratios converge to 1.618—the golden ratio! This mystical number appears in seashells, sunflowers, and even the proportions of your hand. Math meets nature!",
+    "tags": ["fibonacci", "golden ratio", "nature", "patterns", "sequences"]
+  },
+  {
+    "id": "combinatorics_001",
+    "category": "combinatorics",
+    "difficulty": "medium",
+    "title": "Handshakes at a Party",
+    "hook": "At a party of 10 people, how many handshakes happen?",
+    "problem_statement": "If 10 people meet at a party and everyone shakes hands with everyone else exactly once, how many total handshakes occur?",
+    "visual_description": "Show 10 people as dots, with lines connecting them representing handshakes.",
+    "solution_steps": [
+      "Each person shakes hands with 9 others",
+      "That's 10 × 9 = 90 handshakes",
+      "But wait! We've counted each handshake twice",
+      "Divide by 2: 90 ÷ 2 = 45 handshakes",
+      "Formula: n(n-1)/2 where n is number of people"
+    ],
+    "answer": "45 handshakes",
+    "narration_script": "Ten people at a party, everyone shakes hands with everyone. How many handshakes total? First instinct: each person shakes 9 hands, so 10 times 9 equals 90. But hold on! We've counted every handshake twice—once for each person involved. Divide by two, and we get 45 handshakes. The formula? N times N minus one, divided by two. This is combinations in action!",
+    "tags": ["combinatorics", "handshakes", "combinations", "counting", "party"]
+  }
+]

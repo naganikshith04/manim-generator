@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-03-18T15:06:44.332493",
+  "requested_count": 1,
+  "problems_selected": 1,
+  "audio_generated": 0,
+  "scripts_generated": 1,
+  "videos_rendered": 0,
+  "videos_uploaded": 0,
+  "failed": [
+    {
+      "problem_id": "algebra_001",
+      "stage": "render",
+      "error": "Rendering failed"
+    }
+  ],
+  "successful": [],
+  "duration_seconds": 33.28962
+}

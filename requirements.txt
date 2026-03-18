@@ -1,0 +1,25 @@
+# Core dependencies
+manim>=0.18.0
+numpy>=1.24.0
+pillow>=10.0.0
+
+# Voice generation
+elevenlabs>=0.2.27
+openai>=1.12.0
+
+# YouTube upload
+google-api-python-client>=2.115.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+
+# Utilities
+python-dotenv>=1.0.0
+requests>=2.31.0
+pydantic>=2.5.0
+schedule>=1.2.0
+
+# AI script generation
+anthropic>=0.18.0
+google-generativeai>=0.3.0
+boto3>=1.34.0
+together>=1.1.0
