@@ -36,16 +36,19 @@ if sys.platform == 'win32':
 logger = logging.getLogger(__name__)
 
 
-def generate_supervised_batch(count: int = 1, render_videos: bool = True):
+def generate_supervised_batch(count: int = 1, render_videos: bool = True, category: str = None):
     """
     Generate videos with quality supervision
     
     Args:
         count: Number of videos to generate
         render_videos: Whether to actually render videos (False for testing)
+        category: Optional category filter (e.g., 'physics', 'chemistry')
     """
     logger.info("=" * 80)
     logger.info(f"🎬 SUPERVISED VIDEO GENERATION")
+    if category:
+        logger.info(f"Category Filter: {category}")
     logger.info("=" * 80)
     logger.info(f"Requested: {count} videos")
     logger.info(f"Quality baseline: 70/100")
@@ -70,8 +73,10 @@ def generate_supervised_batch(count: int = 1, render_videos: bool = True):
     try:
         # Step 1: Select problems
         logger.info("\n[1/3] Selecting problems...")
+        if category:
+            logger.info(f"  Filtering by category: {category}")
         prob_gen = ProblemGenerator()
-        problems = prob_gen.select_problems(count=count)
+        problems = prob_gen.select_problems(count=count, category=category)
         results['problems_selected'] = len(problems)
         
         if not problems:
@@ -270,15 +275,18 @@ def main():
                        help='Test mode: generate 1 video, no rendering')
     parser.add_argument('--no-render', action='store_true',
                        help='Skip video rendering (script generation only)')
+    parser.add_argument('--category', type=str, default=None,
+                       help='Filter by category (e.g., physics, chemistry, math)')
     
     args = parser.parse_args()
     
     # Determine count and render flag
     count = 1 if args.test else args.count
     render = not (args.test or args.no_render)
+    category = args.category
     
     # Run supervised generation
-    results = generate_supervised_batch(count=count, render_videos=render)
+    results = generate_supervised_batch(count=count, render_videos=render, category=category)
     
     # Exit code
     if results['scripts_approved'] > 0:

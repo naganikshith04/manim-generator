@@ -1,27 +1,18 @@
-# Environment variables
-.env
-client_secrets.json
-*.json.auth
-
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+*.egg-info/
+dist/
+build/
 venv/
 env/
-ENV/
 
-# Output files
-output/
-media/
-*.mp4
-*.mp3
-*.wav
-
-# Logs
-*.log
+# Environment variables
+.env
+.env.local
 
 # IDE
 .vscode/
@@ -29,6 +20,30 @@ media/
 *.swp
 *.swo
 
+# Logs
+*.log
+logs/*.log
+logs/*.json
+
+# Output (generated content)
+output/scripts/*.py
+output/scripts/*.txt
+output/videos/*
+output/Tex/*
+output/texts/*
+output/images/*
+!output/scripts/.gitkeep
+!output/videos/.gitkeep
+
+# Temporary files
+*.tmp
+*.bak
+supervised_*.json
+
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Manim cache
+media/

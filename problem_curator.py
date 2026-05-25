@@ -497,7 +497,10 @@ def main():
     parser.add_argument('--generate', type=int, help='Generate N new problems')
     parser.add_argument('--category', type=str, help='Category for generation',
                        choices=['geometry', 'probability', 'number_theory', 
-                               'combinatorics', 'logic_puzzles', 'algebra'])
+                               'combinatorics', 'logic_puzzles', 'algebra',
+                               'physics', 'mechanics', 'optics', 'waves', 'electricity',
+                               'chemistry', 'molecules', 'reactions',
+                               'computer_science', 'algorithms', 'data_structures'])
     
     args = parser.parse_args()
     

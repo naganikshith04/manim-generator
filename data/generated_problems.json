@@ -1,2299 +1,347 @@
 [
   {
-    "id": "geometry_001",
-    "title": "The Earth and the String",
+    "id": "chem_002",
+    "title": "The Graphene Atom Count",
     "category": "geometry",
     "difficulty": "easy",
-    "problem_statement": "If you wrap a string tight around the Earth's equator, then add exactly 1 meter to the string, how far off the ground will the string lift? Could a cat fit under it?",
+    "problem_statement": "In a flat sheet of graphene (a honeycomb lattice of hexagons), every hexagon has 6 carbon atoms. But if you have 100 hexagons, why aren't there 600 atoms?",
     "solution_outline": [
-      "Let C = 2πr be the initial circumference.",
-      "New circumference is C + 1 = 2π(r + h), where h is the gap height.",
-      "Subtracting equations: 1 = 2πh.",
-      "h = 1 / (2π) ≈ 16 centimeters.",
-      "Yes, a cat easily fits!"
+      "Observe that each vertex (atom) is shared by 3 neighboring hexagons.",
+      "Calculate: 6 atoms per hexagon divided by 3 sharing hexagons = 2 unique atoms per hexagon.",
+      "For 100 hexagons, there are roughly 200 atoms (ignoring edges)."
     ],
-    "why_interesting": "Most people assume 1 meter added to 40,000 km is negligible, but the gap is the same regardless of the sphere's size.",
+    "why_interesting": "It teaches 'sharing' in geometry, showing that simple counting leads to massive overestimation.",
     "visual_elements": [
-      "A 3D Earth with a tight red string.",
-      "The string expanding slightly and glowing.",
-      "A 2D cross-section showing the radius math.",
-      "An animation of a cat walking under the floating string."
+      "A glowing yellow hexagon within a honeycomb grid.",
+      "Arrows pointing to a single vertex where three hexagons meet.",
+      "A counter showing '6 atoms' per hexagon vs '2 atoms' per hexagon."
     ],
-    "hook": "If you added just one meter to a rope tied around the entire Earth, how much space would it create?",
-    "estimated_duration": 45,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "probability_002",
-    "title": "The Birthday Paradox",
-    "category": "probability",
-    "difficulty": "medium",
-    "problem_statement": "How many people do you need in a room to have a 50% chance that two of them share the same birthday?",
-    "solution_outline": [
-      "Calculate the probability of everyone having *different* birthdays.",
-      "Person 1: 365/365, Person 2: 364/365, Person 3: 363/365...",
-      "Multiply these probabilities until the result drops below 0.5.",
-      "This happens at only 23 people.",
-      "At 57 people, the chance is over 99%!"
-    ],
-    "why_interesting": "The number 23 is shockingly low compared to 365 days in a year.",
-    "visual_elements": [
-      "A classroom filling up with stick figures.",
-      "A calendar with icons appearing on random dates.",
-      "A 'Probability of Match' graph rapidly climbing.",
-      "Two people turning red and high-fiving when they match."
-    ],
-    "hook": "You only need 23 people in a room to have a 50/50 shot at a shared birthday.",
-    "estimated_duration": 50,
-    "quality_score": 88,
-    "quality_grade": "B"
-  },
-  {
-    "id": "logic_puzzles_003",
-    "title": "The Missing Square Paradox",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "Two identical-looking triangles are rearranged, but the second one has a missing square. Where did the area go?",
-    "solution_outline": [
-      "The large 'triangle' isn't actually a triangle; the hypotenuse is bent.",
-      "The first shape's slope changes from 2/5 to 3/8.",
-      "The tiny difference in slopes creates a hidden thin parallelogram.",
-      "The area of that thin sliver equals exactly one square unit."
-    ],
-    "why_interesting": "It’s a perfect optical illusion that relies on the eye failing to notice a slight bend in a line.",
-    "visual_elements": [
-      "Grid paper with colored shapes (red, blue, green, yellow).",
-      "Shapes sliding from one configuration to another.",
-      "A magnifying glass showing the 'bend' in the long edge.",
-      "The missing square blinking."
-    ],
-    "hook": "How can you cut up a shape, put it back together, and end up with a hole in the middle?",
-    "estimated_duration": 55,
-    "quality_score": 92,
-    "quality_grade": "A"
-  },
-  {
-    "id": "number_theory_004",
-    "title": "The Magic of 1089",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "Pick any 3-digit number (digits decreasing), reverse it, subtract it, reverse that result, and add them. What's the answer?",
-    "solution_outline": [
-      "Pick 732. Reverse it: 237. Subtract: 732 - 237 = 495.",
-      "Reverse 495: 594.",
-      "Add them: 495 + 594 = 1089.",
-      "Algebraic proof: (100a + 10b + c) - (100c + 10b + a) always leads to 99(a-c).",
-      "The final addition always cancels out to 1089."
-    ],
-    "why_interesting": "It works for every single valid 3-digit number, feeling like a genuine magic trick.",
-    "visual_elements": [
-      "Neon numbers appearing on a dark background.",
-      "A spinning 'reverse' animation.",
-      "The final 1089 appearing with a golden glow/confetti.",
-      "A split screen showing three different numbers all reaching 1089 simultaneously."
-    ],
-    "hook": "I can predict your math result before you even start calculating.",
-    "estimated_duration": 40,
-    "quality_score": 92,
-    "quality_grade": "A"
-  },
-  {
-    "id": "geometry_005",
-    "title": "The Wheel Paradox",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "A small circle is fixed inside a large circle. As they roll one full rotation, both trace a line of the same length. Does that mean their circumferences are equal?",
-    "solution_outline": [
-      "Imagine a wheel (large) and its hub (small).",
-      "As the wheel rolls, the hub must travel the same horizontal distance.",
-      "However, the hub isn't 'rolling' without slipping—it's sliding.",
-      "The path length shows the distance the center moved, not the circumference of the small circle."
-    ],
-    "why_interesting": "Aristotle’s Wheel Paradox has confused people for centuries because visually it looks like the paths are identical.",
-    "visual_elements": [
-      "An animation of a bicycle wheel rolling along a line.",
-      "Two lines being traced—one by the outer rim, one by the inner hub.",
-      "A slow-motion zoom showing the hub 'slipping' compared to the rim.",
-      "Dashed lines showing the true circumference vs path length."
-    ],
-    "hook": "Can a small circle have the same circumference as a giant one?",
-    "estimated_duration": 50,
-    "quality_score": 87,
-    "quality_grade": "B"
-  },
-  {
-    "id": "combinatorics_006",
-    "title": "The Handshake Lemma",
-    "category": "combinatorics",
-    "difficulty": "easy",
-    "problem_statement": "In any group of people, the number of people who have shaken an odd number of hands must be even. Why?",
-    "solution_outline": [
-      "Every handshake involves two people.",
-      "When you sum up the total number of handshakes by person, you count each shake twice.",
-      "Therefore, the total sum of handshakes is always even.",
-      "To get an even sum, you cannot have an odd number of people with 'odd' counts."
-    ],
-    "why_interesting": "It is a universal truth of graph theory that applies to every party and social network on Earth.",
-    "visual_elements": [
-      "Dots (people) and lines (handshakes) forming a graph.",
-      "A counter showing 'Total Handshakes' always being even.",
-      "Highlighting people with an odd number of connections in a different color.",
-      "An 'X' appearing over scenarios that are impossible."
-    ],
-    "hook": "Did you know it’s mathematically impossible for an odd number of people at a party to have shaken an odd number of hands?",
-    "estimated_duration": 45,
-    "quality_score": 73,
-    "quality_grade": "C"
-  },
-  {
-    "id": "probability_008",
-    "title": "The Monty Hall Problem",
-    "category": "probability",
-    "difficulty": "medium",
-    "problem_statement": "There are 3 doors. Behind one is a car; others are goats. You pick Door 1. The host opens Door 3 to reveal a goat. Should you switch to Door 2?",
-    "solution_outline": [
-      "Initially, you have a 1/3 chance of being right and 2/3 of being wrong.",
-      "If you were wrong (2/3 chance), the car is behind the other door.",
-      "The host *must* reveal a goat, so they 'clean up' the losing options.",
-      "Switching wins 2/3 of the time. Staying only wins 1/3."
-    ],
-    "why_interesting": "Even geniuses struggle with this; the instinct is 50/50, but switching actually doubles your odds.",
-    "visual_elements": [
-      "Three 3D doors.",
-      "A car and two silly goats.",
-      "A percentage counter above the doors changing after one is opened.",
-      "A 'Switch vs Stay' scoreboard simulation running 100 times fast."
-    ],
-    "hook": "In this game show, switching your choice doubles your chances of winning a car.",
-    "estimated_duration": 60,
-    "quality_score": 83,
-    "quality_grade": "B"
-  },
-  {
-    "id": "geometry_009",
-    "title": "Square Numbers Visualized",
-    "category": "algebra",
-    "difficulty": "easy",
-    "problem_statement": "Why does adding consecutive odd numbers always result in a perfect square? (1, 1+3, 1+3+5...)",
-    "solution_outline": [
-      "Represent '1' as a single dot.",
-      "Represent '3' as an 'L-shape' (gnomon) around that dot.",
-      "This forms a 2x2 square.",
-      "Add '5' as a larger L-shape to form a 3x3 square.",
-      "Every odd number is the next layer of a growing square!"
-    ],
-    "why_interesting": "It turns abstract addition into a beautiful, geometric pattern that can be seen instantly.",
-    "visual_elements": [
-      "Dots snapping together to form squares.",
-      "Odd numbers (1, 3, 5, 7) in different colors.",
-      "An animation of a square expanding like a puzzle.",
-      "Equations 1=1², 1+3=2², 1+3+5=3² appearing next to the dots."
-    ],
-    "hook": "Ever wonder why 1, 3, 5, and 7 are hidden inside every square number?",
-    "estimated_duration": 45,
-    "quality_score": 73,
-    "quality_grade": "C"
-  },
-  {
-    "id": "logic_puzzles_010",
-    "title": "The Two Guards Riddle",
-    "category": "logic_puzzles",
-    "difficulty": "medium",
-    "problem_statement": "Two doors: one to heaven, one to hell. Two guards: one always lies, one always tells the truth. You can ask only one question. What is it?",
-    "solution_outline": [
-      "Ask either guard: 'Which door would the OTHER guard say is the way to heaven?'",
-      "The truth-teller will report the lie.",
-      "The liar will lie about the truth.",
-      "Both will point to the door to hell. Take the opposite door!"
-    ],
-    "why_interesting": "It’s a classic logic gate (NOT XOR) that forces a consistent result regardless of the guard's identity.",
-    "visual_elements": [
-      "Two doors (Golden vs Fire).",
-      "Two identical guards with different colored speech bubbles.",
-      "Logic flow diagram showing 'True -> False' and 'False -> True'.",
-      "An arrow pointing to the safe door."
-    ],
-    "hook": "If you were trapped in a dungeon with a liar and a truth-teller, would you know the one question to save your life?",
-    "estimated_duration": 55,
-    "quality_score": 80,
-    "quality_grade": "B"
-  },
-  {
-    "id": "number_theory_011",
-    "title": "Kaprekar's Constant (6174)",
-    "category": "number_theory",
-    "difficulty": "medium",
-    "problem_statement": "Take any 4-digit number (at least two different digits). Arrange digits descending, then ascending. Subtract. Repeat. What happens?",
-    "solution_outline": [
-      "Start with 1234. 4321 - 1234 = 3087.",
-      "8730 - 0378 = 8352.",
-      "8532 - 2358 = 6174.",
-      "7641 - 1467 = 6174! You are stuck in a loop.",
-      "This always happens in 7 steps or fewer."
-    ],
-    "why_interesting": "6174 is the 'black hole' of four-digit numbers, and nobody fully knows why it exists.",
-    "visual_elements": [
-      "A vortex animation sucking in numbers.",
-      "Fast-scrolling subtractions.",
-      "The number 6174 glowing intensely in the center.",
-      "A step-counter (1, 2, 3...) showing the speed of convergence."
-    ],
-    "hook": "The number 6174 is a mathematical black hole—and it’s coming for your 4-digit numbers.",
-    "estimated_duration": 50,
-    "quality_score": 72,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_013",
-    "title": "The Shortest Path (Ant on a Box)",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "An ant wants to crawl from one corner of a room to the opposite corner. What is the shortest path?",
-    "solution_outline": [
-      "Most people think of walking along the floor edges.",
-      "But the ant can walk on walls and ceilings.",
-      "Unfold the room into a flat 2D net.",
-      "The shortest path is a straight line on the flat map.",
-      "This often cuts across two walls diagonally."
-    ],
-    "why_interesting": "3D thinking is hard, but 'unfolding' reality into 2D makes the impossible answer obvious.",
-    "visual_elements": [
-      "A 3D room with an ant and a crumb.",
-      "The room 'unfolding' like a cardboard box.",
-      "A dotted line stretching and straightening as the box flattens.",
-      "A 're-folding' animation showing the diagonal path on the 3D box."
-    ],
-    "hook": "To find the shortest path across a room, you first have to flatten the walls.",
-    "estimated_duration": 50,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "probability_014",
-    "title": "The False Positive Paradox",
-    "category": "probability",
-    "difficulty": "medium",
-    "problem_statement": "A disease affects 1 in 1,000 people. A test is 99% accurate. You test positive. What are the chances you actually have it?",
-    "solution_outline": [
-      "In 1,000 people, 1 has it (Positive Test).",
-      "Of the 999 healthy people, 1% (about 10) will get a 'false positive'.",
-      "So, out of 11 positive tests, only 1 is actually sick.",
-      "Your chance is 1/11, or about 9%—not 99%!"
-    ],
-    "why_interesting": "Our brains ignore the 'base rate,' leading to massive overestimation of risk.",
-    "visual_elements": [
-      "A crowd of 1,000 gray icons.",
-      "One red icon (sick).",
-      "10 purple icons (false positives) appearing.",
-      "A pie chart showing the tiny slice of 'True Positives' within the 'Total Positives'."
-    ],
-    "hook": "If your doctor says your test is 99% accurate and you tested positive... don't panic yet.",
-    "estimated_duration": 60,
-    "quality_score": 88,
-    "quality_grade": "B"
-  },
-  {
-    "id": "geometry_015",
-    "title": "The Triangle Area Puzzle",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "If you stretch the top point of a triangle horizontally, does the area change?",
-    "solution_outline": [
-      "Area = (Base × Height) / 2.",
-      "As the point moves horizontally, the base stays the same.",
-      "The vertical height also stays the same.",
-      "The area is constant, even as the triangle becomes incredibly skewed."
-    ],
-    "why_interesting": "Visually, a skinny, tilted triangle looks 'smaller' than a tall, upright one, but the math says they are identical.",
-    "visual_elements": [
-      "A triangle with a sliding top vertex.",
-      "A horizontal 'rail' the vertex slides on.",
-      "A 'Filling' effect (like water) showing the area stays level.",
-      "The Area formula updating in real-time."
-    ],
-    "hook": "Can you change the shape of a triangle without changing its area? Yes—if you stay on the rails.",
-    "estimated_duration": 40,
-    "quality_score": 97,
-    "quality_grade": "A"
-  },
-  {
-    "id": "number_theory_016",
-    "title": "Why 7 is the weirdest number",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "Look at the decimal for 1/7: 0.142857... What happens when you multiply it?",
-    "solution_outline": [
-      "1/7 = 0.142857...",
-      "2/7 = 0.285714...",
-      "3/7 = 0.428571...",
-      "It’s a cyclic number! The digits just rotate in a circle.",
-      "Wait until you see what happens at 7/7 (0.999...)!"
-    ],
-    "why_interesting": "It’s like a secret code hidden in our base-10 system.",
-    "visual_elements": [
-      "The digits 1, 4, 2, 8, 5, 7 arranged in a circle.",
-      "A pointer spinning to show different starting points.",
-      "Calculations appearing: 1/7, 2/7, 3/7.",
-      "The circle breaking at 7/7."
-    ],
-    "hook": "The number 7 is hiding a secret revolving door in your calculator.",
-    "estimated_duration": 45,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_017",
-    "title": "The Square Circle (Reuleaux Triangle)",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "Can a non-circular shape roll smoothly between two parallel lines?",
-    "solution_outline": [
-      "This is a Reuleaux triangle.",
-      "Construct it by drawing arcs from the corners of an equilateral triangle.",
-      "It has a constant width, meaning it touches the top and bottom at all times.",
-      "Mazda used this for the rotary engine!"
-    ],
-    "why_interesting": "It defies the intuition that only circles have a constant 'height' when rotating.",
-    "visual_elements": [
-      "An equilateral triangle growing 'curvy' sides.",
-      "The shape spinning between two horizontal bars.",
-      "A drill bit in this shape cutting a (nearly) square hole.",
-      "A comparison with a circle."
-    ],
-    "hook": "Who says wheels have to be circles? This 'triangle' rolls perfectly smooth.",
-    "estimated_duration": 50,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "combinatorics_018",
-    "title": "The Rice and Chessboard",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "Place 1 grain of rice on the first square of a chessboard, 2 on the next, 4 on the next, doubling each time. How much rice is on the last square?",
-    "solution_outline": [
-      "Square 1: 2^0, Square 2: 2^1, Square 64: 2^63.",
-      "2^63 is roughly 9 quintillion grains.",
-      "That’s more rice than has been produced in the history of humanity.",
-      "It would cover the entire country of India 1 meter deep."
-    ],
-    "why_interesting": "Exponential growth is the most misunderstood concept in human history because of how fast it explodes.",
-    "visual_elements": [
-      "A chessboard filling with rice.",
-      "Small piles becoming mountains.",
-      "A counter showing numbers going into scientific notation.",
-      "An Earth-sized pile of rice compared to a tiny human."
-    ],
-    "hook": "If you double a grain of rice for every square on a chessboard, you’ll end up with a pile bigger than Mount Everest.",
-    "estimated_duration": 45,
-    "quality_score": 72,
-    "quality_grade": "C"
-  },
-  {
-    "id": "logic_puzzles_019",
-    "title": "The Unexpected Hanging",
-    "category": "logic_puzzles",
-    "difficulty": "medium",
-    "problem_statement": "A judge tells a prisoner he will be hanged at noon on a 'surprise' day next week. The prisoner argues it's impossible. Why?",
-    "solution_outline": [
-      "It can't be Friday; if he's alive Thursday, it's not a surprise.",
-      "If it can't be Friday, it can't be Thursday (same logic).",
-      "He eliminates all days by induction.",
-      "Then, on Wednesday, the executioner knocks. He is surprised! Why was he wrong?",
-      "The paradox of self-referential logic."
-    ],
-    "why_interesting": "It shows the limit of logical deduction when applied to future 'unknown' events.",
-    "visual_elements": [
-      "A calendar with days being crossed out.",
-      "A thought bubble with complex logic chains.",
-      "The executioner appearing on a 'safe' day.",
-      "A 'Logic Error' screen glitch effect."
-    ],
-    "hook": "Can math prove that a surprise is impossible? This prisoner thought so—until it happened.",
-    "estimated_duration": 55,
-    "quality_score": 80,
-    "quality_grade": "B"
-  },
-  {
-    "id": "geometry_020",
-    "title": "The Pizza Theorem",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "If you cut a pizza off-center with 8 slices (45° apart), and two people take alternating slices, who gets more pizza?",
-    "solution_outline": [
-      "If the cut is in the center, it's equal.",
-      "If the cut is off-center, it *still* results in equal area for both people.",
-      "This works for any number of cuts n that is a multiple of 4 (and n >= 8).",
-      "Geometry proves the alternating areas perfectly balance out."
-    ],
-    "why_interesting": "It's a practical problem with a counterintuitive, symmetrical solution.",
-    "visual_elements": [
-      "A pizza being sliced unevenly.",
-      "Slices being colored Red and Blue alternatively.",
-      "The Red slices moving together and Blue slices moving together.",
-      "A scale showing they weigh exactly the same."
-    ],
-    "hook": "Even if you cut a pizza totally off-center, you can still share it perfectly evenly.",
-    "estimated_duration": 50,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "probability_021",
-    "title": "The Sock Drawer Odds",
-    "category": "probability",
-    "difficulty": "easy",
-    "problem_statement": "In a dark room, you have 10 black socks and 10 white socks. How many do you need to pull out to *guarantee* a matching pair?",
-    "solution_outline": [
-      "Worst case scenario: first pull is black, second is white.",
-      "Third pull *must* match one of the first two.",
-      "Answer: 3.",
-      "Many people guess 11 (to guarantee a specific color) or 21 (impossible).",
-      "Pigeonhole Principle in action!"
-    ],
-    "why_interesting": "It demonstrates the difference between 'probability of a specific outcome' and 'guarantee of any outcome.'",
-    "visual_elements": [
-      "A messy drawer animation.",
-      "Socks flying out one by one.",
-      "A 'Worst Case' scenario display.",
-      "A light turning on to show the match."
-    ],
-    "hook": "In a dark room, how many socks do you need to grab to ensure you aren't wearing a mismatched pair?",
-    "estimated_duration": 40,
-    "quality_score": 78,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_022",
-    "title": "The Banach-Tarski Paradox (Simplified)",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "Is it possible to cut a sphere into 5 pieces and reassemble them into two spheres identical to the first?",
-    "solution_outline": [
-      "Mathematically, yes! But only in the world of theoretical points.",
-      "It relies on 'non-measurable sets'.",
-      "You aren't 'stretching' the material; you are exploiting the infinity of points.",
-      "Think of it as the ultimate 'infinite chocolate bar' glitch."
-    ],
-    "why_interesting": "It’s the most famous 'illegal' feeling result in math.",
-    "visual_elements": [
-      "A golden sphere being sliced into weird jagged shapes.",
-      "The shapes drifting apart and duplicating.",
-      "Two identical spheres appearing.",
-      "A 'Caution: Theoretical Math' warning sign."
-    ],
-    "hook": "What if you could turn one gold bar into two without adding any gold?",
-    "estimated_duration": 60,
-    "quality_score": 92,
-    "quality_grade": "A"
-  },
-  {
-    "id": "number_theory_023",
-    "title": "The Benford's Law Mystery",
-    "category": "number_theory",
-    "difficulty": "medium",
-    "problem_statement": "In real-world data (tax returns, street addresses, populations), what is the most common starting digit?",
-    "solution_outline": [
-      "Most people guess all digits (1-9) are equal (11%).",
-      "In reality, the digit '1' appears about 30% of the time.",
-      "The number '9' appears less than 5% of the time.",
-      "This happens because growth is logarithmic.",
-      "Forensic accountants use this to catch tax frauds!"
-    ],
-    "why_interesting": "It’s a secret law of nature that detects human-made 'random' fakes.",
-    "visual_elements": [
-      "A bar chart showing 1 through 9.",
-      "The '1' bar tower over the others.",
-      "Calculators and tax forms flying by.",
-      "A magnifying glass over a fake set of numbers."
-    ],
-    "hook": "There is a secret law that proves humans are terrible at faking random numbers.",
-    "estimated_duration": 55,
-    "quality_score": 75,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_025",
-    "title": "The Möbius Strip",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "What happens when you cut a one-sided loop of paper down the middle?",
-    "solution_outline": [
-      "Take a strip of paper, twist it once, and tape it (Möbius Strip).",
-      "Trace a line—you'll cover both 'sides' without lifting your pen.",
-      "Cut it down the center line.",
-      "Instead of two loops, you get one long, double-twisted loop!",
-      "If you cut it again, you get two interlocked loops."
-    ],
-    "why_interesting": "It’s a physical manifestation of topology that feels like a magic trick.",
-    "visual_elements": [
-      "A paper strip being twisted and taped.",
-      "A marker line drawing itself along the entire surface.",
-      "Scissors cutting through the middle in slow motion.",
-      "The shocking reveal of the single long loop."
-    ],
-    "hook": "This piece of paper only has one side, and cutting it in half only makes it longer.",
-    "estimated_duration": 50,
-    "quality_score": 82,
-    "quality_grade": "B"
-  },
-  {
-    "id": "logic_puzzles_026",
-    "title": "The 100 Prisoners Riddle",
-    "category": "logic_puzzles",
-    "difficulty": "medium",
-    "problem_statement": "100 prisoners must find their number in 100 boxes. Each can open 50. If one fails, all die. What’s their best strategy?",
-    "solution_outline": [
-      "Random guessing has a near 0% chance.",
-      "The strategy: Follow the 'cycle'.",
-      "Open the box with your number. If it has 'K', go to box 'K'.",
-      "This works if the longest cycle is < 50.",
-      "Success probability jumps to over 30%!"
-    ],
-    "why_interesting": "The jump from 0% to 30% using a simple cyclic algorithm is statistically mind-blowing.",
-    "visual_elements": [
-      "Numbered boxes in a grid.",
-      "An arrow jumping from box to box.",
-      "A 'survival' meter crashing then surging.",
-      "An 'Impossible' stamp being replaced by 'Solved'."
-    ],
-    "hook": "100 prisoners are about to die—unless they use this secret cyclic math strategy.",
-    "estimated_duration": 60,
-    "quality_score": 80,
-    "quality_grade": "B"
-  },
-  {
-    "id": "geometry_027",
-    "title": "The Coastline Paradox",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "How long is the coastline of Great Britain?",
-    "solution_outline": [
-      "If you use a 100km ruler, it’s a certain length.",
-      "If you use a 1-meter ruler, you measure more nooks and crannies—it gets longer.",
-      "If you use a 1-millimeter ruler, it’s even longer.",
-      "In theory, as the ruler gets infinitely small, the length becomes infinite.",
-      "This is the heart of fractals."
-    ],
-    "why_interesting": "It challenges the very notion of 'length' for organic shapes.",
-    "visual_elements": [
-      "A map of Great Britain.",
-      "A giant ruler measuring it (rough estimate).",
-      "A zoom-in showing the ruler getting smaller and the path getting windier.",
-      "A graph showing 'Length' vs 'Ruler Size' going to infinity."
-    ],
-    "hook": "Believe it or not, the coastline of your country might actually be infinite.",
-    "estimated_duration": 55,
-    "quality_score": 92,
-    "quality_grade": "A"
-  },
-  {
-    "id": "number_theory_028",
-    "title": "The Power of 9",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "Why do the digits of any multiple of 9 always sum up to 9 (or a multiple of 9)?",
-    "solution_outline": [
-      "Take 9 x 8 = 72 (7+2=9). 9 x 13 = 117 (1+1+7=9).",
-      "In base 10, '10' is '9+1'.",
-      "Every '10' you have is just a '9' (which vanishes in mod 9) plus 1.",
-      "So, the remainder when dividing by 9 is just the sum of the digits.",
-      "If the sum is 9, the whole number is divisible by 9."
-    ],
-    "why_interesting": "It’s the most useful mental math trick for checking homework or calculating tips.",
-    "visual_elements": [
-      "Multiples of 9 appearing.",
-      "Digits sliding together to sum up.",
-      "The number 10 being 'broken' into 9 and 1.",
-      "A 'Cheat Sheet' style graphic for divisibility rules."
-    ],
-    "hook": "The number 9 has a superpower that makes long division obsolete.",
-    "estimated_duration": 45,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "probability_029",
-    "title": "The Penney's Game",
-    "category": "probability",
-    "difficulty": "medium",
-    "problem_statement": "I let you pick any sequence of 3 coin flips (e.g., HHH). Then I pick one. Why will I almost always win?",
-    "solution_outline": [
-      "If you pick HHH, I pick THH.",
-      "The only way you win is if HHH appears immediately.",
-      "If a T ever appears, I am 'ahead' of you in the sequence.",
-      "My sequence (THH) will always beat yours (HHH) with 7:1 odds.",
-      "It’s a non-transitive game—like Rock Paper Scissors, but with coins."
-    ],
-    "why_interesting": "It seems like a fair 50/50 game, but the second player can 'trap' the first player's choice.",
-    "visual_elements": [
-      "Coin flip animations (H/T).",
-      "Two sequences racing side-by-side.",
-      "A 'Win Probability' meter heavily skewed.",
-      "A table showing the 'Best Counter' for every choice."
-    ],
-    "hook": "I bet I can beat you at coin flipping, even if I let you choose your sequence first.",
-    "estimated_duration": 60,
-    "quality_score": 78,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_030",
-    "title": "The Area of a Circle Visualized",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "Why is the area of a circle πr²?",
-    "solution_outline": [
-      "Slice a circle into many thin pizza wedges.",
-      "Rearrange them so they point up and down alternatively.",
-      "They form a bumpy rectangle.",
-      "The width is half the circumference (πr) and the height is the radius (r).",
-      "Area = width × height = πr × r = πr²."
-    ],
-    "why_interesting": "It turns a curved, difficult shape into a simple rectangle using the power of calculus (limits).",
-    "visual_elements": [
-      "A circle being sliced into hundreds of tiny wedges.",
-      "The wedges unfolding into a comb-like shape.",
-      "The two 'combs' interlocking into a rectangle.",
-      "The πr and r labels appearing."
-    ],
-    "hook": "We all know the area of a circle is πr², but have you ever seen it proven with a pizza?",
+    "hook": "Why does a 6-sided hexagon in graphene only count as 2 atoms?",
     "estimated_duration": 45,
     "quality_score": 82,
     "quality_grade": "B"
   },
   {
-    "id": "logic_puzzles_032",
-    "title": "The Barber Paradox",
+    "id": "chem_004",
+    "title": "The Buckyball Puzzle",
     "category": "logic_puzzles",
     "difficulty": "medium",
-    "problem_statement": "A barber shaves all those, and those only, who do not shave themselves. Does the barber shave himself?",
+    "problem_statement": "A C60 'Buckyball' molecule is a truncated icosahedron with 20 hexagons and 12 pentagons. How many total carbon atoms are in the molecule using only these shapes?",
     "solution_outline": [
-      "If he shaves himself, he is a 'self-shaver,' so he shouldn't shave himself.",
-      "If he doesn't shave himself, he belongs to the group he *should* shave.",
-      "Both options lead to a contradiction.",
-      "This is Bertrand Russell’s famous paradox about set theory."
+      "Total vertices from hexagons: 20 x 6 = 120.",
+      "Total vertices from pentagons: 12 x 5 = 60.",
+      "Each vertex (atom) is shared by exactly 3 shapes (2 hexagons, 1 pentagon).",
+      "Calculation: (120 + 60) / 3 = 60 atoms."
     ],
-    "why_interesting": "It shows that some logical rules are 'broken' if they are too self-referential.",
+    "why_interesting": "It’s a perfect application of Euler’s characteristic/polyhedral counting on a famous molecule.",
     "visual_elements": [
-      "A cartoon barber with a razor.",
-      "A sign with the rule in the window.",
-      "The barber's head spinning in confusion.",
-      "The 'Set of all sets' visualized as a box that can't contain itself."
+      "A rotating 3D Buckyball (soccer ball shape).",
+      "Highlights of a hexagon and a pentagon meeting at a single point.",
+      "The math appearing as the ball spins: 180 total corners / 3 = 60 atoms."
     ],
-    "hook": "Can a barber follow his own rules if his rule is to only shave people who don't shave themselves?",
-    "estimated_duration": 45,
-    "quality_score": 80,
-    "quality_grade": "B"
-  },
-  {
-    "id": "geometry_033",
-    "title": "The Shoelace Formula",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "How do you find the area of a crazy polygon on a map without complex math?",
-    "solution_outline": [
-      "Write down the (x,y) coordinates of the corners.",
-      "Multiply them diagonally (like tying shoelaces).",
-      "Subtract one set of diagonals from the other.",
-      "Divide by two.",
-      "Boom! The exact area of any shape, no matter how weird."
-    ],
-    "why_interesting": "It’s a powerful 'cheat code' for coordinate geometry that looks like magic.",
-    "visual_elements": [
-      "A messy, jagged polygon on a grid.",
-      "Lines 'criss-crossing' between coordinate points.",
-      "Numbers being summed up in two columns.",
-      "The 'Shoelace' pattern glowing over the shape."
-    ],
-    "hook": "You can find the area of any shape on a map using nothing but this shoelace trick.",
-    "estimated_duration": 50,
-    "quality_score": 72,
-    "quality_grade": "C"
-  },
-  {
-    "id": "probability_034",
-    "title": "The Monty Hall (100 Doors)",
-    "category": "probability",
-    "difficulty": "easy",
-    "problem_statement": "Still don't believe the Monty Hall switch? Imagine 100 doors.",
-    "solution_outline": [
-      "Pick 1 door. Your chance of winning is 1/100.",
-      "The host opens 98 doors showing goats.",
-      "Now only your door and one other (Door 77) are left.",
-      "Did you get the 1/100 lucky guess, or is the car behind the door the host *didn't* open?",
-      "Switching now feels obviously right!"
-    ],
-    "why_interesting": "By scaling the problem up, the intuition gap disappears instantly.",
-    "visual_elements": [
-      "A wall of 100 tiny doors.",
-      "98 doors flying open at once to reveal goats.",
-      "A spotlight on the original choice and the only remaining door.",
-      "A probability bar showing 1% vs 99%."
-    ],
-    "hook": "If the Monty Hall problem breaks your brain, let’s try it with 100 doors instead of 3.",
-    "estimated_duration": 45,
-    "quality_score": 93,
-    "quality_grade": "A"
-  },
-  {
-    "id": "combinatorics_035",
-    "title": "The Pigeonhole Principle",
-    "category": "logic_puzzles",
-    "difficulty": "easy",
-    "problem_statement": "Prove that at least two people in New York City have the exact same number of hairs on their head.",
-    "solution_outline": [
-      "A human head has a max of about 150,000 hairs.",
-      "NYC has over 8,000,000 people.",
-      "If you have more 'pigeons' (people) than 'holes' (hair counts), at least one hole must have two pigeons.",
-      "Therefore, thousands of people must share the same hair count!"
-    ],
-    "why_interesting": "It proves something seemingly impossible to check without actually counting a single hair.",
-    "visual_elements": [
-      "Birdhouses labeled 0 to 150,000.",
-      "A flood of stick figures running toward the birdhouses.",
-      "One birdhouse overflowing with people.",
-      "The population stats of NYC flashing."
-    ],
-    "hook": "I can prove two people in New York have the same number of hairs, and I don't even need to see them.",
-    "estimated_duration": 45,
-    "quality_score": 80,
-    "quality_grade": "B"
-  },
-  {
-    "id": "number_theory_036",
-    "title": "The 3x+1 Problem (Collatz Conjecture)",
-    "category": "number_theory",
-    "difficulty": "medium",
-    "problem_statement": "Pick a number. If even, divide by 2. If odd, multiply by 3 and add 1. Do all numbers eventually hit 1?",
-    "solution_outline": [
-      "Try 6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1.",
-      "Try 7 -> 22 -> 11 -> 34 -> 17 -> 52 -> 26 -> 13 -> 40 -> 20 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1.",
-      "Every number ever tested hits 1.",
-      "But no one has ever *proven* it works for every number.",
-      "The simplest unproven problem in math!"
-    ],
-    "why_interesting": "It's a problem a child can understand but the world's greatest mathematicians can't solve.",
-    "visual_elements": [
-      "A 'Plinko' style path for numbers.",
-      "The numbers jumping up and down erratically.",
-      "A list of 'Famous Unsolved Problems' with this at the top.",
-      "The 4-2-1 loop highlighted at the end."
-    ],
-    "hook": "This math problem is so simple a 7-year-old can do it, but no scientist on Earth can solve it.",
+    "hook": "Ever wonder why a Buckyball has exactly 60 atoms? The secret is in the corners.",
     "estimated_duration": 55,
-    "quality_score": 75,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_037",
-    "title": "The Golden Ratio in Stars",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "Where is the Golden Ratio (phi) hiding in a simple five-pointed star?",
-    "solution_outline": [
-      "Draw a regular pentagram.",
-      "The ratio of a side to the inner pentagon side is Phi (1.618).",
-      "The ratio of the longer segment to the shorter segment in any line is Phi.",
-      "The star is basically a fractal of golden ratios!"
-    ],
-    "why_interesting": "It connects ancient symbols to the 'divine proportion' found in nature and art.",
-    "visual_elements": [
-      "A pentagram being drawn.",
-      "Segments glowing in different colors.",
-      "The number 1.618 appearing as ratios are calculated.",
-      "A nautilus shell or sunflower overlaying the star."
-    ],
-    "hook": "The world's most mysterious number is hiding inside every five-pointed star.",
-    "estimated_duration": 45,
-    "quality_score": 95,
-    "quality_grade": "A"
-  },
-  {
-    "id": "geometry_038",
-    "title": "The Square Bubble Paradox",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "Soap bubbles are always round. Can you make a square bubble?",
-    "solution_outline": [
-      "Bubbles minimize surface area (forming spheres).",
-      "But if you use a wire cube frame and dip it in soap...",
-      "The films meet in the center to form a small square 'window'.",
-      "By trapping a bit of air in the center, you get a cube-shaped bubble!",
-      "It’s math-enforced architecture."
-    ],
-    "why_interesting": "It’s a physical experiment that looks like it breaks the laws of physics.",
-    "visual_elements": [
-      "A wire frame being dipped into soapy water.",
-      "Slow-motion bubble films stretching.",
-      "The 'square' appearing in the center.",
-      "A 3D render of the minimal surface area physics."
-    ],
-    "hook": "Nature loves circles, but I’m going to show you how to force a bubble to be a square.",
-    "estimated_duration": 55,
-    "quality_score": 92,
-    "quality_grade": "A"
-  },
-  {
-    "id": "probability_039",
-    "title": "The Simpson's Paradox",
-    "category": "probability",
-    "difficulty": "medium",
-    "problem_statement": "Can Hospital A have better survival rates than Hospital B for every single surgery, yet Hospital B be better overall?",
-    "solution_outline": [
-      "Yes! It’s all about the 'weights'.",
-      "Hospital A takes mostly 'easy' cases and wins 99%.",
-      "Hospital B takes mostly 'deadly' cases and wins 50%.",
-      "Even if B is better at the hard cases, the sheer volume of easy wins at A skews the total average.",
-      "Statistics can lie if you ignore the context!"
-    ],
-    "why_interesting": "It’s the most dangerous statistical illusion in medicine and politics.",
-    "visual_elements": [
-      "Two hospitals side-by-side.",
-      "Pie charts for 'Easy' and 'Hard' surgeries.",
-      "A scoreboard showing A winning both categories.",
-      "A final reveal showing B winning the 'Grand Total' average."
-    ],
-    "hook": "Warning: Statistics can be used to prove the exact opposite of the truth.",
-    "estimated_duration": 60,
-    "quality_score": 88,
-    "quality_grade": "B"
-  },
-  {
-    "id": "geometry_040",
-    "title": "The Four Color Theorem",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "What is the minimum number of colors needed to color any map so that no two adjacent regions share a color?",
-    "solution_outline": [
-      "Try it with a complex map.",
-      "3 colors isn't enough for some shapes.",
-      "5 colors is easy to prove.",
-      "But math proves that *exactly* 4 colors is always enough for any 2D map.",
-      "It was the first major theorem proved by a computer."
-    ],
-    "why_interesting": "It’s a deceptively simple rule that governs everything from maps to cellular frequency networks.",
-    "visual_elements": [
-      "A blank map of imaginary countries.",
-      "Colors being dropped in like a paint bucket tool.",
-      "A 'Conflict' flash when two same colors touch.",
-      "The map completing perfectly with only 4 colors."
-    ],
-    "hook": "No matter how messy your map is, you only ever need four colors to make it perfect.",
-    "estimated_duration": 45,
-    "quality_score": 82,
-    "quality_grade": "B"
-  },
-  {
-    "id": "number_theory_041",
-    "title": "The Infinity of Primes",
-    "category": "number_theory",
-    "difficulty": "medium",
-    "problem_statement": "How do we know there isn't a 'biggest' prime number?",
-    "solution_outline": [
-      "Assume there *is* a biggest prime (P).",
-      "Multiply all primes together and add 1.",
-      "This new number isn't divisible by any of the existing primes (it always leaves a remainder of 1).",
-      "So, either this new number is prime, or it has a prime factor bigger than P.",
-      "Either way, you found a bigger prime! Contradiction."
-    ],
-    "why_interesting": "Euclid’s proof from 2,000 years ago is still the gold standard for logical elegance.",
-    "visual_elements": [
-      "A list of primes (2, 3, 5, 7, 11...).",
-      "A giant multiplication sign.",
-      "The '+1' glowing as the 'key' to the proof.",
-      "An infinite staircase of numbers."
-    ],
-    "hook": "Is there an end to the prime numbers? 2,000 years ago, Euclid proved they go on forever.",
-    "estimated_duration": 50,
-    "quality_score": 72,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_042",
-    "title": "The Hexagon's Efficiency",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "Why do bees use hexagons for their hives instead of squares or circles?",
-    "solution_outline": [
-      "Circles leave gaps (wasted space).",
-      "Squares and triangles have no gaps, but use more 'wall' material for the same volume.",
-      "The hexagon is the most efficient shape to tile a plane with the shortest perimeter.",
-      "Bees save the most wax while storing the most honey."
-    ],
-    "why_interesting": "It shows that nature is an expert mathematician, optimizing for resources.",
-    "visual_elements": [
-      "Circles, squares, and hexagons tiling the screen.",
-      "A 'Waste Meter' for the gaps between circles.",
-      "A 'Perimeter' measurement comparing squares and hexagons.",
-      "A honeycomb morphing into a geometric grid."
-    ],
-    "hook": "Bees are better at geometry than you. Here is why they chose the hexagon.",
-    "estimated_duration": 45,
-    "quality_score": 82,
-    "quality_grade": "B"
-  },
-  {
-    "id": "logic_puzzles_043",
-    "title": "The Birthday Trick (Binary)",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "I show you 5 cards with numbers. You tell me which cards your birthday appears on, and I’ll tell you the date. How?",
-    "solution_outline": [
-      "Each card represents a 'bit' in binary (1, 2, 4, 8, 16).",
-      "If your birthday is 21, it's 16 + 4 + 1.",
-      "It will appear on the '16' card, the '4' card, and the '1' card.",
-      "I just add the first numbers of the cards you picked!"
-    ],
-    "why_interesting": "It’s a fun way to introduce binary code through a 'psychic' trick.",
-    "visual_elements": [
-      "5 colorful cards with grids of numbers.",
-      "A user 'selecting' cards.",
-      "The first number of each card (top left) being highlighted.",
-      "The sum appearing instantly."
-    ],
-    "hook": "I can guess your birthday using just five cards and the secret power of binary.",
-    "estimated_duration": 50,
-    "quality_score": 92,
-    "quality_grade": "A"
-  },
-  {
-    "id": "geometry_044",
-    "title": "The Tusi Couple",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "How can you create a perfectly straight line using only rotating circles?",
-    "solution_outline": [
-      "Place a small circle inside a large one twice its size.",
-      "As the small circle rolls inside the large one...",
-      "A point on the rim of the small circle moves in a perfect, straight line.",
-      "This turns circular motion into linear motion!"
-    ],
-    "why_interesting": "It’s a visually stunning mechanical discovery that looks like an impossible illusion.",
-    "visual_elements": [
-      "A large circle with a smaller one inside.",
-      "The small circle spinning and rolling.",
-      "A red dot on the rim tracing a back-and-forth line.",
-      "The dot morphing into a piston or mechanical part."
-    ],
-    "hook": "Watch this: two circles spinning together can actually draw a perfectly straight line.",
-    "estimated_duration": 45,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "probability_045",
-    "title": "The Infinite Monkey Theorem",
-    "category": "probability",
-    "difficulty": "easy",
-    "problem_statement": "If a monkey hits keys at random on a typewriter for an infinite amount of time, will it eventually write Hamlet?",
-    "solution_outline": [
-      "The probability is incredibly small (1/26 per letter).",
-      "But in an infinite timeline, any event with a non-zero probability *must* occur.",
-      "Not just once, but an infinite number of times.",
-      "It’s the sheer scale of 'infinity' that our brains can't grasp."
-    ],
-    "why_interesting": "It’s a fun way to talk about the absolute certainty of probability at an infinite scale.",
-    "visual_elements": [
-      "A monkey at a typewriter.",
-      "Gibberish text flying across the screen.",
-      "A single word 'HAMLET' appearing in gold.",
-      "An 'Infinity' symbol expanding to fill the screen."
-    ],
-    "hook": "If a monkey typed forever, would it eventually write Shakespeare? Math says... yes.",
-    "estimated_duration": 40,
-    "quality_score": 78,
-    "quality_grade": "C"
-  },
-  {
-    "id": "algebra_046",
-    "title": "The Secret of 11",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "How do you multiply any 2-digit number by 11 in your head in 1 second?",
-    "solution_outline": [
-      "Take 35 x 11.",
-      "Split the 3 and the 5.",
-      "Add them: 3 + 5 = 8.",
-      "Stick the 8 in the middle: 385.",
-      "If the sum is > 10 (like 87), carry the 1."
-    ],
-    "why_interesting": "It’s a 'human calculator' trick that makes viewers feel instantly smarter.",
-    "visual_elements": [
-      "Large numbers (e.g., 42 x 11).",
-      "The digits '4' and '2' sliding apart.",
-      "A plus sign appearing between them.",
-      "The result '462' snapping together."
-    ],
-    "hook": "Multiply any two-digit number by 11 in your head faster than a calculator.",
-    "estimated_duration": 40,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_047",
-    "title": "The Borromean Rings",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "Can you link three rings together so that if you remove any *one* ring, the other two become completely disconnected?",
-    "solution_outline": [
-      "This is called 'Brunnian linkage'.",
-      "No two rings are actually linked to each other.",
-      "They are only linked when all three are present.",
-      "It’s a metaphor for strength through unity—and it’s a topological marvel."
-    ],
-    "why_interesting": "It challenges the idea that a chain is only as strong as its individual links.",
-    "visual_elements": [
-      "3D render of three interlocked rings.",
-      "One ring 'breaking' and disappearing.",
-      "The other two falling apart instantly.",
-      "A diagram showing the 'over-under' pattern."
-    ],
-    "hook": "These three rings are interlocked, but no two of them are actually touching.",
-    "estimated_duration": 50,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "logic_puzzles_048",
-    "title": "The Locker Problem",
-    "category": "number_theory",
-    "difficulty": "medium",
-    "problem_statement": "100 lockers are closed. 100 students walk by. Student 1 opens every locker. Student 2 closes every 2nd. Student 3 toggles every 3rd. Who is left open?",
-    "solution_outline": [
-      "A locker is toggled for every divisor it has.",
-      "Locker 12 is toggled by 1, 2, 3, 4, 6, 12 (6 times = closed).",
-      "Only numbers with an *odd* number of divisors will stay open.",
-      "Only perfect squares (1, 4, 9, 16...) have an odd number of divisors.",
-      "Why? Because their square root has no 'partner' factor."
-    ],
-    "why_interesting": "It connects a physical process to a deep property of square numbers.",
-    "visual_elements": [
-      "A row of locker icons.",
-      "Students running by, flipping the status (Open/Closed).",
-      "A list of divisors for a few numbers.",
-      "The perfect squares glowing at the end (1, 4, 9, 16, 25...)."
-    ],
-    "hook": "If 100 students play a game with 100 lockers, only a few will stay open. Can you guess which ones?",
-    "estimated_duration": 60,
-    "quality_score": 72,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_049",
-    "title": "The Napkin Ring Paradox",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "If you drill a hole through a sphere such that the remaining 'ring' is 6 inches tall, what is its volume?",
-    "solution_outline": [
-      "Wait—I didn't tell you the size of the sphere!",
-      "Does it matter?",
-      "Surprisingly, NO. The volume of the ring only depends on its height (h).",
-      "A ring from a marble and a ring from a planet have the same volume if they are both 6 inches tall."
-    ],
-    "why_interesting": "It feels like a piece of information is missing, but the variables cancel out perfectly in the integral.",
-    "visual_elements": [
-      "A small sphere and a giant sphere.",
-      "A drill removing the core of both.",
-      "The resulting 'napkin rings' being compared.",
-      "The volume formula simplifying as the radius (R) disappears."
-    ],
-    "hook": "I can tell you the volume of this shape even if I don't know how big it is.",
-    "estimated_duration": 55,
-    "quality_score": 92,
-    "quality_grade": "A"
-  },
-  {
-    "id": "geometry_050",
-    "title": "The Sum of All Angles",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "What is the sum of the exterior angles of any polygon?",
-    "solution_outline": [
-      "Start at one vertex of a triangle and walk around.",
-      "Every time you turn, you turn by the 'exterior angle'.",
-      "By the time you get back to the start, you've made a full circle.",
-      "So it's always 360°, whether it's a triangle or a 100-sided shape!"
-    ],
-    "why_interesting": "While interior angles change (180, 360, 540...), the exterior sum is a universal constant.",
-    "visual_elements": [
-      "A stick figure walking along the edge of a polygon.",
-      "The figure 'turning' at each corner.",
-      "The turn angles being collected into a circle in the center.",
-      "Different polygons (square, hexagon, star) all resulting in 360°."
-    ],
-    "hook": "No matter how many sides a shape has, if you walk around it, you always turn exactly 360 degrees.",
-    "estimated_duration": 45,
-    "quality_score": 82,
-    "quality_grade": "B"
-  },
-  {
-    "id": "geo_20260318201205_001",
-    "title": "The Earth's Belt Paradox",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "If you wrap a rope tightly around the Earth's equator, then add just 1 meter to the rope's length and prop it up evenly, could a cat crawl under it?",
-    "solution_outline": [
-      "Circumference (C) = 2πr.",
-      "New Circumference (C + 1) = 2π(r + h).",
-      "Subtract the equations: 1 = 2πh.",
-      "Solve for h: h = 1 / (2π) ≈ 0.16 meters (16 cm).",
-      "Conclusion: 16cm is plenty of room for a cat (and even some small dogs)!"
-    ],
-    "why_interesting": "Most people assume 1 meter added to a 40,000km rope would result in a microscopic gap, but it's actually over 6 inches regardless of the planet's size.",
-    "visual_elements": [
-      "Animation of Earth with a tight red line.",
-      "The line expands slightly and turns blue.",
-      "A 3D cat icon walking under the gap.",
-      "Formula derivation appearing in sync with audio."
-    ],
-    "hook": "Would you believe that adding just one meter of rope to a line wrapped around the entire Earth creates a gap big enough for a cat to walk under?",
-    "estimated_duration": 50,
     "quality_score": 90,
     "quality_grade": "A"
   },
   {
-    "id": "geometry_002",
-    "title": "The Napkin Ring Mystery",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "If you drill a hole through a sphere such that the remaining 'ring' is 6cm tall, what is its volume? Note: I haven't told you the size of the sphere!",
-    "solution_outline": [
-      "Show a sphere with a cylindrical hole through the center.",
-      "The volume of the ring is V = πh³/6 (Cavalieri's Principle).",
-      "Notice the radius of the original sphere (R) cancels out entirely.",
-      "Plug in h=6: Volume = π(6³)/6 = 36π.",
-      "The result is the same whether the sphere is the size of a marble or the Sun!"
-    ],
-    "why_interesting": "It is completely counterintuitive that the volume depends only on the height of the ring and not the radius of the sphere it came from.",
-    "visual_elements": [
-      "A sphere being 'drilled' through to create a napkin ring shape.",
-      "A small sphere and a giant sphere both resulting in the same height 'h'.",
-      "Calculation showing 'R' variables disappearing.",
-      "Final volume comparison overlay."
-    ],
-    "hook": "This geometry puzzle has a result so impossible, you'll think I'm lying: the size of the sphere doesn't matter.",
-    "estimated_duration": 55,
-    "quality_score": 72,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_003",
-    "title": "The Rolling Coin Lie",
+    "id": "chem_005",
+    "title": "The Surface Area Explosion",
     "category": "geometry",
     "difficulty": "easy",
-    "problem_statement": "If you roll a coin around another identical coin without slipping, how many times does the outer coin rotate when it returns to the start?",
+    "problem_statement": "If you take a 1-meter cube of a reactant and crush it into 1-millimeter cubes, by what factor does the total surface area increase?",
     "solution_outline": [
-      "Visually track a point on the outer coin.",
-      "Most guess 1 rotation because the circumferences are equal.",
-      "As the coin travels, it rotates due to the path AND its own circumference.",
-      "It actually completes 2 full rotations.",
-      "This is known as the Coin Rotation Paradox."
+      "Original surface area of 1m cube: 6 square meters.",
+      "1m cube contains 1 billion 1mm cubes (1000 x 1000 x 1000).",
+      "Surface area of one 1mm cube: 6 x (0.001)^2 = 0.000006 m2.",
+      "Total new surface area: 1,000,000,000 x 0.000006 = 6,000 m2.",
+      "Result: The surface area increases by 1000 times."
     ],
-    "why_interesting": "Intuition says 1:1 ratio equals 1 rotation, but the path length of the center of the moving coin is actually 2π(2r).",
+    "why_interesting": "It explains why fine powders react instantly (like dust explosions) while solids are stable.",
     "visual_elements": [
-      "Two quarters side-by-side.",
-      "Animation of the outer coin rolling around the inner one.",
-      "An arrow on the coin counting '1' and then '2' rotations.",
-      "Comparison to a coin moving in a straight line."
+      "A single large cube shattering into millions of tiny sparks.",
+      "The surface area 'unfolding' to cover a whole football field.",
+      "A comparison text: '1 Table' vs '12 Football Fields'."
     ],
-    "hook": "If you roll one coin around another, how many times does it spin? The answer isn't what you think.",
-    "estimated_duration": 45,
-    "quality_score": 82,
-    "quality_grade": "B"
-  },
-  {
-    "id": "geometry_004",
-    "title": "The Zoom-Out Polygon Trick",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "What is the sum of the exterior angles of any convex polygon, whether it has 3 sides or 3 million?",
-    "solution_outline": [
-      "Show a messy, complex polygon with exterior angle lines extended.",
-      "Imagine an observer standing on the perimeter.",
-      "As you 'zoom out' or shrink the polygon to a single point, the angles stay the same.",
-      "The exterior angles eventually form a perfect circle.",
-      "Therefore, the sum is always 360 degrees."
-    ],
-    "why_interesting": "It simplifies a seemingly complex calculation (depending on side count) into a universal constant that is visually obvious once you 'shrink' the shape.",
-    "visual_elements": [
-      "A complex 8-sided polygon.",
-      "Arrows showing the exterior angles.",
-      "A 'shrinking' animation where the polygon disappears and only the angles meet at a point.",
-      "The angles forming a perfect circle."
-    ],
-    "hook": "No matter how many sides a shape has, its exterior angles always hide a perfect circle.",
-    "estimated_duration": 40,
-    "quality_score": 97,
-    "quality_grade": "A"
-  },
-  {
-    "id": "geo_20260318201205_005",
-    "title": "The Magic of Mamikon’s Ring",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "How do you find the area of a ring (annulus) if you only know the length of a line tangent to the inner circle?",
-    "solution_outline": [
-      "Draw a ring with a chord of the outer circle that is tangent to the inner circle.",
-      "Let the chord length be L.",
-      "The area is simply π(L/2)².",
-      "Show the 'Mamikon' sweep: moving the chord segments to a common center.",
-      "The area of the ring is identical to the area of a circle with diameter L!"
-    ],
-    "why_interesting": "You don't need to know the inner or outer radius separately; the 'sweep' method turns a complex subtraction problem into a single simple circle.",
-    "visual_elements": [
-      "A ring/annulus with a horizontal tangent line.",
-      "The tangent line 'sweeping' or rotating inward to form a solid circle.",
-      "Comparison: The area of the sweep = the area of the ring.",
-      "Formula appearing: Area = π(L/2)²."
-    ],
-    "hook": "Can you calculate the area of this ring without knowing how big the hole is? Using a 2,000-year-old trick, you can.",
-    "estimated_duration": 50,
-    "quality_score": 92,
-    "quality_grade": "A"
-  },
-  {
-    "id": "geometry_006",
-    "title": "Viviani’s Peaceful Point",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "Pick any point inside an equilateral triangle. If you measure the perpendicular distance to all three sides, what happens to the sum of those distances as you move the point?",
-    "solution_outline": [
-      "Draw an equilateral triangle and a random point inside.",
-      "Draw three lines from the point to the sides (altitudes).",
-      "Animate the point moving around wildly.",
-      "Show that the sum of these three lines always equals the total height of the triangle.",
-      "Area method: Sum of 3 smaller triangle areas = Total Area."
-    ],
-    "why_interesting": "No matter how much you move the point, the 'total distance' is an invariant constant. It’s a beautiful example of geometric conservation.",
-    "visual_elements": [
-      "Equilateral triangle with a glowing moving dot.",
-      "Three colored lines (red, blue, green) extending to the sides.",
-      "A 'bar chart' on the side showing the three colors stacking to a constant height.",
-      "The point hitting the corner to show the sum equals the triangle's altitude."
-    ],
-    "hook": "This point can move anywhere it wants, but it can't change one simple rule of the universe.",
-    "estimated_duration": 45,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_007",
-    "title": "The Square in the Arch",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "Which is bigger: A square inscribed in a semicircle, or two squares side-by-side in a full circle of the same radius?",
-    "solution_outline": [
-      "Compare a square in a semicircle vs. two squares in a circle.",
-      "For the semicircle: (s/2)² + s² = R² -> 1.25s² = R².",
-      "For the full circle: s² + s² = R² (not quite, the corners must touch).",
-      "Actually, show that a square in a semicircle is exactly 2/5 the area of the semicircle.",
-      "Visual reveal: They are related by the Golden Ratio!"
-    ],
-    "why_interesting": "The way squares fit into curves often leads to unexpected ratios like the square root of 5 or the Golden Ratio, making it look 'natural'.",
-    "visual_elements": [
-      "A semi-circle with a square perfectly fitted inside.",
-      "Lines from the center to the top corners forming a right triangle.",
-      "Pythagorean theorem calculation appearing on screen.",
-      "A side-by-side comparison with a square in a full circle."
-    ],
-    "hook": "Architects use this geometry every day, but the math behind fitting a square into an arch is surprisingly elegant.",
-    "estimated_duration": 55,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "geometry_008",
-    "title": "The Area of a Heart",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "Is there a simple way to calculate the area of a heart shape made of a square and two semicircles?",
-    "solution_outline": [
-      "Draw a square tilted 45 degrees.",
-      "Add two semicircles to the top two sides.",
-      "Visually 'cut' the semicircles and move them.",
-      "They fit perfectly into the square's footprint if rearranged, or simply calculate Area = Square + 1 Full Circle.",
-      "Side 'a' of square = diameter of circle. Total Area = a² + π(a/2)²."
-    ],
-    "why_interesting": "It demystifies a complex 'romantic' shape into two of the most basic geometric primitives in seconds.",
-    "visual_elements": [
-      "A heart shape breaking apart into a square and two half-moons.",
-      "The two half-moons sliding together to form a circle.",
-      "The square rotating to show its orientation.",
-      "Final formula: a² + πr²."
-    ],
-    "hook": "The geometry of a heart is simpler than your last relationship.",
-    "estimated_duration": 40,
-    "quality_score": 82,
-    "quality_grade": "B"
-  },
-  {
-    "id": "geo_20260318201205_009",
-    "title": "The Pizza Tangent Theorem",
-    "category": "geometry",
-    "difficulty": "easy",
-    "problem_statement": "If you cut a pizza off-center but with 45-degree angles, who gets more crust: you or your friend?",
-    "solution_outline": [
-      "Show a circle with a point NOT in the center.",
-      "Draw 8 slices by rotating a line 45 degrees each time.",
-      "Color the slices alternately (A, B, A, B...).",
-      "The sum of the areas of the 'A' slices equals the 'B' slices.",
-      "This is the 'Pizza Theorem'—it works for any point as long as the number of cuts is 8, 12, 16..."
-    ],
-    "why_interesting": "Even though the slices are different shapes and sizes because they are off-center, the total amount of pizza is perfectly fair.",
-    "visual_elements": [
-      "A pizza with a dot off to the side.",
-      "The 'pizza cutter' making 4 distinct lines through that dot.",
-      "Slices alternating colors (Orange and Yellow).",
-      "An 'Equal' sign appearing between the total orange and yellow areas."
-    ],
-    "hook": "If you ever fight over pizza slices, geometry has the perfect solution for a fair cut every time.",
+    "hook": "Crushing a chemical doesn't change its mass, but it changes everything else.",
     "estimated_duration": 50,
     "quality_score": 82,
     "quality_grade": "B"
   },
   {
-    "id": "geometry_010",
-    "title": "Pick’s Magic Grid",
-    "category": "geometry",
+    "id": "chem_006",
+    "title": "The DNA Combinations",
+    "category": "combinatorics",
     "difficulty": "easy",
-    "problem_statement": "How can you find the exact area of a crazy-looking shape just by counting dots?",
+    "problem_statement": "DNA uses 4 bases (A, C, G, T). A 'codon' is a sequence of 3 bases. How many possible unique codons can exist to code for amino acids?",
     "solution_outline": [
-      "Show a grid of dots (lattice points).",
-      "Draw a complex polygon whose corners land on dots.",
-      "Count interior dots (I) and dots on the boundary (B).",
-      "Formula: Area = I + (B/2) - 1.",
-      "Demonstrate with a simple square, then a complex star."
+      "There are 3 slots in a codon.",
+      "Each slot has 4 possibilities.",
+      "Use the multiplication rule: 4 x 4 x 4 = 64.",
+      "Compare this to the 20 common amino acids (explaining redundancy)."
     ],
-    "why_interesting": "It replaces difficult trigonometry and calculus with simple counting, and it works for *any* non-self-intersecting polygon on a grid.",
+    "why_interesting": "It shows how life uses simple math to create enough diversity to code for complex proteins.",
     "visual_elements": [
-      "A pegboard (geoboard) style grid.",
-      "A rubber band forming a jagged shape.",
-      "Interior dots glowing green; boundary dots glowing red.",
-      "The formula calculating the area instantly as dots are counted."
+      "A DNA double helix spinning.",
+      "Three empty slots filling with combinations of letters A, C, G, T.",
+      "A 'Counter' rapidly cycling through all 64 possibilities."
     ],
-    "hook": "Stop using formulas! You can find the area of any shape on a grid just by counting.",
-    "estimated_duration": 50,
-    "quality_score": 97,
-    "quality_grade": "A"
-  },
-  {
-    "id": "pro_20260318201230_001",
-    "title": "The Monty Hall Mind-Bender",
-    "category": "probability",
-    "difficulty": "easy",
-    "problem_statement": "You're on a game show with 3 doors. Behind one is a car; behind the others, goats. You pick Door 1. The host, who knows what's behind the doors, opens Door 3 to reveal a goat. He asks: 'Do you want to switch to Door 2?' Should you?",
-    "solution_outline": [
-      "Initially, you have a 1/3 chance of picking the car.",
-      "There is a 2/3 chance the car is behind one of the other two doors.",
-      "The host effectively filters out a 'wrong' choice from that 2/3 group.",
-      "Switching transfers that full 2/3 probability to the remaining door."
-    ],
-    "why_interesting": "It is famously counterintuitive; even math professors have argued that switching shouldn't matter (but it does!).",
-    "visual_elements": [
-      "3 colorful doors with hidden silhouettes.",
-      "Probability percentages floating above doors that shift when one opens.",
-      "A 'split screen' showing 100 trials happening simultaneously to show the win rate."
-    ],
-    "hook": "Would you bet your dream car on a 50/50 coin flip, or a 66% guarantee?",
-    "estimated_duration": 50,
-    "quality_score": 88,
-    "quality_grade": "B"
-  },
-  {
-    "id": "pro_20260318201230_002",
-    "title": "The Birthday Paradox",
-    "category": "probability",
-    "difficulty": "easy",
-    "problem_statement": "How many people do you need in a room for there to be a 50% chance that two of them share the exact same birthday?",
-    "solution_outline": [
-      "Don't calculate the chance of a match; calculate the chance of NO match.",
-      "The first person can have any day. The second has 364/365 choices, the third 363/365, etc.",
-      "When you multiply these fractions, the probability drops surprisingly fast.",
-      "At just 23 people, the chance of no matches drops below 50%."
-    ],
-    "why_interesting": "Most people guess 183 (half of 365), but the real answer is a tiny fraction of that.",
-    "visual_elements": [
-      "A room filling up with stick figures.",
-      "Lines connecting every person to show the number of possible pairs growing exponentially.",
-      "A rapidly descending graph line hitting the 50% mark at 23."
-    ],
-    "hook": "In a room of only 23 people, there’s a 50% chance two people share a birthday.",
-    "estimated_duration": 45,
-    "quality_score": 93,
-    "quality_grade": "A"
-  },
-  {
-    "id": "prob_003",
-    "title": "The Tuesday Boy Paradox",
-    "category": "probability",
-    "difficulty": "medium",
-    "problem_statement": "I have two children. One is a boy born on a Tuesday. What is the probability that the other child is also a boy?",
-    "solution_outline": [
-      "List the combinations of gender and day (14 possibilities: B-Mon, B-Tue... G-Sun).",
-      "Create a grid of all 196 possible combinations for two children.",
-      "Highlight only pairs where at least one is a 'Tuesday Boy'.",
-      "Count the 'Two Boy' pairs vs total highlighted pairs: it’s 13/27, not 1/2."
-    ],
-    "why_interesting": "It seems like the 'Tuesday' part should be irrelevant information, but it fundamentally changes the sample space.",
-    "visual_elements": [
-      "A 14x14 grid of icons (Boy/Girl icons with day initials).",
-      "A 'highlight' effect that eliminates 169 boxes instantly.",
-      "A zoom-in on the remaining 27 boxes to count the winners."
-    ],
-    "hook": "Does knowing a child was born on a Tuesday change the chance of their sibling being a boy?",
-    "estimated_duration": 55,
-    "quality_score": 88,
-    "quality_grade": "B"
-  },
-  {
-    "id": "prob_004",
-    "title": "The Broken Stick Triangle",
-    "category": "probability",
-    "difficulty": "medium",
-    "problem_statement": "If you break a stick at two random points, what is the probability that the three pieces can form a triangle?",
-    "solution_outline": [
-      "For a triangle, no one side can be longer than the sum of the other two (each side < 0.5 length).",
-      "Plot the two break points (x and y) on a square coordinate plane (0 to 1).",
-      "The 'triangle inequality' constraints create a specific shaded region.",
-      "The area of this region is exactly 1/4 of the total square."
-    ],
-    "why_interesting": "It turns a physical/random problem into a beautiful 2D geometric area problem.",
-    "visual_elements": [
-      "An animation of a stick snapping and pieces failing to touch.",
-      "A 2D graph appearing and being shaded into a smaller triangle.",
-      "3D folding of the stick to show the 'fail' state vs 'win' state."
-    ],
-    "hook": "Break a stick twice—what are the odds you can actually make a triangle?",
-    "estimated_duration": 50,
-    "quality_score": 75,
-    "quality_grade": "C"
-  },
-  {
-    "id": "prob_005",
-    "title": "The False Positive Trap",
-    "category": "probability",
-    "difficulty": "medium",
-    "problem_statement": "A disease affects 1 in 1,000 people. A test is 99% accurate. You test positive. What is the probability you actually have the disease?",
-    "solution_outline": [
-      "Imagine 1,000 people. 1 has it, 999 don't.",
-      "The 1 person tests positive (True Positive).",
-      "1% of the 999 healthy people also test positive (about 10 False Positives).",
-      "Total positives = 11. Your chance is 1 out of 11, or about 9%."
-    ],
-    "why_interesting": "Even with a 99% accurate test, a positive result often means you are likely healthy due to the 'Base Rate Fallacy'.",
-    "visual_elements": [
-      "A massive grid of 1,000 gray dots.",
-      "One dot turns red (sick), but 10 healthy dots turn 'false' yellow.",
-      "The camera zooms in only on the colored dots, ignoring the gray ones."
-    ],
-    "hook": "Your doctor says your test is 99% accurate and you tested positive. Don't panic yet.",
-    "estimated_duration": 55,
-    "quality_score": 73,
-    "quality_grade": "C"
-  },
-  {
-    "id": "prob_006",
-    "title": "The 3-Coin Paradox (Bertrand’s Box)",
-    "category": "probability",
-    "difficulty": "easy",
-    "problem_statement": "Three boxes: One has 2 gold coins, one has 2 silver, one has 1 of each. You pick a box at random and pull out 1 gold coin. What’s the chance the other coin in that box is also gold?",
-    "solution_outline": [
-      "Most people say 1/2 because it’s either the GG box or the GS box.",
-      "But you didn't pick a box; you picked a coin.",
-      "There are 3 total gold coins you could have grabbed (G1, G2 from Box 1, or G3 from Box 3).",
-      "In 2 of those 3 cases, the other coin is gold. The answer is 2/3."
-    ],
-    "why_interesting": "It forces you to realize that having 'already seen' a coin changes the weighting of which box you're holding.",
-    "visual_elements": [
-      "Three literal wooden chests opening to show coins.",
-      "Labeling the coins G1, G2, G3 so viewers can track them.",
-      "A 'choice' path showing that the GS box only has 1 way to start with gold, while GG has 2."
-    ],
-    "hook": "You just found a gold coin. Is the next one gold too? Most people guess wrong.",
-    "estimated_duration": 45,
-    "quality_score": 88,
-    "quality_grade": "B"
-  },
-  {
-    "id": "prob_007",
-    "title": "The Pattern Race (Penney’s Game)",
-    "category": "probability",
-    "difficulty": "medium",
-    "problem_statement": "We flip a coin. You choose the sequence Heads-Heads-Tails (HHT). I choose Tails-Heads-Heads (THH). Whoever's sequence appears first wins. Who is more likely to win?",
-    "solution_outline": [
-      "It seems like a fair 50/50 race, but it's not.",
-      "If the sequence starts HH, you win. But if a T appears anywhere before your HH, I will almost always win.",
-      "My sequence (THH) 'blocks' yours (HHT).",
-      "The math shows THH wins 75% of the time."
-    ],
-    "why_interesting": "It’s a non-transitive game (like Rock-Paper-Scissors), meaning for any sequence you pick, I can pick one that beats it.",
-    "visual_elements": [
-      "A ticker tape of H and T symbols moving rapidly.",
-      "A 'Pac-Man' like icon of the THH sequence chasing the HHT sequence.",
-      "A win-loss counter showing THH dominating over many trials."
-    ],
-    "hook": "I bet I can beat your 'random' coin sequence 75% of the time.",
-    "estimated_duration": 60,
-    "quality_score": 78,
-    "quality_grade": "C"
-  },
-  {
-    "id": "prob_008",
-    "title": "Simpson’s Paradox: The Basketball Lie",
-    "category": "probability",
-    "difficulty": "medium",
-    "problem_statement": "Player A has a better shooting percentage than Player B in 2022. Player A ALSO has a better percentage in 2023. Is it possible Player B was the better shooter overall?",
-    "solution_outline": [
-      "Yes! It depends on the number of shots taken (the weights).",
-      "Example: Player A 9/10 in 2022 (90%) and 1/10 in 2023 (10%). Total: 10/20 (50%).",
-      "Player B: 8/80 in 2022 (10%) and 9/10 in 2023 (90%). Total: 17/90 (nearly 20%). Wait, bad example.",
-      "Correct Math: A (1/10, 100/100) vs B (0/1, 99/100). If weights shift, the total average flips."
-    ],
-    "why_interesting": "It proves that data can be technically true in parts but totally misleading as a whole.",
-    "visual_elements": [
-      "A side-by-side scoreboard for two years.",
-      "Bar charts that are higher for Player A in both years.",
-      "A 'merging' animation where the total bar for Player B magically ends up higher."
-    ],
-    "hook": "How can a basketball player be better every single year, but worse overall?",
-    "estimated_duration": 55,
-    "quality_score": 83,
-    "quality_grade": "B"
-  },
-  {
-    "id": "prob_009",
-    "title": "The 37% Rule (Optimal Stopping)",
-    "category": "probability",
-    "difficulty": "easy",
-    "problem_statement": "You are interviewing 100 candidates. You must hire one on the spot or move on forever. How do you maximize your chance of getting the very best one?",
-    "solution_outline": [
-      "If you pick too early, you miss better people. If you wait too long, the best one is gone.",
-      "The math says: Interview the first 37% and hire NO ONE.",
-      "Remember the best score from that 'look' phase.",
-      "Hire the very next person who beats that score.",
-      "This gives you the highest mathematical probability of success."
-    ],
-    "why_interesting": "It's a real-world application of probability used for dating, house hunting, and hiring.",
-    "visual_elements": [
-      "A conveyor belt of candidates.",
-      "A 'Red Zone' for the first 37 candidates and a 'Green Zone' for the rest.",
-      "A 'Success' meter that peaks at the 37% mark."
-    ],
-    "hook": "Tired of missing out? Here is the mathematical formula for the perfect decision.",
+    "hook": "Life's entire blueprint is written in a math code of just 64 words.",
     "estimated_duration": 45,
     "quality_score": 78,
     "quality_grade": "C"
   },
   {
-    "id": "prob_010",
-    "title": "The Random Chord (Bertrand's Paradox)",
-    "category": "probability",
+    "id": "chem_007",
+    "title": "Mixing Spirits Logic",
+    "category": "logic_puzzles",
     "difficulty": "medium",
-    "problem_statement": "Draw a random chord in a circle. What is the probability that it's longer than the side of an inscribed equilateral triangle?",
+    "problem_statement": "You have 50ml of water and 50ml of pure ethanol. When you mix them, why is the total volume only 96ml instead of 100ml?",
     "solution_outline": [
-      "The answer depends on how you define 'random'.",
-      "Method 1 (Random endpoints): 1/3.",
-      "Method 2 (Random radius): 1/2.",
-      "Method 3 (Random midpoint): 1/4.",
-      "The paradox is that 'random' isn't well-defined without a process!"
+      "Explain the concept of 'packing efficiency' or 'molecular fit'.",
+      "Water molecules are small; ethanol molecules are larger and have gaps.",
+      "The smaller water molecules nestle into the spaces between ethanol molecules.",
+      "It's like mixing 1 liter of marbles and 1 liter of sand—the sand fills the gaps."
     ],
-    "why_interesting": "It reveals a deep flaw in how we think about probability: the 'how' matters as much as the 'what'.",
+    "why_interesting": "It challenges the basic assumption that 1+1 always equals 2 in physical space.",
     "visual_elements": [
-      "A circle with a glowing triangle inside.",
-      "Three different animations showing how to 'randomly' pick a chord.",
-      "A final split screen showing three different valid answers (1/3, 1/2, 1/4)."
+      "Two graduated cylinders (50ml each) being poured into one.",
+      "An animation of 'sand' falling between 'marbles'.",
+      "The liquid level stopping below the 100ml line."
     ],
-    "hook": "What if I told you a simple math question could have three different 'correct' answers?",
-    "estimated_duration": 60,
-    "quality_score": 90,
-    "quality_grade": "A"
-  },
-  {
-    "id": "number_theory_001",
-    "title": "The Magic of 6174",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "Pick any 4-digit number (at least two digits different), arrange the digits in descending then ascending order, and subtract. Repeat the process. Why do you always end up at 6174?",
-    "solution_outline": [
-      "Explain the Kaprekar's Routine: take 4321 - 1234 = 3087.",
-      "Repeat the process with 3087: 8730 - 0378 = 8352.",
-      "Show that 6174 is a 'fixed point': 7641 - 1467 = 6174.",
-      "State that every 4-digit number hits this 'black hole' in 7 steps or less."
-    ],
-    "why_interesting": "It feels like a magic trick where the universe has a 'default' 4-digit number.",
-    "visual_elements": [
-      "A spinning slot machine showing random 4-digit numbers.",
-      "Fast-paced subtraction animations with numbers rearranging.",
-      "A glowing 'black hole' effect around the number 6174.",
-      "A counter showing 'Steps to 6174' for different examples."
-    ],
-    "hook": "Pick a 4-digit number—any number—and I’ll show you why they all lead to the same mysterious 'black hole' of math.",
+    "hook": "In chemistry, 50 plus 50 does not always equal 100.",
     "estimated_duration": 50,
-    "quality_score": 87,
-    "quality_grade": "B"
-  },
-  {
-    "id": "number_theory_002",
-    "title": "The Odd Way to Squares",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "Can you prove that the sum of the first 'n' odd numbers is always a perfect square using only blocks?",
-    "solution_outline": [
-      "Show 1 block (1 squared).",
-      "Add 3 blocks around it to form a 2x2 square (2 squared).",
-      "Add 5 blocks around that to form a 3x3 square (3 squared).",
-      "Conclude that adding the next odd number always completes the next 'L-shell' of a square."
-    ],
-    "why_interesting": "It transforms an algebraic identity [1+3+...+(2n-1) = n^2] into a simple, undeniable visual truth.",
-    "visual_elements": [
-      "Brightly colored unit squares (Tetris style).",
-      "An 'L' shape of blocks flying in to dock with a previous square.",
-      "A running tally: 1+3=4, 1+3+5=9, 1+3+5+7=16.",
-      "The square growing exponentially on screen."
-    ],
-    "hook": "Stop memorizing your square numbers and start adding odd ones instead!",
-    "estimated_duration": 45,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "number_theory_003",
-    "title": "The Unbeatable 9 Trick",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "How can you tell if a massive 20-digit number is divisible by 9 in just two seconds?",
-    "solution_outline": [
-      "Introduce the 'Sum of Digits' rule: if the sum is divisible by 9, the number is too.",
-      "Demonstrate with a number like 123,453 (1+2+3+4+5+3 = 18).",
-      "Since 18 is 9x2, the big number is divisible by 9.",
-      "Briefly explain that every power of 10 is 1 more than a multiple of 9 (10=9+1, 100=99+1), so only the digits matter."
-    ],
-    "why_interesting": "It gives the viewer a 'superpower' to calculate faster than a calculator.",
-    "visual_elements": [
-      "A giant, intimidating number stretching across the screen.",
-      "Digits popping out and sliding into a '+' addition line.",
-      "A 'Divisibility Meter' that flashes green when the sum hits a multiple of 9.",
-      "A quick 'Proof' visual showing 100 being broken into 99 + 1."
-    ],
-    "hook": "Can you tell if this giant number is divisible by 9 without using a calculator? You actually can, and it takes two seconds.",
-    "estimated_duration": 40,
-    "quality_score": 92,
-    "quality_grade": "A"
-  },
-  {
-    "id": "num_20260318201258_004",
-    "title": "The 3n+1 Black Hole",
-    "category": "number_theory",
-    "difficulty": "medium",
-    "problem_statement": "Pick any number. If it's even, halve it. If it's odd, triple it and add 1. Why do we always end up in a 4-2-1 loop?",
-    "solution_outline": [
-      "Define the Collatz Conjecture rules clearly.",
-      "Trace the path of 13: 13 -> 40 -> 20 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1.",
-      "Show a 'Collatz Tree' where many numbers all flow into the 4-2-1 loop.",
-      "Mention that no mathematician in history has ever proven this works for *every* number."
-    ],
-    "why_interesting": "It is the simplest unsolved problem in mathematics; even a child understands the rules, but no genius can prove it.",
-    "visual_elements": [
-      "A flow chart with numbers moving like water through pipes.",
-      "A dramatic zoom-out to show a massive 'Collatz Map' or 'Hailstone' graph.",
-      "Text overlay: 'UNSOLVED' in glitchy font.",
-      "Rapid-fire numbers jumping up and down like a roller coaster."
-    ],
-    "hook": "This is the simplest math problem that no one in the world can solve.",
-    "estimated_duration": 55,
     "quality_score": 75,
     "quality_grade": "C"
   },
   {
-    "id": "number_theory_005",
-    "title": "Why 1 is the Most Popular Number",
-    "category": "number_theory",
-    "difficulty": "medium",
-    "problem_statement": "In real-world data like stock prices or populations, which digit do you think appears most often as the *first* digit?",
-    "solution_outline": [
-      "Reveal Benford's Law: The number 1 is the leading digit ~30% of the time, while 9 is only ~5%.",
-      "Explain that growth is logarithmic: to get from 1 to 2 is a 100% increase, but 8 to 9 is only 12.5%.",
-      "Show that numbers spend more 'time' starting with 1 as they grow.",
-      "Mention this is used to catch tax fraud and fake data."
-    ],
-    "why_interesting": "It’s totally counterintuitive—we expect all digits 1-9 to be equally likely (11% each).",
-    "visual_elements": [
-      "A bar chart showing the steep drop from digit 1 to 9.",
-      "Real-world icons: Receipts, globes (population), and stock tickers.",
-      "A 'Growth Slider' showing a number doubling and staying in the '1' zone longer.",
-      "A 'Fraud Detected' stamp over fake-looking data."
-    ],
-    "hook": "If you look at the first digit of every number in this newspaper, the number 1 will appear way more than the number 9.",
-    "estimated_duration": 60,
-    "quality_score": 72,
-    "quality_grade": "C"
-  },
-  {
-    "id": "number_theory_006",
-    "title": "The Taxicab Mystery (1729)",
-    "category": "number_theory",
-    "difficulty": "medium",
-    "problem_statement": "What’s so special about the number 1729?",
-    "solution_outline": [
-      "Tell the story of Hardy visiting Ramanujan in the hospital.",
-      "Hardy said his taxi number (1729) was 'dull'. Ramanujan disagreed instantly.",
-      "Show 1729 = 1³ + 12³ AND 1729 = 9³ + 10³.",
-      "It's the smallest number expressible as the sum of two cubes in two different ways."
-    ],
-    "why_interesting": "It highlights the legendary intuition of Ramanujan and turns a 'boring' number into a mathematical gem.",
-    "visual_elements": [
-      "A vintage London taxi with '1729' on the license plate.",
-      "An animation of 3D cubes stacking up to form the number.",
-      "Split screen showing the two different cube combinations.",
-      "A portrait of Ramanujan with glowing 'brain' highlights."
-    ],
-    "hook": "To most people, the number 1729 is boring. To one of the greatest math geniuses in history, it was a hidden masterpiece.",
-    "estimated_duration": 50,
-    "quality_score": 72,
-    "quality_grade": "C"
-  },
-  {
-    "id": "number_theory_007",
-    "title": "Primes Make Spirals?",
+    "id": "chem_008",
+    "title": "The Half-Life Mirage",
     "category": "number_theory",
     "difficulty": "easy",
-    "problem_statement": "If you write numbers in a spiral and highlight the primes, do they look random?",
+    "problem_statement": "If a radioactive isotope has a half-life of 1 hour, and you start with 100% of the sample, what percentage is left after 10 hours? Is it 0%?",
     "solution_outline": [
-      "Introduce the Ulam Spiral: numbers 1, 2, 3... spiraling outward on a grid.",
-      "Highlight the prime numbers (2, 3, 5, 7, 11...).",
-      "Show the 'Aha!' moment: Primes tend to cluster on diagonal lines.",
-      "Explain that primes aren't as random as we thought; they follow mysterious hidden patterns."
+      "Explain the halving process: 1/2, 1/4, 1/8...",
+      "Formula: (1/2)^n where n is the number of half-lives.",
+      "Calculate: (1/2)^10 = 1/1024.",
+      "Result: Approximately 0.1% remains. Mathematically, it never truly hits zero."
     ],
-    "why_interesting": "It visualizes the mystery of prime numbers in a way that looks like art or a galaxy.",
+    "why_interesting": "It highlights the nature of exponential decay and the concept of limits/asymptotes.",
     "visual_elements": [
-      "A grid filling up with numbers in a rapid spiral motion.",
-      "Numbers vanishing, leaving only glowing dots for primes.",
-      "A dramatic zoom-out revealing the diagonal 'veins' of the spiral.",
-      "Comparison between a random dot field and the Ulam spiral."
+      "A glowing green bar chart rapidly halving in height.",
+      "A clock spinning fast as '10 hours' pass.",
+      "A microscopic zoom-in showing a tiny fraction of the sample remaining."
     ],
-    "hook": "Primes are supposed to be the most random numbers in math, but if you draw them in a spiral, a secret pattern emerges.",
+    "hook": "If a chemical halves every hour, when does it finally disappear?",
     "estimated_duration": 45,
     "quality_score": 77,
     "quality_grade": "C"
   },
   {
-    "id": "number_theory_008",
-    "title": "The Secret of 100!",
-    "category": "number_theory",
+    "id": "chem_009",
+    "title": "Crystal Lattice Gaps",
+    "category": "geometry",
     "difficulty": "medium",
-    "problem_statement": "Without a calculator, how many zeros are at the end of 100 factorial (100!)?",
+    "problem_statement": "If you pack atoms like perfect spheres in a Simple Cubic lattice, what percentage of the space is actually empty air?",
     "solution_outline": [
-      "Explain that a zero is created by a pair of 2 x 5.",
-      "In 100!, there are plenty of 2s, so we only need to count the 5s.",
-      "Count multiples of 5: 100 / 5 = 20.",
-      "Count multiples of 25 (because 25 = 5x5): 100 / 25 = 4.",
-      "Total: 20 + 4 = 24 zeros."
+      "One atom per cube unit. Atom volume = (4/3)πr^3.",
+      "Cube side length = 2r, so Cube Volume = 8r^3.",
+      "Divide: ((4/3)πr^3) / 8r^3 ≈ 52%.",
+      "Empty space = 100% - 52% = 48%."
     ],
-    "why_interesting": "It teaches a clever way to 'peek' at a number so large that most calculators can't even display it.",
+    "why_interesting": "Nearly half of a 'solid' simple cubic crystal is just empty space.",
     "visual_elements": [
-      "100! written out as a massive chain of multiplication.",
-      "A 'factory' animation pairing '2' gears and '5' gears to make '10' coins.",
-      "A tally counter rapidly hitting 24.",
-      "The final result: 100! shown with the last 24 digits highlighted as zeros."
+      "A grid of spheres touching each other.",
+      "The space between them turning bright red to show 'emptiness'.",
+      "A 'Filling' bar stopping at 52%."
     ],
-    "hook": "How many zeros are at the end of 100 factorial? Don't grab a calculator—it'll probably explode.",
+    "hook": "Your 'solid' metal crystals are actually almost 50% empty air.",
     "estimated_duration": 55,
-    "quality_score": 72,
-    "quality_grade": "C"
-  },
-  {
-    "id": "number_theory_009",
-    "title": "Predicting the Last Digit",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "What is the last digit of 7 raised to the power of 2024?",
-    "solution_outline": [
-      "Show the powers of 7: 7^1=7, 7^2=49, 7^3=343, 7^4=2401.",
-      "Note the cycle of last digits: 7, 9, 3, 1... then it repeats.",
-      "Since the cycle length is 4, divide the exponent 2024 by 4.",
-      "Since 2024 is exactly divisible by 4, the last digit is the 4th in the cycle: 1."
-    ],
-    "why_interesting": "It proves that even infinite complexity (huge powers) has a predictable, simple heartbeat.",
-    "visual_elements": [
-      "A 'digit clock' with 7, 9, 3, and 1.",
-      "The exponent 2024 spinning like a speedometer.",
-      "The 'cycle' repeating in a circular motion.",
-      "A satisfying 'ding' when the 1 is revealed."
-    ],
-    "hook": "What is the last digit of 7 to the power of 2,024? It sounds impossible, but there’s a secret rhythm.",
-    "estimated_duration": 45,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "number_theory_010",
-    "title": "The Sum of Two Primes",
-    "category": "number_theory",
-    "difficulty": "easy",
-    "problem_statement": "Is it true that every even number greater than 2 is just two primes added together?",
-    "solution_outline": [
-      "Introduce Goldbach’s Conjecture: 4=2+2, 6=3+3, 8=5+3, 10=7+3.",
-      "Show larger numbers: 100 = 97 + 3 or 53 + 47.",
-      "Explain that even though it seems to work for every number ever tested, it’s never been proven for *all* numbers.",
-      "Invite viewers to try and find a counter-example (spoiler: they won't!)."
-    ],
-    "why_interesting": "It’s a massive 'global' truth that is incredibly easy to test but impossible to pin down.",
-    "visual_elements": [
-      "A number line with even numbers on one side and primes on the other.",
-      "Glowing 'bridges' connecting a prime to another prime to hit an even target.",
-      "Rapidly scrolling through hundreds of examples to show the consistency.",
-      "A big question mark over the 'Proof' section."
-    ],
-    "hook": "Pick any even number. I bet I can make it by adding just two prime numbers together.",
-    "estimated_duration": 50,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "comb_002",
-    "title": "The Chessboard Rectangle Mystery",
-    "category": "combinatorics",
-    "difficulty": "easy",
-    "problem_statement": "How many rectangles are on an 8x8 chessboard? (Hint: It’s way more than 64!)",
-    "solution_outline": [
-      "Clarify that a square is also a rectangle.",
-      "Show that to form a rectangle, you just need to pick 2 horizontal lines and 2 vertical lines.",
-      "An 8x8 board has 9 vertical lines and 9 horizontal lines.",
-      "The math is '9 choose 2' times '9 choose 2'.",
-      "Calculate 36 x 36 to get the final answer: 1,296."
-    ],
-    "why_interesting": "The jump from 64 (individual squares) to 1,296 (all possible rectangles) is massive and unintuitive.",
-    "visual_elements": [
-      "A standard chessboard glowing on a dark background.",
-      "Highlighting different sized rectangles (2x3, 1x4, 5x2) to show the variety.",
-      "Animating the selection of 2 vertical lines and 2 horizontal lines to 'box in' a rectangle.",
-      "The number 1,296 appearing in bold gold text."
-    ],
-    "hook": "You probably think there are 64 squares on a chessboard... but there are over a thousand rectangles.",
-    "estimated_duration": 45,
-    "quality_score": 73,
-    "quality_grade": "C"
-  },
-  {
-    "id": "comb_003",
-    "title": "The Birthday Paradox",
-    "category": "combinatorics",
-    "difficulty": "easy",
-    "problem_statement": "How many people do you need in a room to have a 50% chance that two of them share a birthday?",
-    "solution_outline": [
-      "Show a room with 365 days in a year.",
-      "Counter-intuitively explain that with only 23 people, it's a coin flip (50%).",
-      "Briefly explain the 'matching pairs' logic: with 23 people, there are 253 possible pairs.",
-      "Show that by 57 people, the chance is 99%."
-    ],
-    "why_interesting": "Human intuition expects a number closer to 180 (half of 365), making 23 feel like magic.",
-    "visual_elements": [
-      "A calendar with icons of people popping onto specific dates.",
-      "A 'Probability Meter' that spikes rapidly as people enter the room.",
-      "Visualizing 'lines of connection' between 23 people to show how many pairs exist.",
-      "A 50% vs 99% comparison graphic."
-    ],
-    "hook": "In a room of only 23 people, there’s a 50/50 chance two share a birthday.",
-    "estimated_duration": 50,
-    "quality_score": 88,
+    "quality_score": 80,
     "quality_grade": "B"
   },
   {
-    "id": "comb_004",
-    "title": "The Infinite Handshake Proof",
-    "category": "combinatorics",
-    "difficulty": "easy",
-    "problem_statement": "In any group of people, why must there be at least two people with the exact same number of friends?",
-    "solution_outline": [
-      "Use a group of 5 people as an example.",
-      "List the possible number of friends: 0, 1, 2, 3, 4.",
-      "Explain the 'Pigeonhole Principle': If someone has 4 friends, they know everyone, so nobody can have 0 friends.",
-      "This leaves only 4 possibilities (1, 2, 3, 4) for 5 people.",
-      "Therefore, two people MUST share a number."
-    ],
-    "why_interesting": "It’s a mathematical certainty about social networks that feels impossible until you see the constraints.",
-    "visual_elements": [
-      "A social graph of nodes (people) and edges (friendships).",
-      "Numbered 'buckets' representing 0 to 4 friends.",
-      "Cartoon people jumping into the buckets.",
-      "A 'Logic Lock' animation showing why the 0 and 4 buckets can't both be occupied."
-    ],
-    "hook": "Math proves that in any party, two people have the exact same number of friends.",
-    "estimated_duration": 45,
-    "quality_score": 73,
-    "quality_grade": "C"
-  },
-  {
-    "id": "comb_006",
-    "title": "The Grid Path Shortcut",
-    "category": "combinatorics",
-    "difficulty": "easy",
-    "problem_statement": "If you can only move Right or Down, how many ways can you get from the top-left to the bottom-right of a 4x4 grid?",
-    "solution_outline": [
-      "Show the grid and trace a few paths.",
-      "Explain that every path is exactly 8 moves long (4 Right, 4 Down).",
-      "Show that the problem is just arranging the letters RRRRDDDD in different orders.",
-      "Use the formula: 8! / (4! * 4!) or '8 choose 4'.",
-      "Reveal the answer: 70."
-    ],
-    "why_interesting": "It turns a tedious counting task into a simple 'filling slots' problem.",
-    "visual_elements": [
-      "A neon grid with a glowing trail moving through it.",
-      "The letters R and D shuffling like a deck of cards.",
-      "Pascal's Triangle overlaid on the grid to show the numbers adding up at each intersection.",
-      "A celebratory '70' popping up."
-    ],
-    "hook": "Stop counting paths one by one! There’s a secret code to solve this instantly.",
-    "estimated_duration": 45,
-    "quality_score": 73,
-    "quality_grade": "C"
-  },
-  {
-    "id": "comb_007",
-    "title": "The Hair-Raising Fact",
-    "category": "combinatorics",
-    "difficulty": "easy",
-    "problem_statement": "How do we know for a fact that two people in New York City have the exact same number of hairs on their head?",
-    "solution_outline": [
-      "State the max number of hairs on a human head (around 150,000).",
-      "State the population of NYC (over 8 million).",
-      "Explain the Pigeonhole Principle: 8 million people (pigeons) fitting into 150,000 'hair count' categories (holes).",
-      "Since 8,000,000 > 150,000, thousands of people MUST share a count.",
-      "Conclude: You don't need to count them to know they exist."
-    ],
-    "why_interesting": "It uses pure logic to prove a physical fact about millions of people without any measurement.",
-    "visual_elements": [
-      "A zoomed-in animation of hair follicles.",
-      "A massive crowd of silhouetted people.",
-      "Numbered 'bins' from 0 to 200,000.",
-      "A waterfall of 'people icons' flooding the bins until they overflow."
-    ],
-    "hook": "I can prove two people in your city have the same number of hairs without even looking at them.",
-    "estimated_duration": 40,
-    "quality_score": 73,
-    "quality_grade": "C"
-  },
-  {
-    "id": "comb_008",
-    "title": "The Polygon Diagonal Trick",
-    "category": "combinatorics",
-    "difficulty": "easy",
-    "problem_statement": "How many diagonals are in a decagon (10-sided shape)?",
-    "solution_outline": [
-      "Start with a square (2 diagonals) and a pentagon (5 diagonals).",
-      "Instead of drawing them, think about connecting 10 points.",
-      "Total lines possible = 10 choose 2 (45).",
-      "Subtract the 10 outer sides.",
-      "The answer is 35."
-    ],
-    "why_interesting": "Drawing 35 diagonals is messy, but the 'Total minus Sides' logic is clean and satisfying.",
-    "visual_elements": [
-      "A glowing 10-sided polygon.",
-      "A rapid-fire animation of diagonals filling the shape like a spirograph.",
-      "Subtraction visual: Total Lines - Perimeter = Diagonals.",
-      "The formula n(n-3)/2 popping up at the end."
-    ],
-    "hook": "Don't try drawing every line—here's the 'lazy' way to count diagonals.",
-    "estimated_duration": 45,
-    "quality_score": 88,
-    "quality_grade": "B"
-  },
-  {
-    "id": "comb_009",
-    "title": "The Stars and Bars Magic",
-    "category": "combinatorics",
-    "difficulty": "medium",
-    "problem_statement": "How many ways can you distribute 7 identical candies among 3 kids?",
-    "solution_outline": [
-      "Visualize 7 candies in a row.",
-      "Introduce 'The Dividers'—you only need 2 sticks to create 3 groups.",
-      "Show that the problem is just arranging 7 stars and 2 bars (*********).",
-      "There are 9 total positions, choose 2 for the bars.",
-      "9 choose 2 = 36."
-    ],
-    "why_interesting": "It transforms a distribution problem into a simple arrangement problem using a very visual 'divider' analogy.",
-    "visual_elements": [
-      "7 glowing candy icons.",
-      "Two vertical 'laser beams' (bars) sliding between the candies.",
-      "Changing the positions of the bars to show different distributions (e.g., 3-2-2 vs 7-0-0).",
-      "The calculation '9C2 = 36' appearing."
-    ],
-    "hook": "Splitting candy with friends is actually a secret math trick.",
-    "estimated_duration": 50,
-    "quality_score": 83,
-    "quality_grade": "B"
-  },
-  {
-    "id": "comb_010",
-    "title": "The Deranged Hat Problem",
-    "category": "combinatorics",
-    "difficulty": "easy",
-    "problem_statement": "100 people drop their hats in a dark room and pick one back up at random. What is the expected number of people who get their own hat back?",
-    "solution_outline": [
-      "Most people guess it depends on the number of people (100).",
-      "Think about one person: their chance is 1/100.",
-      "Since there are 100 people, the Expected Value is 100 * (1/100).",
-      "The answer is exactly 1. It doesn't matter if there are 10 people or a billion.",
-      "Explain that even though the odds for one person go down, the number of people goes up."
-    ],
-    "why_interesting": "The '1' remains constant regardless of the population size, which is mind-blowing for most viewers.",
-    "visual_elements": [
-      "A chaotic pile of hats flying in the air.",
-      "A 'Counter' at the top of the screen.",
-      "Scaling from 10 hats to 1,000 hats while the 'Expected Winner' stays at 1.",
-      "A spotlight hitting the one 'lucky' person."
-    ],
-    "hook": "If a billion people swap hats at random, how many get their own back? The answer never changes.",
-    "estimated_duration": 50,
-    "quality_score": 73,
-    "quality_grade": "C"
-  },
-  {
-    "id": "logic_puzzles_001",
-    "title": "The Earth Rope Paradox",
+    "id": "chem_011",
+    "title": "The Chiral Mirror Trap",
     "category": "geometry",
     "difficulty": "easy",
-    "problem_statement": "A rope is tied snugly around the Earth's equator. You add exactly 1 meter to the rope's length. How much will the rope lift off the ground? Could a cat crawl under it?",
+    "problem_statement": "If a molecule is 'chiral,' it is different from its mirror image. How many rotations in 3D space are needed to make a left-handed molecule match its right-handed twin?",
     "solution_outline": [
-      "Circumference is C = 2πr.",
-      "New circumference is C + 1 = 2π(r + h).",
-      "Subtracting equations: 1 = 2πh.",
-      "h = 1 / (2π) ≈ 16 centimeters.",
-      "Conclusion: Yes, a cat (and even a small dog) can easily fit!"
+      "Imagine your left and right hands.",
+      "Try to rotate the left hand to perfectly overlay the right (palm to back doesn't count).",
+      "Conclusion: In 3D space, no amount of rotation works.",
+      "You would need a 4th dimension to flip it!"
     ],
-    "why_interesting": "Most people assume 1 meter added to 40,000 kilometers would result in a microscopic gap, but it's actually about 6 inches regardless of the sphere's size.",
+    "why_interesting": "It introduces the concept of 'Enantiomers' and the geometric impossibility of 3D reflection overlay.",
     "visual_elements": [
-      "Animation of a tight rope around a globe.",
-      "A glowing '+1 meter' segment being added.",
-      "The rope lifting uniformly all around.",
-      "A 3D cat model walking under the gap for scale."
+      "Two 3D hands/molecules that are mirror images.",
+      "A ghost-version of one trying to rotate and fit into the other and failing.",
+      "A '4D rotation' animation (optional) or a 'DENIED' stamp."
     ],
-    "hook": "Could adding just ONE meter of rope around the entire Earth let a cat crawl under it?",
+    "hook": "Why can your left hand never perfectly fit into your right hand's glove?",
     "estimated_duration": 45,
+    "quality_score": 82,
+    "quality_grade": "B"
+  },
+  {
+    "id": "chem_012",
+    "title": "Avogadro's Sandy Beach",
+    "category": "number_theory",
+    "difficulty": "easy",
+    "problem_statement": "One mole of substance contains 6.022 x 10^23 particles. If these were grains of sand, how much of the Earth would they cover?",
+    "solution_outline": [
+      "Assume a mole of sand grains.",
+      "Calculate the volume based on grain size.",
+      "The result: It would cover the entire United States in a layer 3 feet deep.",
+      "Or cover the whole Earth in several centimeters."
+    ],
+    "why_interesting": "It makes the abstract, massive scale of Avogadro's number tangible and terrifying.",
+    "visual_elements": [
+      "A single mole of water (18ml).",
+      "Grains of sand multiplying until they cover a map of the USA.",
+      "A ruler showing '3 FEET' of sand depth."
+    ],
+    "hook": "If you had a mole of sand grains, you could bury the entire US 3 feet deep.",
+    "estimated_duration": 50,
+    "quality_score": 77,
+    "quality_grade": "C"
+  },
+  {
+    "id": "chem_013",
+    "title": "The Limiting Reactant Sandwich",
+    "category": "logic_puzzles",
+    "difficulty": "easy",
+    "problem_statement": "To make a 'Chemical Sandwich,' you need 2 Beakers (B) and 3 Tubes (T). If you have 10 Beakers and 12 Tubes, how many sandwiches can you make?",
+    "solution_outline": [
+      "Calculate potential from Beakers: 10 / 2 = 5.",
+      "Calculate potential from Tubes: 12 / 3 = 4.",
+      "The smaller number wins (the limiting reactant).",
+      "Result: 4 sandwiches, with 2 beakers left over."
+    ],
+    "why_interesting": "It’s the simplest way to explain Stoichiometry and the Limiting Reagent concept through logic.",
+    "visual_elements": [
+      "A 'recipe' shown on screen: 2B + 3T -> 1 Sandwich.",
+      "Two piles of items (10 and 12).",
+      "Items pairing up and disappearing until only 2 Beakers are left alone."
+    ],
+    "hook": "Chemistry is just like making a sandwich—and you're probably going to run out of bread first.",
+    "estimated_duration": 40,
+    "quality_score": 80,
+    "quality_grade": "B"
+  },
+  {
+    "id": "chem_014",
+    "title": "The Tetrahedral Angle",
+    "category": "geometry",
+    "difficulty": "medium",
+    "problem_statement": "In Methane (CH4), 4 hydrogens are spread as far apart as possible around a carbon. Why is the angle 109.5° and not 90°?",
+    "solution_outline": [
+      "If the molecule were flat (square planar), the angle would be 90°.",
+      "But atoms exist in 3D. They move to the corners of a tetrahedron.",
+      "The math of a center-to-vertex angle in a tetrahedron is exactly 109.47°.",
+      "3D space allows for 19.5 degrees more 'breathing room' than 2D."
+    ],
+    "why_interesting": "It shows how 3D geometry is more 'efficient' for repulsion than 2D geometry.",
+    "visual_elements": [
+      "A flat cross (90 degrees) being 'pushed' into a 3D tripod shape.",
+      "A protractor measuring 90 then jumping to 109.5.",
+      "The tetrahedral shape rotating."
+    ],
+    "hook": "Why aren't carbon bonds 90 degrees? Because atoms hate being crowded.",
+    "estimated_duration": 55,
+    "quality_score": 77,
+    "quality_grade": "C"
+  },
+  {
+    "id": "chem_015",
+    "title": "The Probability of a Molecule",
+    "category": "probability",
+    "difficulty": "medium",
+    "problem_statement": "If you have a 1 Molar solution and dilute it by half 100 times, what is the probability of finding a single molecule in a 1ml sample?",
+    "solution_outline": [
+      "Initial molecules in 1ml: approx 6 x 10^20.",
+      "Dilution factor: 2^100 (which is ~10^30).",
+      "Since 10^30 is way bigger than 10^20, the count is effectively zero.",
+      "The 'Homeopathic' paradox: You are likely drinking pure water."
+    ],
+    "why_interesting": "It uses large-number probability to debunk extreme dilutions.",
+    "visual_elements": [
+      "A beaker being halved over and over.",
+      "A 'Molecule Counter' dropping from 10^20 to a decimal.",
+      "A 'Zoom in' showing a beaker with literally nothing but water."
+    ],
+    "hook": "Dilute a chemical 100 times by half, and you're left with... exactly nothing.",
+    "estimated_duration": 55,
+    "quality_score": 73,
+    "quality_grade": "C"
+  },
+  {
+    "id": "chem_017",
+    "title": "The Golden Ratio in Crystals",
+    "category": "geometry",
+    "difficulty": "medium",
+    "problem_statement": "Crystals usually have 2, 3, 4, or 6-fold symmetry. Why was Dan Shechtman's discovery of a 5-fold 'Quasicrystal' considered mathematically 'impossible'?",
+    "solution_outline": [
+      "Pentagons cannot tile a 2D plane without leaving gaps.",
+      "Try to fit regular pentagons together—they overlap or leave holes.",
+      "Quasicrystals use Penrose tiling, which never repeats but covers all space.",
+      "This pattern follows the Golden Ratio (Phi)."
+    ],
+    "why_interesting": "It connects forbidden symmetry in chemistry to the most famous ratio in math.",
+    "visual_elements": [
+      "Pentagons trying to tile and failing (gaps).",
+      "A beautiful Penrose tile pattern appearing.",
+      "The number '1.618' appearing over the pattern."
+    ],
+    "hook": "In the world of crystals, pentagons were forbidden... until we found them.",
+    "estimated_duration": 60,
     "quality_score": 92,
     "quality_grade": "A"
   },
   {
-    "id": "logic_puzzles_002",
-    "title": "The Missing Square Mystery",
-    "category": "logic_puzzles",
+    "id": "chem_018",
+    "title": "The Hydrogen Scale",
+    "category": "geometry",
     "difficulty": "easy",
-    "problem_statement": "Two identical-looking triangles are rearranged, but the second one has a missing square hole. Where did the area go?",
+    "problem_statement": "If a Hydrogen atom's nucleus (a proton) was the size of a marble, where would the electron be?",
     "solution_outline": [
-      "Compare the slopes of the blue and red triangles.",
-      "Red slope = 3/8 (0.375), Blue slope = 2/5 (0.4).",
-      "The 'hypotenuse' isn't a straight line; it's slightly bent.",
-      "The bend creates a tiny sliver of area equal to the missing square."
+      "The nucleus is roughly 100,000 times smaller than the atom.",
+      "If the nucleus is a 1cm marble...",
+      "The electron would be orbiting about 1 kilometer away.",
+      "Conclusion: Matter is 99.999% empty space."
     ],
-    "why_interesting": "It’s a perfect optical illusion that uses basic geometry (slopes) to trick the human eye's perception of straight lines.",
+    "why_interesting": "Visualizing the vast emptiness within 'solid' matter is always a viral hit.",
     "visual_elements": [
-      "Colorful grid-based 'triangle' made of 4 shapes.",
-      "Animation showing the pieces shifting to the new configuration.",
-      "A blinking highlight on the empty square.",
-      "A zoomed-in view showing the 'bend' in the hypotenuse."
+      "A marble in the center of a stadium.",
+      "A drone shot flying 1km away to a tiny speck (electron).",
+      "The text: '99.999% Empty'."
     ],
-    "hook": "I’m going to show you how to delete matter using only basic geometry.",
-    "estimated_duration": 50,
-    "quality_score": 90,
-    "quality_grade": "A"
-  },
-  {
-    "id": "geo_20260318201354_003",
-    "title": "The Coin Rotation Paradox",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "If you roll a coin around another coin of the same size without slipping, how many times will the outer coin rotate by the time it returns to the start?",
-    "solution_outline": [
-      "Initial guess is usually 1 rotation (circumference matches).",
-      "The path the center of the outer coin travels is a circle with radius 2r.",
-      "Distance traveled by the center is 2π(2r) = 4πr.",
-      "Since the coin's circumference is 2πr, it must rotate 4πr / 2πr = 2 times."
-    ],
-    "why_interesting": "This actually appeared on the SATs and was graded incorrectly by the board for years! It’s deeply counterintuitive.",
-    "visual_elements": [
-      "Two identical quarters side-by-side.",
-      "An arrow on the outer coin to track its orientation.",
-      "Slow-motion animation of the roll showing it upside down at the 1/4 mark.",
-      "The '2' counter popping up at the end."
-    ],
-    "hook": "Most people—and even SAT graders—get this simple coin puzzle wrong.",
-    "estimated_duration": 55,
-    "quality_score": 87,
-    "quality_grade": "B"
-  },
-  {
-    "id": "logic_puzzles_004",
-    "title": "The Painted 3x3 Cube",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "A 3x3x3 cube is dipped in red paint and then disassembled into its 27 small 1x1 cubes. How many small cubes have exactly ZERO sides painted?",
-    "solution_outline": [
-      "Visualize the outer 'shell' being removed.",
-      "The cubes with paint are on the faces, edges, and corners.",
-      "The only cube without paint is the one in the very center.",
-      "Formula: (n-2)^3. For n=3, (3-2)^3 = 1."
-    ],
-    "why_interesting": "It forces the viewer to visualize 3D space and 'peel away' layers of a shape in their mind.",
-    "visual_elements": [
-      "A 3D 3x3x3 cube being 'dunked' into a paint bucket.",
-      "Cubes flying apart to show their individual faces.",
-      "The 26 outer cubes turning transparent to reveal the lone 'inner' cube.",
-      "Calculation overlay on the screen."
-    ],
-    "hook": "If I dip this cube in paint, how many of its 'guts' stay dry?",
-    "estimated_duration": 40,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "logic_puzzles_005",
-    "title": "The Ant's Shortest Path",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "An ant is at the bottom corner of a 1x1x1 room and wants to get to the opposite top corner. What's the shortest distance it has to walk?",
-    "solution_outline": [
-      "A straight line through the air is √3, but the ant must walk on walls.",
-      "Unfold the cube into a 2D 'net'.",
-      "The shortest path is a straight line on the flat surface.",
-      "This forms a triangle with sides 1 and 2.",
-      "Path length = √(1² + 2²) = √5 ≈ 2.23."
-    ],
-    "why_interesting": "The idea of 'unfolding' 3D reality into 2D to solve a problem is a powerful and satisfying mental shift.",
-    "visual_elements": [
-      "A 3D box with an ant at one corner and sugar at the other.",
-      "The box unfolding flat like a cardboard cutout.",
-      "A dashed line appearing across the flat net.",
-      "The box folding back up with the line wrapped around the corners."
-    ],
-    "hook": "An ant needs to get to the opposite corner of a room. Hint: The shortest path isn't what you think.",
-    "estimated_duration": 55,
-    "quality_score": 77,
-    "quality_grade": "C"
-  },
-  {
-    "id": "logic_puzzles_006",
-    "title": "The Birthday Paradox",
-    "category": "probability",
-    "difficulty": "easy",
-    "problem_statement": "How many people do you need in a room to have a 50% chance that two of them share a birthday?",
-    "solution_outline": [
-      "Most guess 183 (half the year).",
-      "Calculate the probability of NO matches first.",
-      "For 23 people, the probability of everyone being unique is < 50%.",
-      "Therefore, the probability of a match is > 50%.",
-      "Result: Only 23 people."
-    ],
-    "why_interesting": "The 'Exponent' effect. With 23 people, there are 253 possible pairs, which makes a match much more likely than we intuitively feel.",
-    "visual_elements": [
-      "A room filling with stick figures.",
-      "Lines connecting every person to show the 'pairs'.",
-      "A 'Probability Meter' rising rapidly as more people enter.",
-      "Two people glowing when they match."
-    ],
-    "hook": "You only need 23 people in a room to have a 50/50 chance of a shared birthday.",
-    "estimated_duration": 50,
-    "quality_score": 93,
-    "quality_grade": "A"
-  },
-  {
-    "id": "logic_puzzles_007",
-    "title": "The 45-Minute Fuse",
-    "category": "logic_puzzles",
-    "difficulty": "medium",
-    "problem_statement": "You have two ropes. Each takes exactly 60 minutes to burn, but they burn unevenly. How do you measure exactly 45 minutes?",
-    "solution_outline": [
-      "Light Rope A at both ends and Rope B at one end.",
-      "When Rope A finishes, 30 minutes have passed.",
-      "At that exact moment, Rope B has 30 minutes of life left. Light its other end!",
-      "Rope B will burn its remaining half in 15 minutes.",
-      "30 + 15 = 45 minutes."
-    ],
-    "why_interesting": "It’s a classic lateral thinking puzzle where the 'asymmetry' of the burn doesn't matter if you utilize both ends.",
-    "visual_elements": [
-      "Two ropes with timers next to them.",
-      "Animation of flames moving at different speeds along the rope.",
-      "A clock ticking to 30:00 as the first rope disappears.",
-      "The 'Aha!' spark as the second end of Rope B is lit."
-    ],
-    "hook": "You have two 60-minute ropes that burn unevenly. Can you use them to measure 45 minutes?",
-    "estimated_duration": 60,
-    "quality_score": 75,
-    "quality_grade": "C"
-  },
-  {
-    "id": "logic_puzzles_008",
-    "title": "The Monty Hall Trap",
-    "category": "probability",
-    "difficulty": "easy",
-    "problem_statement": "There are 3 doors. Behind one is a car, others are goats. You pick Door 1. The host opens Door 3 to reveal a goat. Should you switch to Door 2?",
-    "solution_outline": [
-      "Initially, you have a 1/3 chance of being right.",
-      "There is a 2/3 chance the car is behind the other doors.",
-      "The host 'concentrates' that 2/3 probability into the one door he didn't open.",
-      "Switching gives you a 2/3 win rate; staying is only 1/3."
-    ],
-    "why_interesting": "Even famous mathematicians got this wrong when it was first published. It’s the ultimate probability trap.",
-    "visual_elements": [
-      "Three 3D doors with icons (Car/Goat/Goat).",
-      "Probability bubbles (33%) above each door.",
-      "The 'Switch' arrow showing the 66% win rate on the other door.",
-      "A fast montage of 10 simulations showing the 'switchers' winning more."
-    ],
-    "hook": "If you don’t switch doors in this game, you are literally throwing away money.",
-    "estimated_duration": 55,
-    "quality_score": 88,
-    "quality_grade": "B"
-  },
-  {
-    "id": "logic_puzzles_009",
-    "title": "The Area of a Ring",
-    "category": "geometry",
-    "difficulty": "medium",
-    "problem_statement": "You have a ring (annulus). You don't know the inner or outer radius. You only know that a 10cm chord is tangent to the inner circle. What is the area of the ring?",
-    "solution_outline": [
-      "Area = πR² - πr² = π(R² - r²).",
-      "Look at the right triangle formed by r, R, and half the chord (5cm).",
-      "By Pythagoras: r² + 5² = R².",
-      "So, R² - r² = 25.",
-      "The area is exactly 25π!"
-    ],
-    "why_interesting": "It seems impossible because you don't know how big the circles are, but the area of the ring depends ONLY on the length of that chord.",
-    "visual_elements": [
-      "A ring with a sliding scale (it gets bigger and smaller).",
-      "A fixed-length chord staying tangent as the ring sizes change.",
-      "A right triangle appearing inside the ring.",
-      "The final area equation simplifying perfectly."
-    ],
-    "hook": "Can you find the area of this ring with only ONE measurement?",
+    "hook": "If an atom's center was a marble, its edge would be 10 blocks away.",
     "estimated_duration": 45,
-    "quality_score": 72,
-    "quality_grade": "C"
+    "quality_score": 82,
+    "quality_grade": "B"
   },
   {
-    "id": "com_20260318201354_010",
-    "title": "The Handshake Handshake",
-    "category": "combinatorics",
+    "id": "chem_019",
+    "title": "The Octet Rule Pattern",
+    "category": "number_theory",
     "difficulty": "easy",
-    "problem_statement": "At a party of 10 people, everyone shakes hands with everyone else exactly once. How many handshakes are there?",
+    "problem_statement": "Atoms want 8 valence electrons. If Oxygen has 6 and Carbon has 4, what is the simplest mathematical way they can both reach 8?",
     "solution_outline": [
-      "The first person shakes 9 hands.",
-      "The second person shakes 8 (already shook the first).",
-      "This creates the sum: 9 + 8 + 7... + 1.",
-      "Formula: n(n-1) / 2.",
-      "10 * 9 / 2 = 45."
+      "Oxygen needs 2 more. Carbon needs 4 more.",
+      "Think of Least Common Multiples or balancing.",
+      "Two Oxygens give 2x2 = 4 needed slots. One Carbon provides 4 electrons.",
+      "Result: CO2. Every atom now 'feels' like it has 8."
     ],
-    "why_interesting": "It demonstrates how networks grow. The visual of a 'complete graph' is very satisfying.",
+    "why_interesting": "It frames chemical bonding as a simple puzzle of 'completing the 8'.",
     "visual_elements": [
-      "10 dots in a circle (representing people).",
-      "Lines starting to connect them one by one.",
-      "The lines forming a beautiful geometric 'string art' pattern.",
-      "A counter ticking up to 45."
+      "Atoms with 'empty slots' in their outer rings.",
+      "Oxygen and Carbon sliding together like puzzle pieces.",
+      "The number '8' glowing brightly when they bond."
     ],
-    "hook": "If 10 people meet and everyone shakes hands, how many total 'clacks' do you hear?",
+    "hook": "Chemical bonding is just a game of 'Search for the Number 8'.",
     "estimated_duration": 40,
-    "quality_score": 73,
+    "quality_score": 77,
     "quality_grade": "C"
   }
 ]
