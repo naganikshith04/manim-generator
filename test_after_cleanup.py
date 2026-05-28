@@ -191,14 +191,10 @@ def test_documentation():
     """Test that key documentation exists"""
     log("\nTesting documentation...", "INFO")
     
+    # After consolidation: only 2 essential files
     docs = [
-        "README.md",
-        "COMMANDS.md",
-        "VIDEO_GENERATION_RULES.md",
-        "VIDEO_TEMPLATE.py",
-        "ADD_PROBLEMS.md",
-        "ADD_CATEGORIES.md",
-        "DOCS_INDEX.md",
+        "README.md",          # Comprehensive guide
+        "VIDEO_TEMPLATE.py",  # Code template
     ]
     
     success = True
@@ -209,6 +205,13 @@ def test_documentation():
         else:
             log(f"{doc} not found", "FAIL")
             success = False
+    
+    # Check that old docs are archived
+    archive_path = Path("docs/archive")
+    if archive_path.exists():
+        log("docs/archive/ exists (old docs backed up)", "OK")
+    else:
+        log("docs/archive/ not found", "WARN")
     
     return success
 
