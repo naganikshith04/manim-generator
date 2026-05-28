@@ -7,8 +7,8 @@ from pathlib import Path
 from typing import Dict, Optional
 import json
 
-from quality_validator import CodeQualityValidator, VideoQualityValidator, QualityReport
-from ai_agents import ManimCodeGenerator
+from src.quality_validator import CodeQualityValidator, VideoQualityValidator, QualityReport
+from src.ai_agents import ManimCodeGenerator
 
 
 class SupervisorAgent:
@@ -49,7 +49,8 @@ class SupervisorAgent:
                            problem: Dict,
                            audio_file: Path,
                            output_dir: Path,
-                           include_audio: bool = True) -> Dict:
+                           include_audio: bool = True,
+                           timing_instructions: str = None) -> Dict:
         """
         Supervise the complete generation process with quality control
         
@@ -86,7 +87,8 @@ class SupervisorAgent:
                     problem, 
                     audio_file, 
                     include_audio,
-                    previous_feedback
+                    previous_feedback,
+                    timing_instructions
                 )
                 
                 if not code:
@@ -120,6 +122,9 @@ class SupervisorAgent:
                 
                 # STEP 3: Code approved - save it
                 self.logger.info(f"  ✓ Code approved (score: {code_validation['score']}/100)")
+                
+                # Ensure output directory exists
+                output_dir.mkdir(parents=True, exist_ok=True)
                 
                 script_path = output_dir / f"{problem['id']}.py"
                 script_path.write_text(code, encoding='utf-8')
@@ -187,7 +192,8 @@ class SupervisorAgent:
                                      problem: Dict,
                                      audio_file: Path,
                                      include_audio: bool,
-                                     feedback: list) -> Optional[str]:
+                                     feedback: list,
+                                     timing_instructions: str = None) -> Optional[str]:
         """
         Generate code, incorporating feedback from previous attempts
         
@@ -219,14 +225,16 @@ Ensure the new version fixes all these issues!
                 code = self.code_generator.generate_manim_script(
                     enhanced_problem, 
                     audio_file, 
-                    include_audio
+                    include_audio,
+                    timing_instructions
                 )
             else:
                 # First attempt - no feedback yet
                 code = self.code_generator.generate_manim_script(
                     problem, 
                     audio_file, 
-                    include_audio
+                    include_audio,
+                    timing_instructions
                 )
             
             return code

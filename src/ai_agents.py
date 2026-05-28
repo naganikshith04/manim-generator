@@ -200,10 +200,37 @@ class ManimCodeGenerator:
         else:
             raise ValueError(f"Unknown agent type: {agent_type}")
     
-    def generate_manim_script(self, problem: Dict, audio_file: Path, include_audio: bool = True) -> str:
-        """Generate Manim animation script for a problem"""
+    def generate_manim_script(self, problem: Dict, audio_file: Path, include_audio: bool = True, timing_instructions: str = None) -> str:
+        """Generate Manim animation script for a problem
+        
+        Args:
+            problem: Problem dictionary
+            audio_file: Path to audio file
+            include_audio: Whether to include audio
+            timing_instructions: Optional precise timing instructions from audio analysis
+        """
         
         audio_instruction = f'4. Add audio: self.add_sound("{audio_file}")' if include_audio else '4. DO NOT include audio (self.add_sound) - voice is disabled'
+        
+        # Inject timing instructions if provided (from Whisper audio analysis)
+        timing_section = ""
+        if timing_instructions:
+            timing_section = f"""
+
+{'='*80}
+🎯 AUDIO TIMING SYNCHRONIZATION (CRITICAL!)
+{'='*80}
+
+{timing_instructions}
+
+⚠️  YOUR ANIMATIONS MUST MATCH THESE EXACT DURATIONS!
+⚠️  Use self.wait() to fill remaining time in each section.
+⚠️  Total video duration = total audio duration (shown above)
+
+{'='*80}
+"""
+        else:
+            timing_section = "\n\nSTRICT TIMING STRUCTURE (Total 45-60 seconds):"
         
         prompt = f"""Generate a complete, working Manim Community script for this YouTube Short math problem.
 
@@ -226,8 +253,7 @@ CRITICAL REQUIREMENTS:
    config.pixel_height = 1920
 3. Dark background: self.camera.background_color = "#1a1a1a"
 {audio_instruction}
-
-STRICT TIMING STRUCTURE (Total 45-60 seconds):
+{timing_section}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SECTION 1: HOOK (0-8 seconds)
 - Show title/hook in LARGE text (font_size=50-55, YELLOW, BOLD, width=6.5)
@@ -346,9 +372,37 @@ EXAMPLE ANIMATION PATTERNS:
 - Number sequences: Use VGroup to group multiple Text objects, then arrange(RIGHT, buff=0.3)
 - Rotate for emphasis: self.play(Rotate(shape, PI/2), run_time=1) then self.play(Flash(shape))
 
-Generate ONLY Python code starting with 'from manim import *'. No markdown, no explanations."""
+CRITICAL CODE QUALITY RULES:
+1. EVERY opening parenthesis '(' MUST have a closing ')'
+2. EVERY self.play() call MUST be complete: self.play(Animation, run_time=1)
+3. Test each line: count ( and ) - they MUST match
+4. NO incomplete lines at end of file
+5. The construct() method MUST end with proper indentation
 
-        code = self.agent.generate(prompt, max_tokens=3000, temperature=0.7)
+CODE STRUCTURE TEMPLATE:
+```
+from manim import *
+
+config.frame_width = 9
+config.frame_height = 16
+config.pixel_width = 1080  
+config.pixel_height = 1920
+
+class MathShort_PROBLEM_ID(Scene):
+    def construct(self):
+        self.camera.background_color = "#1a1a1a"
+        
+        # Your code here
+        # ENSURE ALL PARENTHESES ARE CLOSED
+        
+        self.wait(1)  # Final wait
+```
+
+Generate ONLY valid, complete Python code starting with 'from manim import *'. 
+Double-check that ALL parentheses, brackets, and quotes are properly closed.
+No markdown, no explanations, no truncation."""
+
+        code = self.agent.generate(prompt, max_tokens=4000, temperature=0.5)
         
         if not code:
             raise Exception("Failed to generate Manim code")

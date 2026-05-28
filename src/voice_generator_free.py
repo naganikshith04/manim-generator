@@ -93,7 +93,8 @@ class FreeVoiceGenerator:
         output_path.mkdir(parents=True, exist_ok=True)
         output_file = output_path / f"{problem_id}_narration.mp3"
         
-        print(f"🎙️  Generating {self.service} narration for: {problem_id}")
+        # Skip print to avoid Unicode issues
+        pass
         
         if self.service == 'edge-tts':
             return self._generate_edge_tts(text, output_file)
@@ -111,7 +112,7 @@ class FreeVoiceGenerator:
         # Run async function
         asyncio.run(_async_generate())
         
-        print(f"✓ Saved Edge TTS audio to {output_file}")
+        # Skip print to avoid Unicode issues
         return output_file
     
     def _generate_gtts(self, text: str, output_file: Path) -> Path:

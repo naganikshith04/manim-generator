@@ -37,19 +37,29 @@ This generates 20 video scripts (10 math + 10 physics) in ~15-20 minutes.
 
 ## 🎯 Usage Examples
 
-### Generate Math Videos
+### Generate Videos with Audio (Recommended)
 ```bash
-python daily_math.py
+# Single video with Edge TTS narration
+python -m manim -ql your_script.py YourClassName
+
+# Use the template for new videos
+cp VIDEO_TEMPLATE.py my_video.py
+# Edit my_video.py with your content
+python -m manim -ql my_video.py MyVideoClass
 ```
 
-### Generate Physics Videos
-```bash
-python daily_physics.py
-```
-
-### Generate Specific Category
+### Generate Specific Category (Legacy - No Audio)
 ```bash
 python generate_supervised.py --count 5 --category geometry --no-render
+```
+
+### Quick Generation Examples
+```bash
+# Geometry video with narration
+python -m manim -ql generate_geo_001.py SquareInCircle
+
+# Chemistry video with narration
+python -m manim -ql chem_002_voiceover.py GrapheneAtomCountVoiceover
 ```
 
 ### Generate New Problems
@@ -259,3 +269,72 @@ For issues or questions:
 **Built with ❤️ for automated educational content creation**
 
 Last Updated: March 20, 2026
+
+---
+
+## 🎙️ Audio Narration (NEW - May 27, 2026)
+
+All videos now support **FREE Edge TTS narration** with automatic audio-video sync!
+
+### Quick Start with Audio
+
+```bash
+# 1. Use the new template
+cp VIDEO_TEMPLATE.py my_video.py
+
+# 2. Render with narration
+python -m manim -ql my_video.py VideoTemplate
+
+# 3. Your video has professional narration! 🎉
+```
+
+### Features
+- ✅ Free Microsoft Edge TTS (no API keys needed)
+- ✅ Automatic audio-video synchronization
+- ✅ Multiple voice options (US/UK/AU, male/female)
+- ✅ Audio caching for fast re-renders
+- ✅ Auto-generated subtitles (.srt files)
+
+### Documentation
+- **COMMANDS.md** - Complete command reference
+- **VIDEO_GENERATION_RULES.md** - Best practices guide
+- **VIDEO_TEMPLATE.py** - Default template for new videos
+- **AUDIO-SYNC-GUIDE.md** - Technical details
+
+### Working Examples
+```bash
+# Geometry with narration
+python -m manim -ql generate_geo_001.py SquareInCircle
+
+# Chemistry with narration  
+python -m manim -ql chem_002_voiceover.py GrapheneAtomCountVoiceover
+
+# Test the template
+python -m manim -ql VIDEO_TEMPLATE.py VideoTemplate
+```
+
+### Important: Always Use VoiceoverScene
+
+❌ **Old way (no audio):**
+```python
+class MyVideo(Scene):  # No narration!
+    def construct(self):
+        # ...
+```
+
+✅ **New way (with audio):**
+```python
+from manim_voiceover import VoiceoverScene
+from src.edge_tts_service import EdgeTTSService
+
+class MyVideo(VoiceoverScene):  # Has narration!
+    def construct(self):
+        service = EdgeTTSService(voice='female_us')
+        self.set_speech_service(service)
+        
+        with self.voiceover(text="Your narration") as tracker:
+            # Animations auto-sync with audio!
+```
+
+See **VIDEO_GENERATION_RULES.md** for complete guide.
+

@@ -72,7 +72,7 @@ YOUTUBE_TAGS = [
 ]
 
 # Scheduling
-SCHEDULE_TIME = "06:00"  # Run at 6 AM daily
+SCHEDULE_TIME = "09:00"  # Run at 9 AM daily
 TIMEZONE = "Asia/Singapore"
 
 # Logging

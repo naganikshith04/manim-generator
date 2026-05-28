@@ -39,7 +39,7 @@ def main():
     
     for category in categories:
         log(f"\nGenerating {videos_per_category} {category} videos...")
-        cmd = f'python generate_supervised.py --count {videos_per_category} --category {category} --no-render'
+        cmd = f'python generate_supervised.py --count {videos_per_category} --category {category}'
         if run_command(cmd, f"{category} videos"):
             total_success += videos_per_category
     

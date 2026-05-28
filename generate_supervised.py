@@ -16,6 +16,8 @@ sys.path.insert(0, str(Path(__file__).parent / 'src'))
 
 from config import settings
 from src.problem_generator import ProblemGenerator
+from src.narration_generator import NarrationGenerator
+from src.voice_generator_free import FreeVoiceGenerator
 from src.ai_agents import ManimCodeGenerator
 from src.supervisor_agent import SupervisorAgent
 from src.manim_renderer import ManimRenderer
@@ -99,6 +101,11 @@ def generate_supervised_batch(count: int = 1, render_videos: bool = True, catego
         )
         
         approved_scripts = {}
+        audio_files = {}  # Track generated audio files
+        
+        # Initialize narration and voice generators
+        narrator = NarrationGenerator()
+        voice_gen = FreeVoiceGenerator(service='edge-tts', voice='female_us')
         
         for problem in problems:
             problem_id = problem['id']
@@ -106,8 +113,19 @@ def generate_supervised_batch(count: int = 1, render_videos: bool = True, catego
             logger.info(f"Processing: {problem_id} - {problem['title']}")
             logger.info(f"{'='*60}")
             
-            # Create dummy audio file path (voice disabled for now)
-            audio_file = settings.AUDIO_DIR / f"{problem_id}_narration.mp3"
+            # Generate synchronized narration
+            logger.info(f"Generating synchronized narration...")
+            narration_text = narrator.generate_with_target_duration(problem, target_duration=56.0)
+            
+            # Generate audio with Edge TTS
+            logger.info(f"Generating audio with Edge TTS...")
+            audio_file = voice_gen.generate_narration(
+                text=narration_text,
+                output_path=settings.AUDIO_DIR,
+                problem_id=problem_id
+            )
+            audio_files[problem_id] = audio_file
+            logger.info(f"Audio saved: {audio_file.name}")
             
             # Supervise generation
             result = supervisor.supervise_generation(
@@ -147,10 +165,11 @@ def generate_supervised_batch(count: int = 1, render_videos: bool = True, catego
                 })
                 logger.error(f"✗ {problem_id}: FAILED after {result['attempts']} attempts")
         
-        # Step 3: Render approved scripts
+        # Step 3: Render approved scripts and merge with audio
         if render_videos and approved_scripts:
-            logger.info(f"\n[3/3] Rendering {len(approved_scripts)} approved videos...")
+            logger.info(f"\n[3/4] Rendering {len(approved_scripts)} approved videos...")
             renderer = ManimRenderer()
+            rendered_videos = {}
             
             for problem_id, script_path in approved_scripts.items():
                 try:
@@ -161,6 +180,7 @@ def generate_supervised_batch(count: int = 1, render_videos: bool = True, catego
                     )
                     
                     if video_path and video_path.exists():
+                        rendered_videos[problem_id] = video_path
                         results['videos_rendered'] += 1
                         logger.info(f"✓ Video saved: {video_path.name}")
                     else:
@@ -178,8 +198,47 @@ def generate_supervised_batch(count: int = 1, render_videos: bool = True, catego
                         'error': str(e)
                     })
                     logger.error(f"✗ Render error for {problem_id}: {e}")
+            
+            # Step 4: Merge audio with videos
+            if rendered_videos and audio_files:
+                import subprocess
+                logger.info(f"\n[4/4] Merging audio with {len(rendered_videos)} videos...")
+                
+                for problem_id, video_path in rendered_videos.items():
+                    if problem_id in audio_files:
+                        try:
+                            audio_file = audio_files[problem_id]
+                            final_video = settings.VIDEOS_DIR / f"{problem_id}_FINAL.mp4"
+                            final_video.parent.mkdir(parents=True, exist_ok=True)
+                            
+                            logger.info(f"Merging audio for {problem_id}...")
+                            cmd = [
+                                "ffmpeg", "-i", str(video_path), "-i", str(audio_file),
+                                "-c:v", "copy", "-c:a", "aac",
+                                "-map", "0:v:0", "-map", "1:a:0",
+                                "-y", str(final_video)
+                            ]
+                            
+                            result = subprocess.run(cmd, capture_output=True, text=True)
+                            
+                            if result.returncode == 0:
+                                logger.info(f"✓ Final video: {final_video.name}")
+                            else:
+                                logger.error(f"✗ FFmpeg merge failed for {problem_id}")
+                                results['failed'].append({
+                                    'problem_id': problem_id,
+                                    'stage': 'merge',
+                                    'error': 'FFmpeg merge failed'
+                                })
+                        except Exception as e:
+                            logger.error(f"✗ Merge error for {problem_id}: {e}")
+                            results['failed'].append({
+                                'problem_id': problem_id,
+                                'stage': 'merge',
+                                'error': str(e)
+                            })
         else:
-            logger.info("\n[3/3] Skipping video rendering (test mode or no approved scripts)")
+            logger.info("\n[3/4] Skipping video rendering (test mode or no approved scripts)")
         
     except Exception as e:
         logger.error(f"Critical error: {e}", exc_info=True)
