@@ -6,9 +6,16 @@ import logging
 from pathlib import Path
 from typing import Dict, Optional
 import json
+import sys
 
 from src.quality_validator import CodeQualityValidator, VideoQualityValidator, QualityReport
 from src.ai_agents import ManimCodeGenerator
+from src.visual_layout_validator import VisualLayoutValidator
+from src.timing_validator import TimingValidator
+
+# Import settings for Google API key
+sys.path.append(str(Path(__file__).parent.parent))
+from config import settings
 
 
 class SupervisorAgent:
@@ -44,6 +51,22 @@ class SupervisorAgent:
         
         self.code_validator = CodeQualityValidator()
         self.video_validator = VideoQualityValidator()
+        self.timing_validator = TimingValidator(tolerance_seconds=2.0)
+        
+        # Initialize visual validator if Google API key available
+        try:
+            if hasattr(settings, 'GOOGLE_API_KEY') and settings.GOOGLE_API_KEY:
+                self.visual_validator = VisualLayoutValidator(
+                    google_api_key=settings.GOOGLE_API_KEY,
+                    logger=self.logger
+                )
+                self.logger.info("Visual layout validator initialized (Gemini Vision)")
+            else:
+                self.visual_validator = None
+                self.logger.warning("Visual validation disabled - GOOGLE_API_KEY not found")
+        except Exception as e:
+            self.visual_validator = None
+            self.logger.warning(f"Visual validator initialization failed: {e}")
     
     def supervise_generation(self, 
                            problem: Dict,
@@ -111,6 +134,7 @@ class SupervisorAgent:
                 # Log validation results
                 self.logger.info(f"  Code Score: {code_validation['score']}/100 (Grade: {code_validation['grade']})")
                 
+                # FIRST: Check basic approval (includes syntax, overall score)
                 if not code_validation['approved']:
                     self.logger.warning(f"  ✗ Code rejected (score: {code_validation['score']}/{self.min_code_score})")
                     for feedback_item in code_validation['feedback']:
@@ -120,7 +144,75 @@ class SupervisorAgent:
                     previous_feedback = code_validation['feedback']
                     continue
                 
-                # STEP 3: Code approved - save it
+                # SECOND: Visual layout validation (if available)
+                if self.visual_validator:
+                    # Get audio duration if file exists
+                    audio_duration_val = None
+                    if audio_file.exists():
+                        try:
+                            import subprocess
+                            result = subprocess.run(
+                                ['ffprobe', '-v', 'error', '-show_entries', 
+                                 'format=duration', '-of', 
+                                 'default=noprint_wrappers=1:nokey=1', str(audio_file)],
+                                capture_output=True,
+                                text=True,
+                                timeout=10
+                            )
+                            if result.returncode == 0:
+                                audio_duration_val = float(result.stdout.strip())
+                        except:
+                            pass  # Continue without audio duration
+                    
+                    visual_score, visual_feedback = self.visual_validator.validate_layout(
+                        code, 
+                        problem['id'],
+                        audio_duration=audio_duration_val
+                    )
+                    
+                    self.logger.info(f"  Visual Layout Score: {visual_score}/15")
+                    
+                    # If visual validation failed (score 0 = render error), fall back to code-based
+                    if visual_score == 0 and any("Could not render" in str(f) for f in visual_feedback):
+                        self.logger.warning(f"  Visual validation failed, falling back to code-based")
+                        # Fallback to code-based validation
+                        layout_score = int(code_validation['details'].get('layout', '0/15').split('/')[0])
+                        if layout_score < 5:
+                            self.logger.warning(f"  ✗ Layout rejected (score: {layout_score}/15)")
+                            for feedback_item in code_validation['feedback'][:10]:
+                                self.logger.warning(f"    • {feedback_item}")
+                            previous_feedback = code_validation['feedback']
+                            continue
+                        else:
+                            self.logger.info(f"  ✓ Code-based layout passed (fallback)")
+                    elif visual_score < 8:  # Require at least 8/15 (53%) for visual layout
+                        self.logger.warning(f"  ✗ Visual layout rejected (score: {visual_score}/15)")
+                        self.logger.warning(f"    Gemini Vision detected layout issues:")
+                        for feedback_item in visual_feedback[:5]:  # Show top 5 issues
+                            self.logger.warning(f"    • {feedback_item}")
+                        
+                        # Prepare visual feedback for next attempt
+                        previous_feedback = visual_feedback
+                        continue
+                    else:
+                        self.logger.info(f"  ✓ Visual layout approved")
+                else:
+                    # Fallback to code-based layout validation if visual not available
+                    layout_score = int(code_validation['details'].get('layout', '0/15').split('/')[0])
+                    if layout_score < 5:  # Require at least 5/15 (33%) on layout - more lenient
+                        self.logger.warning(f"  ✗ Layout rejected (score: {layout_score}/15) - Major overlaps detected!")
+                        self.logger.warning(f"    Code is valid but layout has too many overlaps")
+                        for feedback_item in code_validation['feedback'][:10]:  # Show first 10 layout issues
+                            self.logger.warning(f"    • {feedback_item}")
+                        
+                        # Prepare feedback for next attempt
+                        previous_feedback = code_validation['feedback']
+                        continue
+                
+                # NOTE: Timing validation is now handled by Gemini Vision above
+                # Gemini analyzes both layout AND timing together, providing holistic feedback
+                
+                # STEP 3: All validations passed - save it
                 self.logger.info(f"  ✓ Code approved (score: {code_validation['score']}/100)")
                 
                 # Ensure output directory exists

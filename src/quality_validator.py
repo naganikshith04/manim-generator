@@ -9,6 +9,9 @@ from typing import Dict, List, Tuple
 import subprocess
 import json
 
+# Import layout validator for overlap detection
+from src.layout_validator import LayoutValidator
+
 
 class CodeQualityValidator:
     """Validates Manim script code quality before rendering"""
@@ -19,6 +22,9 @@ class CodeQualityValidator:
                                "Arrow", "Line", "Dot", "NumberLine", "Axes"]
         self.animations = ["Create", "Write", "FadeIn", "FadeOut", "Transform", 
                           "ReplacementTransform", "Rotate", "Flash", "Indicate"]
+        
+        # NEW: Layout validator for overlap detection
+        self.layout_validator = LayoutValidator()
     
     def validate(self, code: str) -> Dict:
         """
@@ -61,32 +67,47 @@ class CodeQualityValidator:
         details["structure"] = f"{structure_score}/20"
         feedback.extend(structure_feedback)
         
-        # 3. TEXT WIDTH CONSTRAINTS (15 points) - Critical for no cutoffs
+        # 3. TEXT WIDTH CONSTRAINTS (10 points) - Reduced from 15 to make room for layout
         width_score, width_feedback = self._check_text_width(code)
+        width_score = int(width_score * 10 / 15)  # Scale to 10 points
         score += width_score
-        details["text_width"] = f"{width_score}/15"
-        if width_score < 10:
+        details["text_width"] = f"{width_score}/10"
+        if width_score < 7:
             feedback.extend(width_feedback)
         
-        # 4. VISUAL ELEMENTS (25 points)
+        # 4. LAYOUT & OVERLAPS (15 points) - NEW!
+        layout_result = self.layout_validator.validate_layout(code)
+        layout_score = int(layout_result['score'] * 15 / 20)  # Scale to 15 points
+        score += layout_score
+        details["layout"] = f"{layout_score}/15 ({layout_result['element_count']} elements)"
+        
+        # Add layout feedback
+        if layout_result['issues']:
+            feedback.extend(layout_result['issues'])
+        if layout_result['warnings'] and layout_score < 10:
+            feedback.extend(layout_result['warnings'])
+        
+        # 5. VISUAL ELEMENTS (20 points) - Reduced from 25
         visual_score, visual_count = self._count_visual_elements(code)
+        visual_score = int(visual_score * 20 / 25)  # Scale to 20 points
         score += visual_score
-        details["visual_elements"] = f"{visual_count} shapes ({visual_score}/25)"
-        if visual_score < 15:
+        details["visual_elements"] = f"{visual_count} shapes ({visual_score}/20)"
+        if visual_score < 12:
             feedback.append(f"Add more visual elements (current: {visual_count}, need: 3+)")
         
-        # 5. ANIMATIONS (20 points)
+        # 6. ANIMATIONS (20 points)
         animation_score, animation_count = self._count_animations(code)
         score += animation_score
         details["animations"] = f"{animation_count} animations ({animation_score}/20)"
         if animation_score < 10:
             feedback.append(f"Add more animations (current: {animation_count}, need: 5+)")
         
-        # 6. TIMING/PACING (10 points)
+        # 7. TIMING/PACING (5 points) - Reduced from 10
         timing_score, wait_count = self._check_timing(code)
+        timing_score = int(timing_score * 5 / 10)  # Scale to 5 points
         score += timing_score
-        details["timing"] = f"{wait_count} wait() calls ({timing_score}/10)"
-        if timing_score < 5:
+        details["timing"] = f"{wait_count} wait() calls ({timing_score}/5)"
+        if timing_score < 3:
             feedback.append(f"Add more self.wait() for better pacing (current: {wait_count}, need: 4+)")
         
         # Determine grade and approval
@@ -101,7 +122,8 @@ class CodeQualityValidator:
             "grade": grade,
             "approved": approved,
             "details": details,
-            "feedback": feedback
+            "feedback": feedback,
+            "layout_validation": layout_result  # Include full layout details
         }
     
     def _check_syntax(self, code: str) -> Tuple[bool, str]:

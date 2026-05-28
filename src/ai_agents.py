@@ -218,14 +218,14 @@ class ManimCodeGenerator:
             timing_section = f"""
 
 {'='*80}
-🎯 AUDIO TIMING SYNCHRONIZATION (CRITICAL!)
+AUDIO TIMING SYNCHRONIZATION (CRITICAL!)
 {'='*80}
 
 {timing_instructions}
 
-⚠️  YOUR ANIMATIONS MUST MATCH THESE EXACT DURATIONS!
-⚠️  Use self.wait() to fill remaining time in each section.
-⚠️  Total video duration = total audio duration (shown above)
+WARNING: YOUR ANIMATIONS MUST MATCH THESE EXACT DURATIONS!
+WARNING: Use self.wait() to fill remaining time in each section.
+WARNING: Total video duration = total audio duration (shown above)
 
 {'='*80}
 """
@@ -244,17 +244,114 @@ PROBLEM DETAILS:
 - Answer: {problem['answer']}
 - Audio file: {audio_file}
 
-CRITICAL REQUIREMENTS:
+CRITICAL REQUIREMENTS (MUST FOLLOW OR CODE WILL BE REJECTED):
+
 1. Scene class: "MathShort_{problem['id']}"
+
 2. Vertical format config at top:
    config.frame_width = 9
    config.frame_height = 16
    config.pixel_width = 1080
    config.pixel_height = 1920
+
 3. Dark background: self.camera.background_color = "#1a1a1a"
+
 {audio_instruction}
+
+5. LAYOUT RULE - ABSOLUTE BAN ON ORIGIN FOR TEXT:
+   FORBIDDEN: title = Text("...").move_to(ORIGIN)
+   FORBIDDEN: text = Text("...").shift(0)  
+   FORBIDDEN: Placing multiple elements at UP, DOWN, LEFT, RIGHT without spacing
+   
+   REQUIRED: Use these positioning methods ONLY:
+      - .to_edge(UP, buff=0.8) - for titles at top
+      - .next_to(other_element, DOWN, buff=0.5) - relative positioning
+      - VGroup(*texts).arrange(DOWN, buff=0.5) - auto-space multiple texts
+      - .shift(UP*2.5) - precise positioning (not at ORIGIN!)
+   
+   GOOD EXAMPLE:
+      title = Text("Title", width=6).to_edge(UP, buff=0.8)
+      line1 = Text("Line 1", width=6).next_to(title, DOWN, buff=0.5)
+      line2 = Text("Line 2", width=6).next_to(line1, DOWN, buff=0.5)
+   
+   BAD EXAMPLE (WILL BE REJECTED):
+      title = Text("Title").move_to(ORIGIN)
+      line1 = Text("Line 1").move_to(ORIGIN)  # OVERLAP!
+      line2 = Text("Line 2").move_to(UP)      # NO SPACING!
+
+COMPLETE WORKING TEMPLATE (FOLLOW THIS PATTERN):
+
+```python
+# SECTION 1: HOOK
+hook_title = Text("Amazing Math Fact!", font_size=52, color=YELLOW, weight=BOLD, width=6.5)
+hook_title.to_edge(UP, buff=0.8)  # Top of screen
+
+hook_subtitle = Text("Can you solve this?", font_size=42, color=WHITE, width=6)
+hook_subtitle.next_to(hook_title, DOWN, buff=0.5)  # Below title
+
+# Create shape (positioned separately)
+shape = Circle(radius=1.5, color=BLUE).shift(DOWN*1.5)
+
+self.play(Write(hook_title), Create(shape))
+self.play(FadeIn(hook_subtitle))
+self.wait(2)
+self.play(FadeOut(hook_title), FadeOut(hook_subtitle), FadeOut(shape))
+
+# SECTION 2: PROBLEM
+problem_title = Text("The Problem", font_size=48, color=BLUE, width=6)
+problem_title.to_edge(UP, buff=0.8)
+
+problem_text1 = Text("First line of problem", font_size=38, width=6)
+problem_text1.next_to(problem_title, DOWN, buff=0.6)
+
+problem_text2 = Text("Second line of problem", font_size=38, width=6)
+problem_text2.next_to(problem_text1, DOWN, buff=0.4)
+
+# Visual diagram (positioned separately)
+diagram = Square(side_length=2, color=GREEN).shift(DOWN*2)
+
+self.play(Write(problem_title))
+self.play(FadeIn(problem_text1), FadeIn(problem_text2))
+self.play(Create(diagram))
+self.wait(3)
+self.play(FadeOut(problem_title), FadeOut(problem_text1), FadeOut(problem_text2), FadeOut(diagram))
+
+# SECTION 3: SOLUTION
+solution_title = Text("The Solution", font_size=48, color=GREEN, width=6)
+solution_title.to_edge(UP, buff=0.8)
+
+step1 = Text("Step 1: Do this", font_size=36, width=6)
+step1.next_to(solution_title, DOWN, buff=0.6)
+
+# Visual for step 1
+visual1 = Circle(radius=1, color=YELLOW).shift(DOWN*1.5)
+
+self.play(Write(solution_title))
+self.play(FadeIn(step1))
+self.play(Create(visual1))
+self.wait(2)
+self.play(FadeOut(step1), FadeOut(visual1))
+
+# SECTION 4: ANSWER
+answer_box = Rectangle(width=6, height=2, stroke_color=GREEN, stroke_width=6)
+answer_box.shift(UP*0.5)
+
+answer_text = Text("Answer: 42", font_size=56, color=GREEN, weight=BOLD)
+answer_text.move_to(answer_box.get_center())  # Center in box, not ORIGIN
+
+self.play(Create(answer_box))
+self.play(Write(answer_text))
+self.wait(3)
+```
+
+KEY PATTERNS FROM TEMPLATE:
+- EVERY title uses .to_edge(UP, buff=0.8)
+- EVERY subsequent text uses .next_to(previous_element, DOWN, buff=0.5)
+- Shapes use .shift(DOWN*value) to position away from text
+- NEVER use .move_to(ORIGIN) for text
+- NEVER place multiple texts at same position
+
 {timing_section}
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SECTION 1: HOOK (0-8 seconds)
 - Show title/hook in LARGE text (font_size=50-55, YELLOW, BOLD, width=6.5)
 - ADD VISUAL HOOK: animated shape/icon related to problem
@@ -265,7 +362,6 @@ SECTION 1: HOOK (0-8 seconds)
 - Use Write() or FadeIn() for text - run_time=1.5-2s
 - self.wait(2-3) to let viewer read
 - FadeOut all elements with dramatic exit (shrink, rotate out)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SECTION 2: PROBLEM EXPLANATION (8-22 seconds)
 - Title at top: "The Problem" (BLUE, font_size=48, width=6)
 - Show problem statement clearly (font_size=36-40, width=6)
@@ -280,7 +376,6 @@ SECTION 2: PROBLEM EXPLANATION (8-22 seconds)
   * Color code: BLUE_E for problem elements
 - Use self.wait(3-4) so viewer can READ the problem
 - Ensure NO overlapping text
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SECTION 3: SOLUTION WALKTHROUGH (22-48 seconds)
 - Clear old elements first: self.play(*[FadeOut(mob) for mob in self.mobjects])
 - Title: "The Solution" (GREEN, font_size=48, width=5, top edge)
@@ -300,14 +395,12 @@ SECTION 3: SOLUTION WALKTHROUGH (22-48 seconds)
 - Show the mathematical reasoning VISUALLY not just text
 - Use colors: WHITE for steps, YELLOW for highlights, GREEN for key insights
 - Create "aha!" moment with dramatic Transform or Flash
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SECTION 4: FINAL ANSWER (48-60 seconds)
 - Clear screen completely
 - Large answer box (Rectangle, stroke_width=6, GREEN)
 - Final answer inside (font_size=56+, GREEN, BOLD)
 - Flash() effect or glow
 - self.wait(3-4) for impact
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 TEXT POSITIONING RULES (CRITICAL - Avoid Overlaps & Cutoffs!):
 - ALL text MUST fit within safe area: width < 7 units (not 9!)
@@ -319,6 +412,21 @@ TEXT POSITIONING RULES (CRITICAL - Avoid Overlaps & Cutoffs!):
 - Example: Text("This pattern appears in nature", width=6, font_size=40)
 - Keep text centered, not too close to edges
 - Break long sentences into multiple Text objects on separate lines
+
+WARNING: LAYOUT & OVERLAP PREVENTION (NEW - CRITICAL!):
+- NEVER place 2+ elements at the SAME position (e.g., both at UP)
+- Use .next_to(other_element, direction, buff=0.5) for relative positioning
+- Keep text and shapes SEPARATED - use different positions or .shift()
+- Add spacing between elements: buff=0.5 or buff=1.0
+- For multiple texts: Use VGroup().arrange(DOWN, buff=0.5) to auto-space
+- Check z-index for layering: background.set_z_index(-1), foreground.set_z_index(1)
+- Example good layout:
+  title = Text("Title", width=6).to_edge(UP, buff=0.8)
+  text1 = Text("Line 1", width=6).next_to(title, DOWN, buff=0.5)
+  text2 = Text("Line 2", width=6).next_to(text1, DOWN, buff=0.5)
+- Example bad layout (AVOID):
+  title = Text("Title").move_to(UP)
+  text = Text("More text").move_to(UP)  # X OVERLAP!
 
 ANIMATION BEST PRACTICES:
 - run_time: 1-2 seconds for most animations
@@ -402,7 +510,7 @@ Generate ONLY valid, complete Python code starting with 'from manim import *'.
 Double-check that ALL parentheses, brackets, and quotes are properly closed.
 No markdown, no explanations, no truncation."""
 
-        code = self.agent.generate(prompt, max_tokens=4000, temperature=0.5)
+        code = self.agent.generate(prompt, max_tokens=4000, temperature=0.3)
         
         if not code:
             raise Exception("Failed to generate Manim code")
