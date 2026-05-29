@@ -69,7 +69,7 @@ class YouTubeUploader:
         
         self.credentials = creds
         self.youtube = build('youtube', 'v3', credentials=creds)
-        print("✓ Successfully authenticated with YouTube API")
+        print("[OK] Successfully authenticated with YouTube API")
     
     def upload_video(self, video_path: Path, problem: Dict, 
                     publish_at: Optional[str] = None) -> Optional[str]:
@@ -85,7 +85,7 @@ class YouTubeUploader:
             Video ID if successful, None otherwise
         """
         if not video_path.exists():
-            print(f"✗ Video file not found: {video_path}")
+            print(f"[ERROR] Video file not found: {video_path}")
             return None
         
         # Prepare video metadata
@@ -145,17 +145,17 @@ class YouTubeUploader:
             video_id = response['id']
             video_url = f"https://youtube.com/shorts/{video_id}"
             
-            print(f"\n✓ Upload successful!")
+            print(f"\n[OK] Upload successful!")
             print(f"Video ID: {video_id}")
             print(f"URL: {video_url}")
             
             return video_id
             
         except HttpError as e:
-            print(f"✗ YouTube API error: {e}")
+            print(f"[ERROR] YouTube API error: {e}")
             return None
         except Exception as e:
-            print(f"✗ Upload error: {str(e)}")
+            print(f"[ERROR] Upload error: {str(e)}")
             return None
     
     def _generate_description(self, problem: Dict) -> str:
@@ -200,7 +200,7 @@ Category: {problem['category'].title()}
             if video_id:
                 video_ids.append(video_id)
             else:
-                print(f"⚠ Skipping {problem['id']} due to upload failure")
+                print(f"[WARNING] Skipping {problem['id']} due to upload failure")
         
         print(f"\n{'='*60}")
         print(f"Batch upload complete!")
@@ -221,7 +221,7 @@ Category: {problem['category'].title()}
             ).execute()
             
             if not video.get('items'):
-                print(f"✗ Video {video_id} not found")
+                print(f"[ERROR] Video {video_id} not found")
                 return False
             
             snippet = video['items'][0]['snippet']
@@ -243,11 +243,11 @@ Category: {problem['category'].title()}
                 }
             ).execute()
             
-            print(f"✓ Video {video_id} updated successfully")
+            print(f"[OK] Video {video_id} updated successfully")
             return True
             
         except HttpError as e:
-            print(f"✗ Update error: {e}")
+            print(f"[ERROR] Update error: {e}")
             return False
 
 
@@ -258,7 +258,7 @@ if __name__ == "__main__":
     
     # Check if credentials exist
     if not Path(settings.YOUTUBE_CLIENT_SECRETS).exists():
-        print("\n⚠ YouTube credentials not found!")
+        print("\n[WARNING] YouTube credentials not found!")
         print("\nTo set up YouTube API:")
         print("1. Go to https://console.cloud.google.com/")
         print("2. Create a project and enable YouTube Data API v3")
@@ -268,7 +268,7 @@ if __name__ == "__main__":
     else:
         try:
             uploader = YouTubeUploader()
-            print("\n✓ YouTube uploader initialized successfully")
+            print("\n[OK] YouTube uploader initialized successfully")
             print("Ready to upload videos!")
         except Exception as e:
-            print(f"\n✗ Initialization error: {e}")
+            print(f"\n[ERROR] Initialization error: {e}")
