@@ -72,16 +72,19 @@ def find_videos_to_upload():
     
     return all_videos
 
-def upload_videos(privacy_status='unlisted', dry_run=False):
+def upload_videos(privacy_status='unlisted', dry_run=False, use_ai_metadata=True):
     """
     Upload all videos to YouTube
     
     Args:
         privacy_status: 'public', 'unlisted', or 'private'
         dry_run: If True, just list videos without uploading
+        use_ai_metadata: If True, use Claude AI to generate optimized titles/descriptions
     """
     print("=" * 70)
     print("YouTube Video Uploader")
+    if use_ai_metadata:
+        print("🤖 AI Metadata Generation: ENABLED")
     print("=" * 70)
     
     # Find videos to upload
@@ -108,7 +111,7 @@ def upload_videos(privacy_status='unlisted', dry_run=False):
     
     # Initialize uploader
     try:
-        uploader = YouTubeUploader()
+        uploader = YouTubeUploader(use_ai_metadata=use_ai_metadata)
     except Exception as e:
         print(f"\n✗ Failed to initialize YouTube uploader: {e}")
         print("\nMake sure you have:")
@@ -173,10 +176,13 @@ def main():
                        default='unlisted', help='Privacy status for uploads')
     parser.add_argument('--dry-run', action='store_true',
                        help='List videos without uploading')
+    parser.add_argument('--no-ai', action='store_true',
+                       help='Disable AI metadata generation (use basic titles)')
     
     args = parser.parse_args()
     
-    upload_videos(privacy_status=args.privacy, dry_run=args.dry_run)
+    upload_videos(privacy_status=args.privacy, dry_run=args.dry_run, 
+                 use_ai_metadata=not args.no_ai)
 
 if __name__ == "__main__":
     main()

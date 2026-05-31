@@ -8,6 +8,7 @@ import sys
 sys.path.append(str(Path(__file__).parent.parent))
 
 from config import settings
+from src.youtube_metadata_generator import YouTubeMetadataGenerator
 
 try:
     from googleapiclient.discovery import build
@@ -28,12 +29,14 @@ class YouTubeUploader:
     
     SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
     
-    def __init__(self):
+    def __init__(self, use_ai_metadata=True):
         if not YOUTUBE_API_AVAILABLE:
             raise ImportError("YouTube API dependencies not installed. Run: pip install google-api-python-client google-auth-oauthlib")
         
         self.credentials = None
         self.youtube = None
+        self.use_ai_metadata = use_ai_metadata
+        self.metadata_generator = YouTubeMetadataGenerator() if use_ai_metadata else None
         self._authenticate()
     
     def _authenticate(self):
@@ -88,10 +91,35 @@ class YouTubeUploader:
             print(f"[ERROR] Video file not found: {video_path}")
             return None
         
-        # Prepare video metadata
-        title = f"{problem['title']} - Math Short #{problem['id']}"
-        
-        description = self._generate_description(problem)
+        # Generate AI-optimized metadata if enabled
+        if self.use_ai_metadata and self.metadata_generator:
+            print("  [AI] Generating YouTube-optimized metadata...")
+            ai_metadata = self.metadata_generator.generate_metadata(problem)
+            
+            title = ai_metadata['title']
+            description = ai_metadata['description']
+            hashtags_str = ai_metadata.get('hashtags', '')
+            
+            # Append hashtags to description
+            description = f"{description}\n\n{hashtags_str}"
+        else:
+            # Fallback to basic metadata
+            category = problem.get('category', 'math').lower()
+            category_labels = {
+                'geometry': 'Math Short',
+                'algebra': 'Math Short',
+                'probability': 'Math Short',
+                'number_theory': 'Math Short',
+                'combinatorics': 'Math Short',
+                'logic_puzzles': 'Math Short',
+                'dsa': 'CS Short',
+                'chemistry': 'Chemistry Short',
+                'physics': 'Physics Short'
+            }
+            label = category_labels.get(category, 'Short')
+            
+            title = f"{problem['title']} - {label} #{problem['id']}"
+            description = self._generate_description(problem)
         
         tags = settings.YOUTUBE_TAGS + problem.get('tags', [])
         
