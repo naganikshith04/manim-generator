@@ -3615,5 +3615,1253 @@
       "Result: CO2. Every atom now 'feels' like it has 8."
     ],
     "narration_script": "It frames chemical bonding as a simple puzzle of 'completing the 8'."
+  },
+  {
+    "id": "dsa_001",
+    "category": "dsa",
+    "subcategory": "os_hardware",
+    "difficulty": "medium",
+    "title": "What happens in the 100ms after you press a key?",
+    "hook": "Your keyboard interrupt journey from metal to screen",
+    "problem_statement": "Your keyboard interrupt journey from metal to screen. Let's explore what happens in the 100ms after you press a key?.",
+    "solution_steps": [
+      "Keyboard matrix scan.",
+      "Interrupt signal.",
+      "Cpu pipeline pause.",
+      "Os interrupt handler.",
+      "Device driver.",
+      "Key insight: Every keystroke triggers a hardware interrupt that literally pauses the CPU mid-instruction"
+    ],
+    "answer": "Every keystroke triggers a hardware interrupt that literally pauses the CPU mid-instruction",
+    "visual_description": "Visualize: keyboard matrix scan, interrupt signal, CPU pipeline pause, OS interrupt handler. Use clear labels and step-by-step animations.",
+    "tags": [
+      "hardware",
+      "100ms",
+      "os",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "happens",
+      "press"
+    ],
+    "dsa_metadata": {
+      "original_category": "OS/Hardware",
+      "duration_estimate": "75 seconds",
+      "viral_score": 8.1,
+      "visual_elements": [
+        "keyboard matrix scan",
+        "interrupt signal",
+        "CPU pipeline pause",
+        "OS interrupt handler",
+        "device driver",
+        "terminal buffer"
+      ],
+      "validation_notes": "Strong relatable hook (everyone types), excellent visual journey, clear aha moment about interrupts. Manim can visualize signal flow beautifully. Medium research needed for hardware details."
+    }
+  },
+  {
+    "id": "dsa_002",
+    "category": "dsa",
+    "subcategory": "file_systems",
+    "difficulty": "medium",
+    "title": "Why does deleting files make your disk faster?",
+    "hook": "The hidden cost of fragmentation",
+    "problem_statement": "The hidden cost of fragmentation. Let's explore why does deleting files make your disk faster?.",
+    "solution_steps": [
+      "Disk platter visualization.",
+      "Fragmented file blocks.",
+      "Seek time animation.",
+      "Defragmentation before/after.",
+      "Ssd vs hdd differences.",
+      "Key insight: Files aren't stored in one piece\u2014your disk head jumps around like a DJ scratching records"
+    ],
+    "answer": "Files aren't stored in one piece\u2014your disk head jumps around like a DJ scratching records",
+    "visual_description": "Visualize: disk platter visualization, fragmented file blocks, seek time animation, defragmentation before/after. Use clear labels and step-by-step animations.",
+    "tags": [
+      "deleting",
+      "faster?",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "files",
+      "file systems"
+    ],
+    "dsa_metadata": {
+      "original_category": "File Systems",
+      "duration_estimate": "80 seconds",
+      "viral_score": 6.8,
+      "visual_elements": [
+        "disk platter visualization",
+        "fragmented file blocks",
+        "seek time animation",
+        "defragmentation before/after",
+        "SSD vs HDD differences"
+      ],
+      "validation_notes": "Good visual metaphor (DJ scratching), but less relevant today (SSDs dominate). Relatively easy to animate disk mechanics. Moderate insight value."
+    }
+  },
+  {
+    "id": "dsa_003",
+    "category": "dsa",
+    "subcategory": "hardware_architecture",
+    "difficulty": "medium",
+    "title": "How your CPU predicts the future (and why it fails)",
+    "hook": "Branch prediction gone wrong",
+    "problem_statement": "Branch prediction gone wrong. Let's explore how your cpu predicts the future (and why it fails).",
+    "solution_steps": [
+      "Pipeline stages.",
+      "Branch predictor table.",
+      "Speculative execution paths.",
+      "Pipeline flush animation.",
+      "Performance counter comparison.",
+      "Key insight: Your CPU gambles on every if-statement, executing code that might never run"
+    ],
+    "answer": "Your CPU gambles on every if-statement, executing code that might never run",
+    "visual_description": "Visualize: pipeline stages, branch predictor table, speculative execution paths, pipeline flush animation. Use clear labels and step-by-step animations.",
+    "tags": [
+      "hardware",
+      "behind-the-scenes",
+      "fails)",
+      "dsa",
+      "architecture",
+      "computing",
+      "future",
+      "predicts"
+    ],
+    "dsa_metadata": {
+      "original_category": "Hardware/Architecture",
+      "duration_estimate": "85 seconds",
+      "viral_score": 8.3,
+      "visual_elements": [
+        "pipeline stages",
+        "branch predictor table",
+        "speculative execution paths",
+        "pipeline flush animation",
+        "performance counter comparison"
+      ],
+      "validation_notes": "Excellent hook ('predicts the future'), strong aha factor about speculative execution. Pipeline visualization challenging but doable. Timely (Spectre/Meltdown relevance). Requires deep CPU architecture knowledge."
+    }
+  },
+  {
+    "id": "dsa_004",
+    "category": "dsa",
+    "subcategory": "memory_security",
+    "difficulty": "medium",
+    "title": "The secret life of your password in RAM",
+    "hook": "Why 'deleted' doesn't mean gone",
+    "problem_statement": "Why 'deleted' doesn't mean gone. Let's explore the secret life of your password in ram.",
+    "solution_steps": [
+      "Memory allocation.",
+      "String representation.",
+      "Memory dump visualization.",
+      "Overwrite vs free.",
+      "Cold boot attack simulation.",
+      "Key insight: Deleting a password just forgets the address\u2014the actual data sits in RAM until overwritten"
+    ],
+    "answer": "Deleting a password just forgets the address\u2014the actual data sits in RAM until overwritten",
+    "visual_description": "Visualize: memory allocation, string representation, memory dump visualization, overwrite vs free. Use clear labels and step-by-step animations.",
+    "tags": [
+      "password",
+      "security",
+      "memory",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "secret"
+    ],
+    "dsa_metadata": {
+      "original_category": "Memory/Security",
+      "duration_estimate": "70 seconds",
+      "viral_score": 8.4,
+      "visual_elements": [
+        "memory allocation",
+        "string representation",
+        "memory dump visualization",
+        "overwrite vs free",
+        "cold boot attack simulation"
+      ],
+      "validation_notes": "High viral potential (security + relatable fear), clear visualization of memory cells. Strong practical insight. Relatively straightforward to produce. Winner candidate."
+    }
+  },
+  {
+    "id": "dsa_005",
+    "category": "dsa",
+    "subcategory": "hardware_storage",
+    "difficulty": "medium",
+    "title": "Why your SSD gets slower when full",
+    "hook": "The garbage collection tax",
+    "problem_statement": "The garbage collection tax. Let's explore why your ssd gets slower when full.",
+    "solution_steps": [
+      "Ssd cell structure.",
+      "Write amplification.",
+      "Garbage collection process.",
+      "Over-provisioning space.",
+      "Performance graph.",
+      "Key insight: SSDs can't overwrite\u2014they must erase entire blocks, creating a hidden copying cost"
+    ],
+    "answer": "SSDs can't overwrite\u2014they must erase entire blocks, creating a hidden copying cost",
+    "visual_description": "Visualize: SSD cell structure, write amplification, garbage collection process, over-provisioning space. Use clear labels and step-by-step animations.",
+    "tags": [
+      "hardware",
+      "slower",
+      "storage",
+      "dsa",
+      "behind-the-scenes",
+      "computing"
+    ],
+    "dsa_metadata": {
+      "original_category": "Hardware/Storage",
+      "duration_estimate": "75 seconds",
+      "viral_score": 7.3,
+      "visual_elements": [
+        "SSD cell structure",
+        "write amplification",
+        "garbage collection process",
+        "over-provisioning space",
+        "performance graph"
+      ],
+      "validation_notes": "Relatable problem, good technical depth. SSD cell visualization moderately complex. Strong educational value for everyday experience."
+    }
+  },
+  {
+    "id": "dsa_006",
+    "category": "dsa",
+    "subcategory": "networking",
+    "difficulty": "medium",
+    "title": "How ping measures the speed of light",
+    "hook": "Your packets' round-trip journey",
+    "problem_statement": "Your packets' round-trip journey. Let's explore how ping measures the speed of light.",
+    "solution_steps": [
+      "Packet creation.",
+      "Router hops visualization.",
+      "Fiber optic cable path.",
+      "Distance/latency calculation.",
+      "Speed of light limit.",
+      "Key insight: Ping to Australia? Physics limits you to 133ms minimum\u2014no code can beat light speed"
+    ],
+    "answer": "Ping to Australia? Physics limits you to 133ms minimum\u2014no code can beat light speed",
+    "visual_description": "Visualize: packet creation, router hops visualization, fiber optic cable path, distance/latency calculation. Use clear labels and step-by-step animations.",
+    "tags": [
+      "behind-the-scenes",
+      "speed",
+      "measures",
+      "dsa",
+      "networking",
+      "computing",
+      "light"
+    ],
+    "dsa_metadata": {
+      "original_category": "Networking",
+      "duration_estimate": "70 seconds",
+      "viral_score": 7.9,
+      "visual_elements": [
+        "packet creation",
+        "router hops visualization",
+        "fiber optic cable path",
+        "distance/latency calculation",
+        "speed of light limit"
+      ],
+      "validation_notes": "Physics angle is compelling, excellent visualization potential (globe, light beams). Relatively simple to research/animate. Strong 'mind-blown' factor about fundamental limits."
+    }
+  },
+  {
+    "id": "dsa_007",
+    "category": "dsa",
+    "subcategory": "memory_management",
+    "difficulty": "medium",
+    "title": "What happens when malloc() fails?",
+    "hook": "The out-of-memory killer's choice",
+    "problem_statement": "The out-of-memory killer's choice. Let's explore what happens when malloc() fails?.",
+    "solution_steps": [
+      "Heap visualization.",
+      "Memory pressure buildup.",
+      "Oom killer scoreboard.",
+      "Process termination animation.",
+      "Kernel panic scenario.",
+      "Key insight: Linux has an assassin that picks which process to kill based on a secret score"
+    ],
+    "answer": "Linux has an assassin that picks which process to kill based on a secret score",
+    "visual_description": "Visualize: heap visualization, memory pressure buildup, OOM killer scoreboard, process termination animation. Use clear labels and step-by-step animations.",
+    "tags": [
+      "memory management",
+      "fails?",
+      "dsa",
+      "malloc()",
+      "behind-the-scenes",
+      "computing",
+      "happens"
+    ],
+    "dsa_metadata": {
+      "original_category": "Memory Management",
+      "duration_estimate": "80 seconds",
+      "viral_score": 7.8,
+      "visual_elements": [
+        "heap visualization",
+        "memory pressure buildup",
+        "OOM killer scoreboard",
+        "process termination animation",
+        "kernel panic scenario"
+      ],
+      "validation_notes": "Dark humor hook ('assassin'), good drama potential. Clear visualization path. Medium production complexity for OOM scoring algorithm details."
+    }
+  },
+  {
+    "id": "dsa_008",
+    "category": "dsa",
+    "subcategory": "hardware_performance",
+    "difficulty": "medium",
+    "title": "Why cache misses cost 200x more than hits",
+    "hook": "The memory hierarchy tax",
+    "problem_statement": "The memory hierarchy tax. Let's explore why cache misses cost 200x more than hits.",
+    "solution_steps": [
+      "L1/l2/l3/ram hierarchy.",
+      "Access time comparison.",
+      "Cache line visualization.",
+      "Cache miss journey to ram.",
+      "Performance impact graph.",
+      "Key insight: Your CPU would rather wait 200+ cycles than walk to RAM\u2014it's like driving to the next city"
+    ],
+    "answer": "Your CPU would rather wait 200+ cycles than walk to RAM\u2014it's like driving to the next city",
+    "visual_description": "Visualize: L1/L2/L3/RAM hierarchy, access time comparison, cache line visualization, cache miss journey to RAM. Use clear labels and step-by-step animations.",
+    "tags": [
+      "hardware",
+      "misses",
+      "performance",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "cache"
+    ],
+    "dsa_metadata": {
+      "original_category": "Hardware/Performance",
+      "duration_estimate": "85 seconds",
+      "viral_score": 7.9,
+      "visual_elements": [
+        "L1/L2/L3/RAM hierarchy",
+        "access time comparison",
+        "cache line visualization",
+        "cache miss journey to RAM",
+        "performance impact graph"
+      ],
+      "validation_notes": "Strong metaphor (driving to next city), classic CS performance topic. Manim excels at hierarchy visualization. Deep educational value for optimization."
+    }
+  },
+  {
+    "id": "dsa_009",
+    "category": "dsa",
+    "subcategory": "compilers",
+    "difficulty": "medium",
+    "title": "How your compiler defeats you (optimization magic)",
+    "hook": "When your code isn't your code",
+    "problem_statement": "When your code isn't your code. Let's explore how your compiler defeats you (optimization magic).",
+    "solution_steps": [
+      "Source code.",
+      "Ir transformation.",
+      "Loop unrolling animation.",
+      "Dead code elimination.",
+      "Assembly output comparison.",
+      "Key insight: The compiler deletes your carefully written loops and replaces them with math"
+    ],
+    "answer": "The compiler deletes your carefully written loops and replaces them with math",
+    "visual_description": "Visualize: source code, IR transformation, loop unrolling animation, dead code elimination. Use clear labels and step-by-step animations.",
+    "tags": [
+      "compiler",
+      "defeats",
+      "dsa",
+      "compilers",
+      "(optimization",
+      "behind-the-scenes",
+      "computing"
+    ],
+    "dsa_metadata": {
+      "original_category": "Compilers",
+      "duration_estimate": "80 seconds",
+      "viral_score": 7.4,
+      "visual_elements": [
+        "source code",
+        "IR transformation",
+        "loop unrolling animation",
+        "dead code elimination",
+        "assembly output comparison"
+      ],
+      "validation_notes": "Playful adversarial framing, good for programmer audience. Code transformation animations medium complexity. Requires careful example selection to avoid getting too technical."
+    }
+  },
+  {
+    "id": "dsa_010",
+    "category": "dsa",
+    "subcategory": "os_systems",
+    "difficulty": "medium",
+    "title": "Why turning it off and on again actually works",
+    "hook": "The reboot reset button",
+    "problem_statement": "The reboot reset button. Let's explore why turning it off and on again actually works.",
+    "solution_steps": [
+      "Memory leak buildup.",
+      "File handle exhaustion.",
+      "Zombie processes.",
+      "Clean state restoration.",
+      "Kernel initialization.",
+      "Key insight: Software is a hoarder\u2014rebooting is the forced decluttering session"
+    ],
+    "answer": "Software is a hoarder\u2014rebooting is the forced decluttering session",
+    "visual_description": "Visualize: memory leak buildup, file handle exhaustion, zombie processes, clean state restoration. Use clear labels and step-by-step animations.",
+    "tags": [
+      "again",
+      "systems",
+      "os",
+      "dsa",
+      "actually",
+      "behind-the-scenes",
+      "computing",
+      "turning"
+    ],
+    "dsa_metadata": {
+      "original_category": "OS/Systems",
+      "duration_estimate": "65 seconds",
+      "viral_score": 8.0,
+      "visual_elements": [
+        "memory leak buildup",
+        "file handle exhaustion",
+        "zombie processes",
+        "clean state restoration",
+        "kernel initialization"
+      ],
+      "validation_notes": "Extremely relatable hook (IT Crowd reference), high shareability. Visual metaphors straightforward (clutter buildup). Lower educational depth but great entry point."
+    }
+  },
+  {
+    "id": "dsa_011",
+    "category": "dsa",
+    "subcategory": "runtime_os",
+    "difficulty": "medium",
+    "title": "The hidden journey of console.log()",
+    "hook": "From JavaScript to your screen",
+    "problem_statement": "From JavaScript to your screen. Let's explore the hidden journey of console.log().",
+    "solution_steps": [
+      "V8 engine.",
+      "System call.",
+      "Stdout buffer.",
+      "Terminal emulator.",
+      "Gpu rendering pipeline.",
+      "Key insight: Your simple log statement crosses 5 abstraction layers and talks to the GPU"
+    ],
+    "answer": "Your simple log statement crosses 5 abstraction layers and talks to the GPU",
+    "visual_description": "Visualize: V8 engine, system call, stdout buffer, terminal emulator. Use clear labels and step-by-step animations.",
+    "tags": [
+      "journey",
+      "os",
+      "console.log()",
+      "runtime",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "hidden"
+    ],
+    "dsa_metadata": {
+      "original_category": "Runtime/OS",
+      "duration_estimate": "75 seconds",
+      "viral_score": 7.8,
+      "visual_elements": [
+        "V8 engine",
+        "system call",
+        "stdout buffer",
+        "terminal emulator",
+        "GPU rendering pipeline"
+      ],
+      "validation_notes": "Relatable for web devs, great abstraction layer journey. Multi-domain complexity (JS runtime + OS + GPU) increases production effort. Strong educational arc."
+    }
+  },
+  {
+    "id": "dsa_012",
+    "category": "dsa",
+    "subcategory": "networking",
+    "difficulty": "medium",
+    "title": "How TCP guarantees delivery (the acknowledgment game)",
+    "hook": "The handshake that never stops",
+    "problem_statement": "The handshake that never stops. Let's explore how tcp guarantees delivery (the acknowledgment game).",
+    "solution_steps": [
+      "3-way handshake.",
+      "Sliding window protocol.",
+      "Ack packet animation.",
+      "Retransmission timeout.",
+      "Congestion control.",
+      "Key insight: Every packet you send needs a 'got it!' reply\u2014silence means resend"
+    ],
+    "answer": "Every packet you send needs a 'got it!' reply\u2014silence means resend",
+    "visual_description": "Visualize: 3-way handshake, sliding window protocol, ACK packet animation, retransmission timeout. Use clear labels and step-by-step animations.",
+    "tags": [
+      "guarantees",
+      "behind-the-scenes",
+      "delivery",
+      "dsa",
+      "networking",
+      "computing",
+      "acknowledgment"
+    ],
+    "dsa_metadata": {
+      "original_category": "Networking",
+      "duration_estimate": "85 seconds",
+      "viral_score": 7.0,
+      "visual_elements": [
+        "3-way handshake",
+        "sliding window protocol",
+        "ACK packet animation",
+        "retransmission timeout",
+        "congestion control"
+      ],
+      "validation_notes": "Core networking concept, good for technical audience. Packet animation straightforward. Less viral (narrower appeal). Solid educational value."
+    }
+  },
+  {
+    "id": "dsa_013",
+    "category": "dsa",
+    "subcategory": "hardware_physics",
+    "difficulty": "medium",
+    "title": "Why your phone battery dies faster in the cold",
+    "hook": "Lithium ions in slow motion",
+    "problem_statement": "Lithium ions in slow motion. Let's explore why your phone battery dies faster in the cold.",
+    "solution_steps": [
+      "Battery cell structure.",
+      "Ion flow animation.",
+      "Temperature impact on chemistry.",
+      "Voltage drop visualization.",
+      "Capacity vs temperature graph.",
+      "Key insight: Cold slows down the chemistry\u2014your battery hasn't died, it's just frozen in time"
+    ],
+    "answer": "Cold slows down the chemistry\u2014your battery hasn't died, it's just frozen in time",
+    "visual_description": "Visualize: battery cell structure, ion flow animation, temperature impact on chemistry, voltage drop visualization. Use clear labels and step-by-step animations.",
+    "tags": [
+      "hardware",
+      "battery",
+      "physics",
+      "faster",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "phone"
+    ],
+    "dsa_metadata": {
+      "original_category": "Hardware/Physics",
+      "duration_estimate": "70 seconds",
+      "viral_score": 7.8,
+      "visual_elements": [
+        "battery cell structure",
+        "ion flow animation",
+        "temperature impact on chemistry",
+        "voltage drop visualization",
+        "capacity vs temperature graph"
+      ],
+      "validation_notes": "Universally relatable (everyone experiences this), physics angle fresh. Chemistry visualization challenging (ion flow at molecular level). High shareability despite production complexity."
+    }
+  },
+  {
+    "id": "dsa_014",
+    "category": "dsa",
+    "subcategory": "concurrency_os",
+    "difficulty": "medium",
+    "title": "The race condition that could crash your bank",
+    "hook": "When two threads fight over one number",
+    "problem_statement": "When two threads fight over one number. Let's explore the race condition that could crash your bank.",
+    "solution_steps": [
+      "Shared memory access.",
+      "Interleaved execution timeline.",
+      "Lost update scenario.",
+      "Mutex lock visualization.",
+      "Atomic operation comparison.",
+      "Key insight: Reading and writing isn't atomic\u2014another thread can sneak in mid-update"
+    ],
+    "answer": "Reading and writing isn't atomic\u2014another thread can sneak in mid-update",
+    "visual_description": "Visualize: shared memory access, interleaved execution timeline, lost update scenario, mutex lock visualization. Use clear labels and step-by-step animations.",
+    "tags": [
+      "concurrency",
+      "condition",
+      "crash",
+      "os",
+      "could",
+      "dsa",
+      "behind-the-scenes",
+      "computing"
+    ],
+    "dsa_metadata": {
+      "original_category": "Concurrency/OS",
+      "duration_estimate": "80 seconds",
+      "viral_score": 8.4,
+      "visual_elements": [
+        "shared memory access",
+        "interleaved execution timeline",
+        "lost update scenario",
+        "mutex lock visualization",
+        "atomic operation comparison"
+      ],
+      "validation_notes": "Dramatic hook (bank crash), excellent visualization potential (parallel timelines). Concurrency is notoriously hard\u2014strong educational need. Manim perfect for timeline animations. Winner candidate."
+    }
+  },
+  {
+    "id": "dsa_015",
+    "category": "dsa",
+    "subcategory": "networking_systems",
+    "difficulty": "medium",
+    "title": "How DNS translates names at internet scale",
+    "hook": "The phone book of the internet",
+    "problem_statement": "The phone book of the internet. Let's explore how dns translates names at internet scale.",
+    "solution_steps": [
+      "Recursive query chain.",
+      "Dns hierarchy tree.",
+      "Caching layers.",
+      "Ttl expiration.",
+      "Root servers map.",
+      "Key insight: Every website visit asks 4+ servers a question, but caching makes it feel instant"
+    ],
+    "answer": "Every website visit asks 4+ servers a question, but caching makes it feel instant",
+    "visual_description": "Visualize: recursive query chain, DNS hierarchy tree, caching layers, TTL expiration. Use clear labels and step-by-step animations.",
+    "tags": [
+      "internet",
+      "behind-the-scenes",
+      "systems",
+      "names",
+      "translates",
+      "dsa",
+      "networking",
+      "computing"
+    ],
+    "dsa_metadata": {
+      "original_category": "Networking/Systems",
+      "duration_estimate": "75 seconds",
+      "viral_score": 6.8,
+      "visual_elements": [
+        "recursive query chain",
+        "DNS hierarchy tree",
+        "caching layers",
+        "TTL expiration",
+        "root servers map"
+      ],
+      "validation_notes": "Foundational internet concept, tree hierarchy visualization straightforward. Lower viral potential (feels like standard educational content). Moderate insight value."
+    }
+  },
+  {
+    "id": "dsa_016",
+    "category": "dsa",
+    "subcategory": "memory_management",
+    "difficulty": "medium",
+    "title": "Why memory allocation is never truly free",
+    "hook": "The hidden cost of malloc()",
+    "problem_statement": "The hidden cost of malloc(). Let's explore why memory allocation is never truly free.",
+    "solution_steps": [
+      "Heap structure.",
+      "Free list management.",
+      "Memory block splitting.",
+      "Fragmentation buildup.",
+      "Allocation strategy comparison.",
+      "Key insight: Every malloc() walks a list of free blocks\u2014popular sizes get fast-tracked"
+    ],
+    "answer": "Every malloc() walks a list of free blocks\u2014popular sizes get fast-tracked",
+    "visual_description": "Visualize: heap structure, free list management, memory block splitting, fragmentation buildup. Use clear labels and step-by-step animations.",
+    "tags": [
+      "memory management",
+      "allocation",
+      "memory",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "never"
+    ],
+    "dsa_metadata": {
+      "original_category": "Memory Management",
+      "duration_estimate": "80 seconds",
+      "viral_score": 6.4,
+      "visual_elements": [
+        "heap structure",
+        "free list management",
+        "memory block splitting",
+        "fragmentation buildup",
+        "allocation strategy comparison"
+      ],
+      "validation_notes": "Important systems concept but niche appeal. Heap visualization medium complexity. High educational value for systems programmers but limited viral reach. Consider skipping."
+    }
+  },
+  {
+    "id": "dsa_017",
+    "category": "dsa",
+    "subcategory": "file_systems_os",
+    "difficulty": "medium",
+    "title": "What happens when you click 'Save'?",
+    "hook": "From RAM to permanent storage",
+    "problem_statement": "From RAM to permanent storage. Let's explore what happens when you click 'save'?.",
+    "solution_steps": [
+      "Application buffer.",
+      "Os page cache.",
+      "Write-back queue.",
+      "Disk scheduler.",
+      "Fsync barrier.",
+      "Key insight: 'Saved' often means 'promised to save eventually'\u2014only fsync guarantees it hit disk"
+    ],
+    "answer": "'Saved' often means 'promised to save eventually'\u2014only fsync guarantees it hit disk",
+    "visual_description": "Visualize: application buffer, OS page cache, write-back queue, disk scheduler. Use clear labels and step-by-step animations.",
+    "tags": [
+      "os",
+      "'save'?",
+      "dsa",
+      "click",
+      "behind-the-scenes",
+      "computing",
+      "happens",
+      "file systems"
+    ],
+    "dsa_metadata": {
+      "original_category": "File Systems/OS",
+      "duration_estimate": "85 seconds",
+      "viral_score": 8.0,
+      "visual_elements": [
+        "application buffer",
+        "OS page cache",
+        "write-back queue",
+        "disk scheduler",
+        "fsync barrier",
+        "crash recovery scenario"
+      ],
+      "validation_notes": "Extremely relatable action (everyone saves files), surprising truth about durability. Clear visualization path through layers. Strong aha moment about fsync."
+    }
+  },
+  {
+    "id": "dsa_018",
+    "category": "dsa",
+    "subcategory": "networking_hardware",
+    "difficulty": "medium",
+    "title": "How your Wi-Fi avoids talking over itself",
+    "hook": "The polite conversation protocol",
+    "problem_statement": "The polite conversation protocol. Let's explore how your wi-fi avoids talking over itself.",
+    "solution_steps": [
+      "Carrier sense visualization.",
+      "Collision detection.",
+      "Exponential backoff timer.",
+      "Channel occupation.",
+      "Hidden node problem.",
+      "Key insight: Wi-Fi devices listen before speaking and use random delays to avoid stepping on each other"
+    ],
+    "answer": "Wi-Fi devices listen before speaking and use random delays to avoid stepping on each other",
+    "visual_description": "Visualize: carrier sense visualization, collision detection, exponential backoff timer, channel occupation. Use clear labels and step-by-step animations.",
+    "tags": [
+      "hardware",
+      "wi-fi",
+      "avoids",
+      "behind-the-scenes",
+      "talking",
+      "dsa",
+      "networking",
+      "computing"
+    ],
+    "dsa_metadata": {
+      "original_category": "Networking/Hardware",
+      "duration_estimate": "75 seconds",
+      "viral_score": 7.3,
+      "visual_elements": [
+        "carrier sense visualization",
+        "collision detection",
+        "exponential backoff timer",
+        "channel occupation",
+        "hidden node problem"
+      ],
+      "validation_notes": "Relatable (Wi-Fi ubiquitous), polite conversation metaphor charming. CSMA/CA visualization straightforward. Moderate educational depth and viral potential."
+    }
+  },
+  {
+    "id": "dsa_019",
+    "category": "dsa",
+    "subcategory": "runtime_memory",
+    "difficulty": "medium",
+    "title": "Why garbage collection pauses your program",
+    "hook": "The stop-the-world moment",
+    "problem_statement": "The stop-the-world moment. Let's explore why garbage collection pauses your program.",
+    "solution_steps": [
+      "Heap object graph.",
+      "Mark phase traversal.",
+      "Sweep animation.",
+      "Generational hypothesis.",
+      "Pause time visualization.",
+      "Key insight: The GC must freeze your entire program to safely chase pointers without data changing"
+    ],
+    "answer": "The GC must freeze your entire program to safely chase pointers without data changing",
+    "visual_description": "Visualize: heap object graph, mark phase traversal, sweep animation, generational hypothesis. Use clear labels and step-by-step animations.",
+    "tags": [
+      "garbage",
+      "pauses",
+      "memory",
+      "runtime",
+      "dsa",
+      "collection",
+      "behind-the-scenes",
+      "computing"
+    ],
+    "dsa_metadata": {
+      "original_category": "Runtime/Memory",
+      "duration_estimate": "80 seconds",
+      "viral_score": 6.9,
+      "visual_elements": [
+        "heap object graph",
+        "mark phase traversal",
+        "sweep animation",
+        "generational hypothesis",
+        "pause time visualization"
+      ],
+      "validation_notes": "Important for language runtime understanding. Graph traversal animation medium complexity. Appeals mainly to developers familiar with GC languages. Moderate viral potential."
+    }
+  },
+  {
+    "id": "dsa_020",
+    "category": "dsa",
+    "subcategory": "os_memory",
+    "difficulty": "medium",
+    "title": "How virtual memory tricks every program",
+    "hook": "Your program doesn't use real addresses",
+    "problem_statement": "Your program doesn't use real addresses. Let's explore how virtual memory tricks every program.",
+    "solution_steps": [
+      "Virtual address space.",
+      "Page table translation.",
+      "Physical memory mapping.",
+      "Page fault handling.",
+      "Tlb cache.",
+      "Key insight: Every memory address is a lie\u2014the OS translates them in hardware to keep programs isolated"
+    ],
+    "answer": "Every memory address is a lie\u2014the OS translates them in hardware to keep programs isolated",
+    "visual_description": "Visualize: virtual address space, page table translation, physical memory mapping, page fault handling. Use clear labels and step-by-step animations.",
+    "tags": [
+      "tricks",
+      "os",
+      "memory",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "virtual"
+    ],
+    "dsa_metadata": {
+      "original_category": "OS/Memory",
+      "duration_estimate": "85 seconds",
+      "viral_score": 7.7,
+      "visual_elements": [
+        "virtual address space",
+        "page table translation",
+        "physical memory mapping",
+        "page fault handling",
+        "TLB cache"
+      ],
+      "validation_notes": "Core OS concept with 'mind-blown' framing (addresses are lies). Translation table visualization clean. High educational value. Medium production effort for page table mechanics."
+    }
+  },
+  {
+    "id": "dsa_021",
+    "category": "dsa",
+    "subcategory": "os_performance",
+    "difficulty": "medium",
+    "title": "The hidden cost of a context switch",
+    "hook": "When the CPU changes its mind",
+    "problem_statement": "When the CPU changes its mind. Let's explore the hidden cost of a context switch.",
+    "solution_steps": [
+      "Process state save.",
+      "Register dump.",
+      "Tlb flush.",
+      "Cache invalidation.",
+      "Scheduler decision.",
+      "Key insight: Switching tasks dumps your CPU's entire working memory\u2014it's like clearing your desk 1000 times per second"
+    ],
+    "answer": "Switching tasks dumps your CPU's entire working memory\u2014it's like clearing your desk 1000 times per second",
+    "visual_description": "Visualize: process state save, register dump, TLB flush, cache invalidation. Use clear labels and step-by-step animations.",
+    "tags": [
+      "performance",
+      "context",
+      "os",
+      "switch",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "hidden"
+    ],
+    "dsa_metadata": {
+      "original_category": "OS/Performance",
+      "duration_estimate": "80 seconds",
+      "viral_score": 6.8,
+      "visual_elements": [
+        "process state save",
+        "register dump",
+        "TLB flush",
+        "cache invalidation",
+        "scheduler decision",
+        "restore animation"
+      ],
+      "validation_notes": "Good desk-clearing metaphor, important performance concept. Multiple moving parts (registers, TLB, cache) increase animation complexity. Niche appeal limits viral potential."
+    }
+  },
+  {
+    "id": "dsa_022",
+    "category": "dsa",
+    "subcategory": "networking_security",
+    "difficulty": "medium",
+    "title": "Why HTTPS is slower (the encryption tax)",
+    "hook": "The handshake that costs milliseconds",
+    "problem_statement": "The handshake that costs milliseconds. Let's explore why https is slower (the encryption tax).",
+    "solution_steps": [
+      "Tls handshake sequence.",
+      "Certificate chain validation.",
+      "Key exchange animation.",
+      "Symmetric encryption switch.",
+      "Performance comparison.",
+      "Key insight: HTTPS adds 2 extra round trips before sending data\u2014security is a latency tax"
+    ],
+    "answer": "HTTPS adds 2 extra round trips before sending data\u2014security is a latency tax",
+    "visual_description": "Visualize: TLS handshake sequence, certificate chain validation, key exchange animation, symmetric encryption switch. Use clear labels and step-by-step animations.",
+    "tags": [
+      "encryption",
+      "slower",
+      "behind-the-scenes",
+      "security",
+      "https",
+      "dsa",
+      "networking",
+      "computing"
+    ],
+    "dsa_metadata": {
+      "original_category": "Networking/Security",
+      "duration_estimate": "80 seconds",
+      "viral_score": 7.3,
+      "visual_elements": [
+        "TLS handshake sequence",
+        "certificate chain validation",
+        "key exchange animation",
+        "symmetric encryption switch",
+        "performance comparison"
+      ],
+      "validation_notes": "Relevant security topic, clear performance trade-off narrative. TLS handshake moderately complex to visualize (cryptographic concepts). Solid educational value."
+    }
+  },
+  {
+    "id": "dsa_023",
+    "category": "dsa",
+    "subcategory": "os_scheduling",
+    "difficulty": "medium",
+    "title": "How your OS schedules 1000 tasks on 8 cores",
+    "hook": "The fair scheduling illusion",
+    "problem_statement": "The fair scheduling illusion. Let's explore how your os schedules 1000 tasks on 8 cores.",
+    "solution_steps": [
+      "Run queue visualization.",
+      "Priority levels.",
+      "Time slice allocation.",
+      "Load balancing across cores.",
+      "Scheduler timeline.",
+      "Key insight: Each program gets 10ms slices\u2014you're not running simultaneously, you're taking turns really fast"
+    ],
+    "answer": "Each program gets 10ms slices\u2014you're not running simultaneously, you're taking turns really fast",
+    "visual_description": "Visualize: run queue visualization, priority levels, time slice allocation, load balancing across cores. Use clear labels and step-by-step animations.",
+    "tags": [
+      "schedules",
+      "os",
+      "tasks",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "cores",
+      "scheduling"
+    ],
+    "dsa_metadata": {
+      "original_category": "OS/Scheduling",
+      "duration_estimate": "75 seconds",
+      "viral_score": 7.5,
+      "visual_elements": [
+        "run queue visualization",
+        "priority levels",
+        "time slice allocation",
+        "load balancing across cores",
+        "scheduler timeline"
+      ],
+      "validation_notes": "Good illusion-shattering hook, relatable multitasking concept. Queue and timeline animations straightforward. Solid all-around topic."
+    }
+  },
+  {
+    "id": "dsa_024",
+    "category": "dsa",
+    "subcategory": "os_concurrency",
+    "difficulty": "medium",
+    "title": "Why spinning is faster than sleeping",
+    "hook": "The spinlock vs mutex trade-off",
+    "problem_statement": "The spinlock vs mutex trade-off. Let's explore why spinning is faster than sleeping.",
+    "solution_steps": [
+      "Busy-wait loop.",
+      "Context switch overhead.",
+      "Lock hold time comparison.",
+      "Cpu usage visualization.",
+      "Hybrid approach.",
+      "Key insight: If the wait is shorter than a context switch, burning CPU cycles is faster than sleeping"
+    ],
+    "answer": "If the wait is shorter than a context switch, burning CPU cycles is faster than sleeping",
+    "visual_description": "Visualize: busy-wait loop, context switch overhead, lock hold time comparison, CPU usage visualization. Use clear labels and step-by-step animations.",
+    "tags": [
+      "concurrency",
+      "os",
+      "faster",
+      "sleeping",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "spinning"
+    ],
+    "dsa_metadata": {
+      "original_category": "OS/Concurrency",
+      "duration_estimate": "70 seconds",
+      "viral_score": 7.0,
+      "visual_elements": [
+        "busy-wait loop",
+        "context switch overhead",
+        "lock hold time comparison",
+        "CPU usage visualization",
+        "hybrid approach"
+      ],
+      "validation_notes": "Counter-intuitive insight (wasting cycles is faster), good for systems audience. Timing comparison visualization clean. Niche appeal (concurrency primitives)."
+    }
+  },
+  {
+    "id": "dsa_025",
+    "category": "dsa",
+    "subcategory": "runtime_compilers",
+    "difficulty": "medium",
+    "title": "How JIT compilation learns from your code",
+    "hook": "When the interpreter becomes a compiler",
+    "problem_statement": "When the interpreter becomes a compiler. Let's explore how jit compilation learns from your code.",
+    "solution_steps": [
+      "Bytecode interpretation.",
+      "Hot path detection.",
+      "Profile-guided optimization.",
+      "Native code generation.",
+      "Performance graph.",
+      "Key insight: Your JavaScript runs slow at first while the JIT watches, learns, then compiles the hot parts"
+    ],
+    "answer": "Your JavaScript runs slow at first while the JIT watches, learns, then compiles the hot parts",
+    "visual_description": "Visualize: bytecode interpretation, hot path detection, profile-guided optimization, native code generation. Use clear labels and step-by-step animations.",
+    "tags": [
+      "learns",
+      "runtime",
+      "dsa",
+      "compilers",
+      "behind-the-scenes",
+      "computing",
+      "compilation"
+    ],
+    "dsa_metadata": {
+      "original_category": "Runtime/Compilers",
+      "duration_estimate": "85 seconds",
+      "viral_score": 7.3,
+      "visual_elements": [
+        "bytecode interpretation",
+        "hot path detection",
+        "profile-guided optimization",
+        "native code generation",
+        "performance graph"
+      ],
+      "validation_notes": "Adaptive behavior angle interesting (machine learning vibes), relevant for web devs. Multi-phase visualization (interpret \u2192 profile \u2192 compile) moderately complex. Higher production effort."
+    }
+  },
+  {
+    "id": "dsa_026",
+    "category": "dsa",
+    "subcategory": "os_memory",
+    "difficulty": "medium",
+    "title": "What happens when RAM is full?",
+    "hook": "The swap space sacrifice",
+    "problem_statement": "The swap space sacrifice. Let's explore what happens when ram is full?.",
+    "solution_steps": [
+      "Memory pressure visualization.",
+      "Page replacement algorithm.",
+      "Swap-out animation.",
+      "Disk i/o latency spike.",
+      "Thrashing scenario.",
+      "Key insight: The OS kicks memory to disk\u2014suddenly your RAM-speed program becomes disk-speed slow"
+    ],
+    "answer": "The OS kicks memory to disk\u2014suddenly your RAM-speed program becomes disk-speed slow",
+    "visual_description": "Visualize: memory pressure visualization, page replacement algorithm, swap-out animation, disk I/O latency spike. Use clear labels and step-by-step animations.",
+    "tags": [
+      "os",
+      "full?",
+      "memory",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "happens"
+    ],
+    "dsa_metadata": {
+      "original_category": "OS/Memory",
+      "duration_estimate": "75 seconds",
+      "viral_score": 7.6,
+      "visual_elements": [
+        "memory pressure visualization",
+        "page replacement algorithm",
+        "swap-out animation",
+        "disk I/O latency spike",
+        "thrashing scenario"
+      ],
+      "validation_notes": "Extremely relatable (everyone's experienced slowdown), dramatic performance cliff visualization. Swap mechanics straightforward to animate. Strong practical insight."
+    }
+  },
+  {
+    "id": "dsa_027",
+    "category": "dsa",
+    "subcategory": "hardware_os",
+    "difficulty": "medium",
+    "title": "How DMA lets devices steal the bus",
+    "hook": "When peripherals don't need the CPU",
+    "problem_statement": "When peripherals don't need the CPU. Let's explore how dma lets devices steal the bus.",
+    "solution_steps": [
+      "Cpu-mediated transfer.",
+      "Dma controller.",
+      "Bus arbitration.",
+      "Memory write without cpu.",
+      "Interrupt on completion.",
+      "Key insight: DMA lets your GPU/NIC write directly to RAM while the CPU does other work\u2014true multitasking"
+    ],
+    "answer": "DMA lets your GPU/NIC write directly to RAM while the CPU does other work\u2014true multitasking",
+    "visual_description": "Visualize: CPU-mediated transfer, DMA controller, bus arbitration, memory write without CPU. Use clear labels and step-by-step animations.",
+    "tags": [
+      "hardware",
+      "steal",
+      "os",
+      "devices",
+      "dsa",
+      "behind-the-scenes",
+      "computing"
+    ],
+    "dsa_metadata": {
+      "original_category": "Hardware/OS",
+      "duration_estimate": "80 seconds",
+      "viral_score": 6.3,
+      "visual_elements": [
+        "CPU-mediated transfer",
+        "DMA controller",
+        "bus arbitration",
+        "memory write without CPU",
+        "interrupt on completion"
+      ],
+      "validation_notes": "Important hardware concept but abstract/niche. Bus arbitration visualization medium complexity. High educational value for systems understanding but low viral potential. Consider skipping."
+    }
+  },
+  {
+    "id": "dsa_028",
+    "category": "dsa",
+    "subcategory": "networking",
+    "difficulty": "medium",
+    "title": "Why closing a socket takes 4 packets",
+    "hook": "The TCP goodbye handshake",
+    "problem_statement": "The TCP goodbye handshake. Let's explore why closing a socket takes 4 packets.",
+    "solution_steps": [
+      "Fin packet sequence.",
+      "Time_wait state.",
+      "4-way termination animation.",
+      "Half-close scenario.",
+      "Socket state diagram.",
+      "Key insight: TCP needs 4 packets to close cleanly because both sides can send data until they each say 'I'm done'"
+    ],
+    "answer": "TCP needs 4 packets to close cleanly because both sides can send data until they each say 'I'm done'",
+    "visual_description": "Visualize: FIN packet sequence, TIME_WAIT state, 4-way termination animation, half-close scenario. Use clear labels and step-by-step animations.",
+    "tags": [
+      "socket",
+      "behind-the-scenes",
+      "closing",
+      "dsa",
+      "takes",
+      "networking",
+      "computing"
+    ],
+    "dsa_metadata": {
+      "original_category": "Networking",
+      "duration_estimate": "70 seconds",
+      "viral_score": 6.2,
+      "visual_elements": [
+        "FIN packet sequence",
+        "TIME_WAIT state",
+        "4-way termination animation",
+        "half-close scenario",
+        "socket state diagram"
+      ],
+      "validation_notes": "Protocol detail topic, clean state machine visualization. Limited viral appeal (too technical for general audience). Easy production but narrow impact. Skip candidate."
+    }
+  },
+  {
+    "id": "dsa_029",
+    "category": "dsa",
+    "subcategory": "compilers_systems",
+    "difficulty": "medium",
+    "title": "How your linker resolves symbol chaos",
+    "hook": "From scattered .o files to one executable",
+    "problem_statement": "From scattered .o files to one executable. Let's explore how your linker resolves symbol chaos.",
+    "solution_steps": [
+      "Object file structure.",
+      "Symbol table.",
+      "Relocation entries.",
+      "Linking process animation.",
+      "Final address resolution.",
+      "Key insight: Your code references 'printf' at 0x0\u2014the linker patches in the real address at link time"
+    ],
+    "answer": "Your code references 'printf' at 0x0\u2014the linker patches in the real address at link time",
+    "visual_description": "Visualize: object file structure, symbol table, relocation entries, linking process animation. Use clear labels and step-by-step animations.",
+    "tags": [
+      "linker",
+      "systems",
+      "symbol",
+      "resolves",
+      "dsa",
+      "compilers",
+      "behind-the-scenes",
+      "computing"
+    ],
+    "dsa_metadata": {
+      "original_category": "Compilers/Systems",
+      "duration_estimate": "85 seconds",
+      "viral_score": 5.5,
+      "visual_elements": [
+        "object file structure",
+        "symbol table",
+        "relocation entries",
+        "linking process animation",
+        "final address resolution"
+      ],
+      "validation_notes": "Very niche topic (compiler internals), complex visualization (symbol tables, relocation). Limited appeal even among developers. High production effort for low viral return. Skip."
+    }
+  },
+  {
+    "id": "dsa_030",
+    "category": "dsa",
+    "subcategory": "memory_performance",
+    "difficulty": "medium",
+    "title": "Why row-major vs column-major kills performance",
+    "hook": "The cache-friendly way to traverse arrays",
+    "problem_statement": "The cache-friendly way to traverse arrays. Let's explore why row-major vs column-major kills performance.",
+    "solution_steps": [
+      "2d array memory layout.",
+      "Cache line loading.",
+      "Row-major traversal.",
+      "Column-major stride.",
+      "Performance comparison.",
+      "Key insight: Accessing memory in the wrong order makes the CPU load 64 bytes to use only 8\u2014cache miss city"
+    ],
+    "answer": "Accessing memory in the wrong order makes the CPU load 64 bytes to use only 8\u2014cache miss city",
+    "visual_description": "Visualize: 2D array memory layout, cache line loading, row-major traversal, column-major stride. Use clear labels and step-by-step animations.",
+    "tags": [
+      "performance",
+      "row-major",
+      "column-major",
+      "memory",
+      "dsa",
+      "behind-the-scenes",
+      "computing",
+      "kills"
+    ],
+    "dsa_metadata": {
+      "original_category": "Memory/Performance",
+      "duration_estimate": "75 seconds",
+      "viral_score": 6.9,
+      "visual_elements": [
+        "2D array memory layout",
+        "cache line loading",
+        "row-major traversal",
+        "column-major stride",
+        "performance comparison"
+      ],
+      "validation_notes": "Classic performance pitfall, excellent cache visualization opportunity. Appeals to scientific computing/optimization crowd. Clear educational value but narrow viral appeal."
+    }
   }
 ]
