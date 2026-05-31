@@ -1,0 +1,1627 @@
+[
+  {
+    "title": "Multiply 97×103 in Your Head INSTANTLY! 🤯",
+    "hook": "Can you multiply these WITHOUT a calculator in under 5 seconds?",
+    "problem_statement": "Calculate 97 × 103 using mental math. No calculator allowed!",
+    "solution": "Step 1: Notice both numbers are close to 100. Step 2: Use the formula (100-a)(100+b) = 10000 - 100a + 100b - ab. Step 3: Rewrite as (100-3)(100+3) = 100² - 3². Step 4: 10000 - 9 = 9991.",
+    "answer": "9991 (using the difference of squares trick!)",
+    "difficulty": "easy",
+    "tags": [
+      "mental_math",
+      "shortcut",
+      "difference_of_squares",
+      "viral_trick"
+    ],
+    "id": "algebra_010",
+    "category": "algebra"
+  },
+  {
+    "title": "This Age Puzzle Breaks Everyone's Brain! 🧠",
+    "hook": "A father is 3 times older than his son. In 15 years, he'll only be twice as old. How old are they NOW?",
+    "problem_statement": "Currently, a father's age is 3 times his son's age. In 15 years, the father will be twice his son's age. Find both current ages.",
+    "solution": "Step 1: Let son's age = x, father's age = 3x. Step 2: In 15 years: son = x+15, father = 3x+15. Step 3: Set up equation: 3x+15 = 2(x+15). Step 4: 3x+15 = 2x+30. Step 5: x = 15. Step 6: Father is 3(15) = 45.",
+    "answer": "Son is 15 years old, Father is 45 years old",
+    "difficulty": "medium",
+    "tags": [
+      "age_puzzle",
+      "linear_equations",
+      "real_world",
+      "brain_teaser"
+    ],
+    "id": "algebra_011",
+    "category": "algebra"
+  },
+  {
+    "title": "Why (a+b)² ≠ a²+b²? This Mistake Costs Students GRADES! 😱",
+    "hook": "95% of students make THIS algebra mistake. Are you one of them?",
+    "problem_statement": "Prove why (a+b)² does NOT equal a²+b² using a=3, b=4 as an example, then show the correct formula.",
+    "solution": "Step 1: Test with a=3, b=4: (3+4)² = 7² = 49. Step 2: But a²+b² = 9+16 = 25. Step 3: They're NOT equal! Step 4: Correct formula: (a+b)² = a² + 2ab + b². Step 5: Check: 9 + 2(3)(4) + 16 = 9+24+16 = 49 ✓",
+    "answer": "(a+b)² = a² + 2ab + b² (Don't forget the middle term!)",
+    "difficulty": "easy",
+    "tags": [
+      "common_mistake",
+      "binomial_expansion",
+      "viral_error",
+      "educational"
+    ],
+    "id": "algebra_012",
+    "category": "algebra"
+  },
+  {
+    "title": "This Credit Card Trap Will SHOCK You! 💳",
+    "hook": "You owe $1000 at 18% interest. Minimum payment is $25/month. How long to pay it off?",
+    "problem_statement": "A credit card balance of $1000 has 18% annual interest (1.5% monthly). Paying only $25/month, how many months to pay off? (Simplified: ignore compounding for first estimate)",
+    "solution": "Step 1: Monthly interest = 1.5% of balance. Step 2: First month: $1000 × 0.015 = $15 interest. Step 3: Only $10 goes to principal ($25-$15). Step 4: This creates exponential payoff time! Step 5: Using loan formula: approximately 62 months (over 5 years!). Step 6: Total paid: ~$1550 (you pay $550 in interest!).",
+    "answer": "About 62 months (5+ years) and you'll pay $550 EXTRA in interest!",
+    "difficulty": "hard",
+    "tags": [
+      "compound_interest",
+      "real_world",
+      "financial_literacy",
+      "exponential_growth"
+    ],
+    "id": "algebra_013",
+    "category": "algebra"
+  },
+  {
+    "title": "Solve This Equation in 3 Seconds! ⚡ (99% Can't!)",
+    "hook": "If x + 1/x = 5, what is x² + 1/x²? Don't calculate x!",
+    "problem_statement": "Given that x + 1/x = 5, find the value of x² + 1/x² WITHOUT solving for x.",
+    "solution": "Step 1: Square both sides: (x + 1/x)² = 25. Step 2: Expand: x² + 2(x)(1/x) + 1/x² = 25. Step 3: Simplify middle: x² + 2 + 1/x² = 25. Step 4: Subtract 2: x² + 1/x² = 23.",
+    "answer": "23 (No need to find x at all!)",
+    "difficulty": "medium",
+    "tags": [
+      "clever_trick",
+      "pattern_recognition",
+      "no_calculation",
+      "algebraic_identity"
+    ],
+    "id": "algebra_014",
+    "category": "algebra"
+  },
+  {
+    "title": "This Pattern Predicts the FUTURE! 🔮",
+    "hook": "Sequence: 1, 1, 2, 3, 5, 8, 13... What's the secret rule?",
+    "problem_statement": "Find the next 3 numbers in the sequence: 1, 1, 2, 3, 5, 8, 13, ?, ?, ? Then discover the rule.",
+    "solution": "Step 1: Look at differences? No clear pattern. Step 2: Try adding consecutive terms: 1+1=2, 1+2=3, 2+3=5, 3+5=8! Step 3: Rule: Each term = sum of previous two. Step 4: Continue: 8+13=21, 13+21=34, 21+34=55. Step 5: This is the famous Fibonacci sequence found in nature!",
+    "answer": "21, 34, 55 (It's the Fibonacci sequence - found in flowers, shells, and galaxies!)",
+    "difficulty": "easy",
+    "tags": [
+      "fibonacci",
+      "pattern_recognition",
+      "nature",
+      "viral_sequence"
+    ],
+    "id": "algebra_015",
+    "category": "algebra"
+  },
+  {
+    "title": "This Absolute Value Paradox Makes NO SENSE! 🤔",
+    "hook": "If |x-3| = 5, why are there TWO answers? Mind = Blown!",
+    "problem_statement": "Solve |x-3| = 5 and explain why there are multiple solutions.",
+    "solution": "Step 1: Absolute value means DISTANCE from zero. Step 2: |x-3| = 5 means x is 5 units away from 3. Step 3: You can be 5 units RIGHT: x-3 = 5, so x = 8. Step 4: Or 5 units LEFT: x-3 = -5, so x = -2. Step 5: Check: |8-3| = 5 ✓ and |-2-3| = |-5| = 5 ✓",
+    "answer": "x = 8 OR x = -2 (Two solutions because distance works both ways!)",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value",
+      "multiple_solutions",
+      "distance",
+      "visual_concept"
+    ],
+    "id": "algebra_016",
+    "category": "algebra"
+  },
+  {
+    "title": "Solve 2 Equations INSTANTLY Without Writing! 🚀",
+    "hook": "x+y=10 and x-y=4. Can you find BOTH x and y in 5 seconds?",
+    "problem_statement": "Solve the system: x+y=10 and x-y=4 using the fastest mental method.",
+    "solution": "Step 1: ADD the equations: (x+y) + (x-y) = 10+4. Step 2: Left side: 2x. Right side: 14. Step 3: So 2x = 14, meaning x = 7. Step 4: Substitute into first equation: 7+y = 10. Step 5: Therefore y = 3.",
+    "answer": "x = 7, y = 3 (Addition method is the fastest!)",
+    "difficulty": "easy",
+    "tags": [
+      "system_of_equations",
+      "elimination_method",
+      "mental_math",
+      "shortcut"
+    ],
+    "id": "algebra_017",
+    "category": "algebra"
+  },
+  {
+    "title": "This Quadratic Has NO Calculator Needed! 🎯",
+    "hook": "Solve x² - 5x + 6 = 0 in your HEAD using this ONE trick!",
+    "problem_statement": "Solve x² - 5x + 6 = 0 without using the quadratic formula. Find the mental math shortcut.",
+    "solution": "Step 1: Look for two numbers that MULTIPLY to 6 and ADD to -5. Step 2: Options for 6: (1,6), (2,3). Step 3: Check sums: 1+6=7 (no), 2+3=5 (yes!). Step 4: Need negative: -2 and -3. Step 5: Factor: (x-2)(x-3) = 0. Step 6: Solutions: x=2 or x=3.",
+    "answer": "x = 2 or x = 3 (Factoring beats the formula every time!)",
+    "difficulty": "easy",
+    "tags": [
+      "quadratic",
+      "factoring",
+      "mental_math",
+      "no_formula"
+    ],
+    "id": "algebra_018",
+    "category": "algebra"
+  },
+  {
+    "title": "This Investment Doubles Your Money... But When?! 💰",
+    "hook": "You invest $1000 at 7% annual interest. How long until it DOUBLES?",
+    "problem_statement": "Using the Rule of 72, estimate how many years it takes for $1000 to double at 7% compound interest.",
+    "solution": "Step 1: The 'Rule of 72' is a shortcut: Years to double ≈ 72 ÷ interest rate. Step 2: Calculate: 72 ÷ 7 ≈ 10.3 years. Step 3: Check with formula: 2 = (1.07)^t gives t ≈ 10.24 years. Step 4: The Rule of 72 is amazingly accurate! Step 5: At 10%, it doubles in ~7.2 years. At 6%, ~12 years.",
+    "answer": "Approximately 10.3 years (Use Rule of 72: divide 72 by interest rate!)",
+    "difficulty": "medium",
+    "tags": [
+      "compound_interest",
+      "rule_of_72",
+      "investing",
+      "real_world",
+      "exponential"
+    ],
+    "id": "algebra_019",
+    "category": "algebra"
+  },
+  {
+    "title": "Multiply 97×103 in Your Head (Instant Trick!)",
+    "hook": "Can you multiply these WITHOUT a calculator in 5 seconds?",
+    "problem_statement": "Calculate 97 × 103 using the difference of squares shortcut. No calculator allowed!",
+    "solution": "Step 1: Notice both numbers are near 100 (97 = 100-3, 103 = 100+3). Step 2: Use (a-b)(a+b) = a²-b² formula. Step 3: (100-3)(100+3) = 100² - 3². Step 4: 10,000 - 9 = 9,991.",
+    "answer": "9,991",
+    "difficulty": "easy",
+    "tags": [
+      "mental_math",
+      "difference_of_squares",
+      "shortcut",
+      "viral_trick",
+      "no_calculator"
+    ],
+    "id": "algebra_020",
+    "category": "algebra"
+  },
+  {
+    "title": "Why (a+b)² ≠ a²+b²? Mind = BLOWN 🤯",
+    "hook": "This algebra mistake costs students MILLIONS of points every year!",
+    "problem_statement": "Prove why (5+3)² does NOT equal 5²+3² by expanding both expressions. What's the missing piece?",
+    "solution": "Step 1: Left side: (5+3)² = 8² = 64. Step 2: Right side: 5²+3² = 25+9 = 34. Step 3: The REAL formula: (a+b)² = a²+2ab+b². Step 4: (5+3)² = 25 + 2(5)(3) + 9 = 25 + 30 + 9 = 64. The missing 2ab term (30) makes all the difference!",
+    "answer": "The missing term is 2ab = 30, which is why (a+b)² = a²+2ab+b², not just a²+b²",
+    "difficulty": "easy",
+    "tags": [
+      "common_mistake",
+      "binomial_expansion",
+      "viral_error",
+      "algebra_basics"
+    ],
+    "id": "algebra_021",
+    "category": "algebra"
+  },
+  {
+    "title": "This Age Puzzle Seems IMPOSSIBLE... Until You See It!",
+    "hook": "A father is 3 times his son's age. In 15 years, he'll be twice as old. How old are they NOW?",
+    "problem_statement": "Father's current age is 3 times son's age. In 15 years, father will be twice son's age. Find both current ages.",
+    "solution": "Step 1: Let son's age = x, father's age = 3x. Step 2: In 15 years: son = x+15, father = 3x+15. Step 3: Set up equation: 3x+15 = 2(x+15). Step 4: 3x+15 = 2x+30. Step 5: x = 15. Step 6: Son is 15, father is 45.",
+    "answer": "Son is 15 years old, Father is 45 years old",
+    "difficulty": "medium",
+    "tags": [
+      "age_puzzle",
+      "system_equations",
+      "word_problem",
+      "viral_puzzle"
+    ],
+    "id": "algebra_022",
+    "category": "algebra"
+  },
+  {
+    "title": "Crack This Pattern in 10 Seconds! (IQ Test)",
+    "hook": "Only 2% of people spot the pattern immediately. Are you one of them?",
+    "problem_statement": "Find the next number in the sequence: 1, 1, 2, 3, 5, 8, 13, __?",
+    "solution": "Step 1: Look at the relationship between consecutive numbers. Step 2: 1+1=2, 1+2=3, 2+3=5, 3+5=8, 5+8=13. Step 3: Each number is the SUM of the previous two numbers. Step 4: 8+13 = 21.",
+    "answer": "21 (Fibonacci sequence - each term is the sum of the previous two)",
+    "difficulty": "easy",
+    "tags": [
+      "pattern_recognition",
+      "fibonacci",
+      "sequence",
+      "iq_test",
+      "viral_challenge"
+    ],
+    "id": "algebra_023",
+    "category": "algebra"
+  },
+  {
+    "title": "Your Credit Card is ROBBING You! (Compound Interest Math)",
+    "hook": "A $1,000 credit card debt at 24% APR... guess how much you'll owe in 1 year if you pay NOTHING?",
+    "problem_statement": "You have $1,000 credit card debt at 24% annual interest, compounded monthly. If you make ZERO payments, how much will you owe after 1 year?",
+    "solution": "Step 1: Monthly interest rate = 24%/12 = 2% = 0.02. Step 2: Use compound interest formula: A = P(1+r)^n. Step 3: A = 1000(1.02)^12. Step 4: A = 1000(1.268) = $1,268.24. Step 5: You paid $268.24 in interest alone!",
+    "answer": "$1,268.24 (you paid $268.24 in interest - that's 26.8% effective rate!)",
+    "difficulty": "medium",
+    "tags": [
+      "compound_interest",
+      "real_world",
+      "credit_cards",
+      "exponential_growth",
+      "financial_literacy"
+    ],
+    "id": "algebra_024",
+    "category": "algebra"
+  },
+  {
+    "title": "Solve This Quadratic in 3 Seconds (Secret Formula!)",
+    "hook": "There's a FASTER way to solve x²+6x+8=0 that nobody teaches you!",
+    "problem_statement": "Solve x²+6x+8=0 using the sum-product method (faster than quadratic formula!)",
+    "solution": "Step 1: Find two numbers that MULTIPLY to 8 and ADD to 6. Step 2: Think: 2×4=8 and 2+4=6. Perfect! Step 3: Factor: (x+2)(x+4)=0. Step 4: Solutions: x=-2 or x=-4. Done in seconds!",
+    "answer": "x = -2 or x = -4",
+    "difficulty": "easy",
+    "tags": [
+      "quadratic",
+      "factoring",
+      "shortcut",
+      "sum_product",
+      "speed_math"
+    ],
+    "id": "algebra_025",
+    "category": "algebra"
+  },
+  {
+    "title": "This Absolute Value Equation Has a SHOCKING Answer!",
+    "hook": "Solve |2x-6| = -4. Wait... something's WRONG here! 😱",
+    "problem_statement": "Solve for x: |2x-6| = -4. What's unusual about this problem?",
+    "solution": "Step 1: Recall that absolute value |a| represents DISTANCE, which is always ≥ 0. Step 2: The equation states that a distance equals -4. Step 3: Since distance can NEVER be negative, this equation has NO SOLUTION. Step 4: This is a paradox - the equation is impossible!",
+    "answer": "NO SOLUTION (absolute value cannot equal a negative number!)",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value",
+      "paradox",
+      "no_solution",
+      "trick_question",
+      "gotcha"
+    ],
+    "id": "algebra_026",
+    "category": "algebra"
+  },
+  {
+    "title": "Eliminate Variables Like a PRO! (System of Equations Hack)",
+    "hook": "Can you solve this system WITHOUT substitution? Here's the genius trick!",
+    "problem_statement": "Solve the system: 3x+2y=16 and 5x-2y=8. Use the elimination method for lightning speed!",
+    "solution": "Step 1: Notice the y-coefficients are +2 and -2 (opposites!). Step 2: ADD the equations directly: (3x+2y)+(5x-2y) = 16+8. Step 3: 8x = 24, so x=3. Step 4: Substitute back: 3(3)+2y=16, so 9+2y=16, 2y=7, y=3.5.",
+    "answer": "x = 3, y = 3.5 (or 7/2)",
+    "difficulty": "medium",
+    "tags": [
+      "system_equations",
+      "elimination_method",
+      "shortcut",
+      "linear_equations",
+      "trick"
+    ],
+    "id": "algebra_027",
+    "category": "algebra"
+  },
+  {
+    "title": "The Train Paradox That Breaks Your Brain! 🚂",
+    "hook": "Two trains 200 miles apart travel toward each other. When do they meet? (Trick answer!)",
+    "problem_statement": "Train A travels at 60 mph, Train B at 40 mph. They start 200 miles apart heading toward each other. How long until they meet?",
+    "solution": "Step 1: They're approaching, so ADD their speeds: 60+40 = 100 mph combined. Step 2: Distance = 200 miles. Step 3: Time = Distance/Speed = 200/100 = 2 hours. Step 4: The trick? Most people try to solve for each train separately when you just need COMBINED speed!",
+    "answer": "2 hours (they meet after traveling a combined 200 miles at 100 mph)",
+    "difficulty": "medium",
+    "tags": [
+      "distance_rate_time",
+      "relative_speed",
+      "word_problem",
+      "counterintuitive",
+      "trains"
+    ],
+    "id": "algebra_028",
+    "category": "algebra"
+  },
+  {
+    "title": "This Square Root Trick Will Save Your Life! ⚡",
+    "hook": "Simplify √72 in your head in 5 seconds. No calculator. GO!",
+    "problem_statement": "Simplify √72 completely by finding perfect square factors.",
+    "solution": "Step 1: Find the largest perfect square that divides 72. Step 2: 72 = 36 × 2 (and 36 = 6²). Step 3: √72 = √(36×2) = √36 × √2. Step 4: √72 = 6√2. Done!",
+    "answer": "6√2 (or approximately 8.49)",
+    "difficulty": "easy",
+    "tags": [
+      "square_roots",
+      "simplification",
+      "perfect_squares",
+      "mental_math",
+      "radicals"
+    ],
+    "id": "algebra_029",
+    "category": "algebra"
+  },
+  {
+    "title": "Multiply 97×103 in Your Head (No Calculator!)",
+    "hook": "Can you solve this WITHOUT writing anything down?",
+    "problem_statement": "Calculate 97 × 103 using a mental math trick. (Hint: Notice both numbers are close to 100)",
+    "solution": "Step 1: Recognize both numbers are near 100 (97 = 100-3, 103 = 100+3). Step 2: Use the difference of squares: (100-3)(100+3) = 100² - 3². Step 3: Calculate: 10,000 - 9 = 9,991. This works because (a-b)(a+b) = a²-b²!",
+    "answer": "9,991",
+    "difficulty": "easy",
+    "tags": [
+      "mental_math",
+      "difference_of_squares",
+      "viral_trick",
+      "pattern_recognition",
+      "shortcut"
+    ],
+    "id": "algebra_030",
+    "category": "algebra"
+  },
+  {
+    "title": "Why Does (a+b)² ≠ a²+b²? (Common Mistake!)",
+    "hook": "This error costs students THOUSANDS of points on exams!",
+    "problem_statement": "If a=3 and b=4, calculate BOTH (a+b)² and a²+b². Why are they different?",
+    "solution": "Step 1: Calculate (a+b)² = (3+4)² = 7² = 49. Step 2: Calculate a²+b² = 3²+4² = 9+16 = 25. Step 3: The difference is 24! The missing term is 2ab. Step 4: Correct formula: (a+b)² = a²+2ab+b² = 9+24+16 = 49. The 2ab term (2×3×4=24) is what everyone forgets!",
+    "answer": "(a+b)² = 49, but a²+b² = 25. Missing term: 2ab = 24",
+    "difficulty": "easy",
+    "tags": [
+      "common_mistake",
+      "binomial_expansion",
+      "viral_error",
+      "algebra_basics",
+      "aha_moment"
+    ],
+    "id": "algebra_031",
+    "category": "algebra"
+  },
+  {
+    "title": "The Birthday Paradox: Solve Their Ages!",
+    "hook": "A father and son puzzle that seems IMPOSSIBLE at first...",
+    "problem_statement": "A father is 3 times as old as his son. In 12 years, he'll be twice as old as his son. How old are they NOW?",
+    "solution": "Step 1: Let son's age = x, father's age = 3x. Step 2: In 12 years: son = x+12, father = 3x+12. Step 3: Set up equation: 3x+12 = 2(x+12). Step 4: Expand: 3x+12 = 2x+24. Step 5: Solve: x = 12. Step 6: Son is 12, father is 36 now!",
+    "answer": "Son: 12 years old, Father: 36 years old",
+    "difficulty": "medium",
+    "tags": [
+      "age_puzzle",
+      "linear_equations",
+      "word_problem",
+      "viral_riddle",
+      "real_world"
+    ],
+    "id": "algebra_032",
+    "category": "algebra"
+  },
+  {
+    "title": "This Pattern Predicts the Next Number (99% Fail!)",
+    "hook": "Can you see the hidden pattern? 1, 1, 2, 3, 5, 8, 13, ?",
+    "problem_statement": "Find the next number in the sequence: 1, 1, 2, 3, 5, 8, 13, __. What's the algebraic rule?",
+    "solution": "Step 1: Look at differences - not constant! Step 2: Try adding consecutive terms: 1+1=2, 1+2=3, 2+3=5, 3+5=8, 5+8=13. Step 3: Pattern: Each term = sum of previous two terms! Step 4: Formula: F(n) = F(n-1) + F(n-2). Step 5: Next number: 8+13 = 21. This is the Fibonacci sequence - appears in nature everywhere!",
+    "answer": "21 (Fibonacci pattern: add previous two terms)",
+    "difficulty": "easy",
+    "tags": [
+      "fibonacci",
+      "pattern_recognition",
+      "sequences",
+      "nature_math",
+      "viral_pattern"
+    ],
+    "id": "algebra_033",
+    "category": "algebra"
+  },
+  {
+    "title": "Credit Card Trap: How Much Do You REALLY Pay?",
+    "hook": "This calculation shows why credit cards keep people in debt...",
+    "problem_statement": "You have $1,000 credit card debt at 18% annual interest (compounded monthly). If you only pay the $25 minimum monthly, how much TOTAL will you pay?",
+    "solution": "Step 1: Monthly interest rate = 18%/12 = 1.5% = 0.015. Step 2: This creates equation: Balance(n) = Balance(n-1)×1.015 - 25. Step 3: Using the compound interest formula with payments: Total time ≈ 62 months. Step 4: Total paid = 62 × $25 = $1,550. Step 5: You paid $550 EXTRA in interest on $1,000 debt!",
+    "answer": "$1,550 total paid ($550 in interest) over 62 months",
+    "difficulty": "hard",
+    "tags": [
+      "compound_interest",
+      "real_world",
+      "financial_literacy",
+      "exponential_growth",
+      "debt"
+    ],
+    "id": "algebra_034",
+    "category": "algebra"
+  },
+  {
+    "title": "Solve This System in 5 Seconds (Genius Trick!)",
+    "hook": "Forget elimination and substitution - try THIS method!",
+    "problem_statement": "Solve quickly: x+y=10 and x-y=4. What's the shortcut?",
+    "solution": "Step 1: ADD both equations directly: (x+y)+(x-y)=10+4. Step 2: Simplify: 2x=14, so x=7. Step 3: SUBTRACT equations: (x+y)-(x-y)=10-4. Step 4: Simplify: 2y=6, so y=3. Step 5: Check: 7+3=10✓ and 7-3=4✓. This add/subtract trick is WAY faster than substitution!",
+    "answer": "x=7, y=3 (solved in 2 steps!)",
+    "difficulty": "easy",
+    "tags": [
+      "system_of_equations",
+      "shortcut",
+      "elimination_trick",
+      "speed_math",
+      "viral_method"
+    ],
+    "id": "algebra_035",
+    "category": "algebra"
+  },
+  {
+    "title": "The Impossible Square Root (Or Is It?)",
+    "hook": "What if I told you √(-1) actually EXISTS in math?",
+    "problem_statement": "Solve: x² + 4 = 0. This seems impossible since x² can't be negative... or can it?",
+    "solution": "Step 1: Rearrange: x² = -4. Step 2: Take square root: x = ±√(-4). Step 3: Factor out: x = ±√(4×-1) = ±2√(-1). Step 4: In advanced math, √(-1) = i (imaginary unit). Step 5: Answer: x = ±2i. These 'imaginary numbers' are used in engineering, physics, and signal processing!",
+    "answer": "x = ±2i (imaginary numbers are real in applications!)",
+    "difficulty": "medium",
+    "tags": [
+      "imaginary_numbers",
+      "quadratic_equations",
+      "mind_blown",
+      "advanced_concept",
+      "complex_numbers"
+    ],
+    "id": "algebra_036",
+    "category": "algebra"
+  },
+  {
+    "title": "The Quadratic Formula Shortcut (Saves 30 Seconds!)",
+    "hook": "Stop memorizing! Use THIS pattern instead...",
+    "problem_statement": "Solve x²-6x+8=0 using a faster factoring trick instead of the quadratic formula.",
+    "solution": "Step 1: Need two numbers that MULTIPLY to +8 and ADD to -6. Step 2: List factor pairs of 8: (1,8), (2,4). Step 3: Check sums: 1+8=9✗, but (-2)+(-4)=-6✓ and (-2)×(-4)=8✓. Step 4: Factor: (x-2)(x-4)=0. Step 5: Solutions: x=2 or x=4. This 'factor pair' method beats the quadratic formula when it works!",
+    "answer": "x=2 or x=4 (factored in 10 seconds!)",
+    "difficulty": "easy",
+    "tags": [
+      "quadratic_equations",
+      "factoring",
+      "shortcut",
+      "pattern_trick",
+      "speed_solving"
+    ],
+    "id": "algebra_037",
+    "category": "algebra"
+  },
+  {
+    "title": "Absolute Value Paradox: 2 Answers or 0?",
+    "hook": "This equation breaks everyone's brain at first...",
+    "problem_statement": "Solve: |x-3| = -5. How many solutions exist?",
+    "solution": "Step 1: Recall that absolute value |a| represents DISTANCE, which is always ≥ 0. Step 2: The equation says 'distance = -5'. Step 3: But distance can NEVER be negative! Step 4: This is like saying 'the length of this rope is -5 meters' - impossible. Step 5: Conclusion: NO SOLUTION (∅). The paradox: absolute value equations usually have 2 solutions, but this has ZERO!",
+    "answer": "No solution (∅) - absolute values cannot equal negative numbers!",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value",
+      "paradox",
+      "no_solution",
+      "common_trap",
+      "conceptual"
+    ],
+    "id": "algebra_038",
+    "category": "algebra"
+  },
+  {
+    "title": "Double Your Money: The Rule of 72 Explained",
+    "hook": "How long until your investment DOUBLES? Calculate in your head!",
+    "problem_statement": "You invest $5,000 at 8% annual interest (compounded). How many years until it doubles to $10,000? Use the 'Rule of 72' shortcut!",
+    "solution": "Step 1: The Rule of 72 states: Years to double ≈ 72 ÷ interest rate. Step 2: Calculate: 72 ÷ 8 = 9 years. Step 3: Why does this work? It's an approximation of the compound interest formula: 2 = (1+r)^t. Step 4: Taking logarithms: t = ln(2)/ln(1+r) ≈ 69.3/r (simplified to 72 for mental math). Step 5: Verify: $5,000 × 1.08^9 = $9,995 ≈ $10,000 ✓",
+    "answer": "Approximately 9 years (Rule of 72: 72÷8=9)",
+    "difficulty": "medium",
+    "tags": [
+      "compound_interest",
+      "rule_of_72",
+      "investment",
+      "exponential_growth",
+      "financial_math"
+    ],
+    "id": "algebra_039",
+    "category": "algebra"
+  },
+  {
+    "title": "This 97×103 Trick Will Shock You!",
+    "hook": "Can you multiply 97×103 in your head in 5 seconds?",
+    "problem_statement": "Calculate 97 × 103 without a calculator. There's a pattern that makes it instant!",
+    "solution": "Step 1: Notice both numbers are 3 away from 100 (100-3 and 100+3). Step 2: Use the difference of squares formula: (a-b)(a+b) = a²-b². Step 3: (100-3)(100+3) = 100² - 3² = 10000 - 9 = 9991. This works for ANY numbers equidistant from a base!",
+    "answer": "9991",
+    "difficulty": "medium",
+    "tags": [
+      "mental_math",
+      "pattern_recognition",
+      "difference_of_squares",
+      "viral_trick",
+      "shortcuts"
+    ],
+    "id": "algebra_040",
+    "category": "algebra"
+  },
+  {
+    "title": "Why Does (a+b)² ≠ a²+b²? The $1000 Mistake!",
+    "hook": "This common mistake costs students thousands in lost scholarships. Can you spot it?",
+    "problem_statement": "If a=3 and b=4, calculate (a+b)² and a²+b². Why aren't they equal? What's missing?",
+    "solution": "Step 1: (a+b)² = (3+4)² = 7² = 49. Step 2: a²+b² = 3²+4² = 9+16 = 25. Step 3: They differ by 24! Step 4: The correct formula is (a+b)² = a² + 2ab + b² = 9 + 2(3)(4) + 16 = 9 + 24 + 16 = 49. The missing term 2ab is the key!",
+    "answer": "(a+b)² = 49, but a²+b² = 25. The missing term is 2ab = 24",
+    "difficulty": "easy",
+    "tags": [
+      "common_mistakes",
+      "binomial_expansion",
+      "algebra_basics",
+      "visual_proof",
+      "real_world"
+    ],
+    "id": "algebra_041",
+    "category": "algebra"
+  },
+  {
+    "title": "The Birthday Paradox: Solve This Age Puzzle!",
+    "hook": "A father says: 'In 6 years, I'll be 3 times my son's age. 3 years ago, I was 7 times older!' How old are they NOW?",
+    "problem_statement": "Let f = father's current age, s = son's current age. In 6 years: f+6 = 3(s+6). Three years ago: f-3 = 7(s-3). Find both ages.",
+    "solution": "Step 1: Expand equation 1: f+6 = 3s+18 → f = 3s+12. Step 2: Expand equation 2: f-3 = 7s-21 → f = 7s-18. Step 3: Set equal: 3s+12 = 7s-18. Step 4: Solve: 30 = 4s → s = 7.5 years old. Step 5: f = 3(7.5)+12 = 34.5 years old. Step 6: Verify both conditions!",
+    "answer": "Father is 34.5 years old, Son is 7.5 years old",
+    "difficulty": "medium",
+    "tags": [
+      "age_puzzle",
+      "system_of_equations",
+      "word_problem",
+      "real_world",
+      "time_challenge"
+    ],
+    "id": "algebra_042",
+    "category": "algebra"
+  },
+  {
+    "title": "This Fibonacci Secret Is Hidden in Plain Sight!",
+    "hook": "What's the pattern: 1, 1, 2, 3, 5, 8, 13... Can you predict the 10th number?",
+    "problem_statement": "Each number is the sum of the previous two. Find the 10th term WITHOUT writing all terms. Use the algebraic property!",
+    "solution": "Step 1: Pattern rule: F(n) = F(n-1) + F(n-2). Step 2: Quick list: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55. Step 3: The trick: The ratio between consecutive terms approaches φ (golden ratio ≈ 1.618). Step 4: Quick estimate: 34 × 1.618 ≈ 55. Step 5: The 10th term is exactly 55!",
+    "answer": "55 (and the golden ratio connection is the 'aha' moment!)",
+    "difficulty": "easy",
+    "tags": [
+      "pattern_recognition",
+      "sequences",
+      "golden_ratio",
+      "fibonacci",
+      "nature_connection"
+    ],
+    "id": "algebra_043",
+    "category": "algebra"
+  },
+  {
+    "title": "Credit Card Math: The $1000 That Becomes $2000!",
+    "hook": "You owe $1000 at 18% annual interest. If you pay minimum only, when do you hit $2000?",
+    "problem_statement": "Using compound interest formula A = P(1+r)^t, where P=$1000, r=0.18 annual rate (compounded yearly), find t when A=$2000.",
+    "solution": "Step 1: Set up equation: 2000 = 1000(1.18)^t. Step 2: Divide by 1000: 2 = (1.18)^t. Step 3: Take log both sides: log(2) = t·log(1.18). Step 4: Solve for t: t = log(2)/log(1.18) = 0.301/0.072 ≈ 4.2 years. Step 5: This is why credit card debt is dangerous!",
+    "answer": "Approximately 4.2 years (your debt doubles in just 4 years!)",
+    "difficulty": "medium",
+    "tags": [
+      "compound_interest",
+      "real_world",
+      "financial_literacy",
+      "exponential_growth",
+      "logarithms"
+    ],
+    "id": "algebra_044",
+    "category": "algebra"
+  },
+  {
+    "title": "99% Fail This Absolute Value Trap!",
+    "hook": "Solve |x-3| = |x+5|. Most people get this wrong. Can you avoid the trap?",
+    "problem_statement": "Find all values of x that satisfy |x-3| = |x+5|. There's a geometric interpretation that makes it obvious!",
+    "solution": "Step 1: Geometric meaning: Find x where distance from 3 equals distance from -5. Step 2: The answer is the midpoint! x = (3 + (-5))/2 = -1. Step 3: Algebraic verification: |-1-3| = |-4| = 4, and |-1+5| = |4| = 4 ✓. Step 4: Alternative: Square both sides: (x-3)² = (x+5)² → x²-6x+9 = x²+10x+25 → -16x = 16 → x = -1.",
+    "answer": "x = -1 (the midpoint between 3 and -5)",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value",
+      "geometric_interpretation",
+      "common_mistakes",
+      "visual_thinking",
+      "number_line"
+    ],
+    "id": "algebra_045",
+    "category": "algebra"
+  },
+  {
+    "title": "The Train Paradox: They Meet Where?!",
+    "hook": "Two trains 300 miles apart travel toward each other at 60 mph and 90 mph. When do they meet?",
+    "problem_statement": "Train A travels at 60 mph, Train B at 90 mph, starting 300 miles apart heading toward each other. Find the time and location where they meet.",
+    "solution": "Step 1: Their combined speed = 60 + 90 = 150 mph (they close the gap together!). Step 2: Time to meet: distance/combined speed = 300/150 = 2 hours. Step 3: Train A travels: 60×2 = 120 miles. Step 4: Train B travels: 90×2 = 180 miles. Step 5: Check: 120+180 = 300 ✓. The faster train covers more distance!",
+    "answer": "They meet after 2 hours, 120 miles from Train A's start (or 180 miles from Train B's start)",
+    "difficulty": "easy",
+    "tags": [
+      "distance_rate_time",
+      "relative_motion",
+      "word_problem",
+      "real_world",
+      "counterintuitive"
+    ],
+    "id": "algebra_046",
+    "category": "algebra"
+  },
+  {
+    "title": "Quadratic Formula Shortcut: Skip Half the Work!",
+    "hook": "Solve x² - 6x + 8 = 0 in 10 seconds without the quadratic formula!",
+    "problem_statement": "Find the roots of x² - 6x + 8 = 0 using factoring. What's the pattern that makes it instant?",
+    "solution": "Step 1: Look for two numbers that multiply to +8 and add to -6. Step 2: Those numbers are -4 and -2 (since -4×-2=8 and -4+(-2)=-6). Step 3: Factor: (x-4)(x-2) = 0. Step 4: Solutions: x=4 or x=2. Step 5: Pro tip: When b is negative and c is positive, both roots are positive and sum to |b|!",
+    "answer": "x = 2 or x = 4",
+    "difficulty": "easy",
+    "tags": [
+      "factoring",
+      "quadratic_equations",
+      "shortcuts",
+      "pattern_recognition",
+      "mental_math"
+    ],
+    "id": "algebra_047",
+    "category": "algebra"
+  },
+  {
+    "title": "This System of Equations Trick Is GENIUS!",
+    "hook": "Solve 3x+2y=13 and 2x+3y=12 in your head using ONE trick!",
+    "problem_statement": "Given 3x+2y=13 and 2x+3y=12, find x and y using the addition method with a twist.",
+    "solution": "Step 1: Notice the symmetry! Add both equations: (3x+2y)+(2x+3y) = 13+12. Step 2: Simplify: 5x+5y = 25. Step 3: Divide by 5: x+y = 5. Step 4: Now subtract the original equations: (3x+2y)-(2x+3y) = 13-12. Step 5: Simplify: x-y = 1. Step 6: Add new equations: 2x = 6 → x=3. Step 7: Substitute: y=2.",
+    "answer": "x = 3, y = 2 (symmetry makes it beautiful!)",
+    "difficulty": "medium",
+    "tags": [
+      "system_of_equations",
+      "symmetry",
+      "addition_method",
+      "shortcuts",
+      "elegant_solution"
+    ],
+    "id": "algebra_048",
+    "category": "algebra"
+  },
+  {
+    "title": "The Square Root Paradox: √(-1)×√(-1) = ?",
+    "hook": "Does √(-1) × √(-1) = √((-1)×(-1)) = √1 = 1? Or does it equal -1? BOTH seem correct!",
+    "problem_statement": "Evaluate √(-1) × √(-1) and explain why the product rule for square roots √a × √b = √(ab) fails here.",
+    "solution": "Step 1: Define i = √(-1), so i² = -1 by definition. Step 2: Therefore √(-1) × √(-1) = i × i = i² = -1. Step 3: BUT if we use the product rule: √(-1) × √(-1) = √((-1)×(-1)) = √1 = 1. WRONG! Step 4: The rule √a × √b = √(ab) only works when a,b ≥ 0. Step 5: For negative numbers, we need complex numbers where i² = -1, not +1.",
+    "answer": "-1 (the product rule breaks down for negative numbers, introducing imaginary numbers!)",
+    "difficulty": "hard",
+    "tags": [
+      "imaginary_numbers",
+      "paradox",
+      "common_mistakes",
+      "complex_numbers",
+      "mind_bending"
+    ],
+    "id": "algebra_049",
+    "category": "algebra"
+  },
+  {
+    "title": "Multiply 97×103 in Your Head WITHOUT a Calculator! 🤯",
+    "hook": "Can you multiply two-digit numbers instantly without memorizing anything?",
+    "problem_statement": "Calculate 97 × 103 using the mental math trick. Here's the secret: When multiplying numbers equidistant from 100, use (100-a)(100+a) = 100² - a²",
+    "solution": "Step 1: Notice 97 = 100-3 and 103 = 100+3\nStep 2: Use the pattern (100-3)(100+3) = 100² - 3²\nStep 3: Calculate 10,000 - 9 = 9,991\nThe trick works because (a-b)(a+b) = a² - b²!",
+    "answer": "9,991 (solved in 3 seconds!)",
+    "difficulty": "easy",
+    "tags": [
+      "mental_math",
+      "shortcut",
+      "difference_of_squares",
+      "viral_trick"
+    ],
+    "id": "algebra_050",
+    "category": "algebra"
+  },
+  {
+    "title": "This Age Puzzle Breaks Your Brain! 😱",
+    "hook": "A father is 3 times older than his son. In 12 years, he'll be twice as old. Can you find their ages?",
+    "problem_statement": "Father's age = 3 × Son's age (now)\nFather's age + 12 = 2 × (Son's age + 12) (in 12 years)\nFind both ages!",
+    "solution": "Step 1: Let son's age = x, father's age = 3x\nStep 2: In 12 years: 3x + 12 = 2(x + 12)\nStep 3: 3x + 12 = 2x + 24\nStep 4: x = 12\nStep 5: Father = 3(12) = 36",
+    "answer": "Son is 12 years old, Father is 36 years old",
+    "difficulty": "medium",
+    "tags": [
+      "age_puzzle",
+      "linear_equations",
+      "real_world",
+      "viral_puzzle"
+    ],
+    "id": "algebra_051",
+    "category": "algebra"
+  },
+  {
+    "title": "Why Does (a+b)² ≠ a²+b²? The $1000 Mistake! 💸",
+    "hook": "This common algebra mistake costs students thousands in SAT points. Can YOU avoid it?",
+    "problem_statement": "Someone claims (5+3)² = 5² + 3² = 25 + 9 = 34. But 8² = 64! What's missing?",
+    "solution": "Step 1: Expand (a+b)² correctly: (a+b)(a+b)\nStep 2: Use FOIL: a² + ab + ba + b²\nStep 3: Combine: a² + 2ab + b²\nStep 4: The missing term is 2ab!\nStep 5: For (5+3)²: 25 + 2(5)(3) + 9 = 25 + 30 + 9 = 64 ✓",
+    "answer": "The missing middle term is 2ab = 30",
+    "difficulty": "easy",
+    "tags": [
+      "common_mistake",
+      "binomial_expansion",
+      "viral_error",
+      "foil"
+    ],
+    "id": "algebra_052",
+    "category": "algebra"
+  },
+  {
+    "title": "Crack This Pattern in 15 Seconds! 🔥",
+    "hook": "1, 1, 2, 3, 5, 8, 13... What's the next number and WHY does nature love this?",
+    "problem_statement": "Find the pattern: 1, 1, 2, 3, 5, 8, 13, ?, ?\nHint: Each term relates to the previous TWO terms. This pattern appears in sunflowers, pinecones, and galaxies!",
+    "solution": "Step 1: Check differences between consecutive terms (no pattern)\nStep 2: Try adding consecutive pairs: 1+1=2, 1+2=3, 2+3=5, 3+5=8\nStep 3: Pattern found! Each number = sum of previous two\nStep 4: Next number: 8+13 = 21\nStep 5: Following number: 13+21 = 34",
+    "answer": "21 and 34 (This is the Fibonacci sequence!)",
+    "difficulty": "easy",
+    "tags": [
+      "pattern_recognition",
+      "fibonacci",
+      "nature",
+      "viral_sequence"
+    ],
+    "id": "algebra_053",
+    "category": "algebra"
+  },
+  {
+    "title": "This Credit Card Math Will SHOCK You! 😳💳",
+    "hook": "You owe $1000 at 18% APR. Minimum payment is $25/month. How long to pay it off?",
+    "problem_statement": "Credit card debt: $1000\nAPR: 18% (monthly rate = 1.5%)\nMonthly payment: $25\nFind: How many months to pay off? (Hint: It's way longer than you think!)",
+    "solution": "Step 1: Monthly interest rate = 18%/12 = 1.5% = 0.015\nStep 2: Each month: New balance = Old balance × 1.015 - 25\nStep 3: Set up equation: 1000(1.015)ⁿ - 25[(1.015ⁿ - 1)/0.015] = 0\nStep 4: Solving (or using amortization formula): n ≈ 62 months\nStep 5: Total paid = 62 × $25 = $1,550 (You pay $550 in interest!)",
+    "answer": "62 months (over 5 years!) with $550 in interest",
+    "difficulty": "hard",
+    "tags": [
+      "compound_interest",
+      "real_world",
+      "financial_literacy",
+      "exponential"
+    ],
+    "id": "algebra_054",
+    "category": "algebra"
+  },
+  {
+    "title": "The Absolute Value Trap 99% Fall For! 🪤",
+    "hook": "Solve |x-3| = -2. Most people get this wrong!",
+    "problem_statement": "Solve for x: |x - 3| = -2\nRemember: Absolute value means distance from zero. Can distance be negative?",
+    "solution": "Step 1: Recall that |anything| ≥ 0 always!\nStep 2: Absolute value represents distance, which is never negative\nStep 3: Since |x-3| must be ≥ 0, it can NEVER equal -2\nStep 4: This equation has NO SOLUTION\nStep 5: This is a trick question testing your understanding of absolute value!",
+    "answer": "NO SOLUTION (absolute value cannot be negative!)",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value",
+      "trick_question",
+      "no_solution",
+      "paradox"
+    ],
+    "id": "algebra_055",
+    "category": "algebra"
+  },
+  {
+    "title": "Solve This System in 5 Seconds! (Genius Trick) 🧠",
+    "hook": "Most people use substitution or elimination. But there's a 5-second shortcut!",
+    "problem_statement": "x + y = 10\nx - y = 4\nFind x and y using the ADDITION TRICK!",
+    "solution": "Step 1: Add both equations directly: (x+y) + (x-y) = 10 + 4\nStep 2: Left side simplifies: 2x = 14\nStep 3: Solve: x = 7\nStep 4: Substitute back: 7 + y = 10\nStep 5: Therefore y = 3",
+    "answer": "x = 7, y = 3 (solved in seconds!)",
+    "difficulty": "easy",
+    "tags": [
+      "system_of_equations",
+      "shortcut",
+      "elimination",
+      "speed_trick"
+    ],
+    "id": "algebra_056",
+    "category": "algebra"
+  },
+  {
+    "title": "This Quadratic Has NO Calculator Solution! 🤔",
+    "hook": "Can you solve x² - 6x + 7 = 0 without the quadratic formula?",
+    "problem_statement": "Solve x² - 6x + 7 = 0 using COMPLETING THE SQUARE (the method that reveals WHY the quadratic formula works!)",
+    "solution": "Step 1: Move constant: x² - 6x = -7\nStep 2: Take half of b-coefficient: (-6/2)² = 9\nStep 3: Add 9 to both sides: x² - 6x + 9 = 2\nStep 4: Factor left side: (x - 3)² = 2\nStep 5: Take square root: x - 3 = ±√2, so x = 3 ± √2",
+    "answer": "x = 3 + √2 or x = 3 - √2 (approximately 4.41 or 1.59)",
+    "difficulty": "medium",
+    "tags": [
+      "completing_square",
+      "quadratic",
+      "no_calculator",
+      "algebra_trick"
+    ],
+    "id": "algebra_057",
+    "category": "algebra"
+  },
+  {
+    "title": "The Train Problem That Stumps Engineers! 🚂",
+    "hook": "Two trains are 300 miles apart, heading toward each other. One goes 60 mph, the other 90 mph. When do they meet?",
+    "problem_statement": "Train A: 60 mph heading east\nTrain B: 90 mph heading west\nStarting distance: 300 miles apart\nFind: Time until they meet (Here's the trick most people miss!)",
+    "solution": "Step 1: Key insight: Their COMBINED speed closes the gap!\nStep 2: Combined approach speed = 60 + 90 = 150 mph\nStep 3: Use distance = rate × time: 300 = 150t\nStep 4: Solve: t = 300/150 = 2 hours\nStep 5: Check: Train A travels 120 mi, Train B travels 180 mi (120+180=300 ✓)",
+    "answer": "They meet in 2 hours (thinking in combined speed is the key!)",
+    "difficulty": "medium",
+    "tags": [
+      "distance_rate_time",
+      "relative_motion",
+      "real_world",
+      "classic_puzzle"
+    ],
+    "id": "algebra_058",
+    "category": "algebra"
+  },
+  {
+    "title": "This Inequality Trick Saves 10 Minutes! ⚡",
+    "hook": "Solve 2x + 5 < 17 the normal way... OR use this visualization hack!",
+    "problem_statement": "Solve: 2x + 5 < 17\nLearn the 'balance scale' method that makes inequalities obvious!",
+    "solution": "Step 1: Visualize a balance scale: 2x + 5 on left, 17 on right\nStep 2: Remove 5 from both sides: 2x < 12\nStep 3: Divide both sides by 2: x < 6\nStep 4: KEY RULE: Only flip the sign if dividing by NEGATIVE number\nStep 5: Graph: All numbers left of 6 on number line (open circle at 6)",
+    "answer": "x < 6 (all numbers less than 6 work!)",
+    "difficulty": "easy",
+    "tags": [
+      "inequalities",
+      "visualization",
+      "balance_method",
+      "beginner_friendly"
+    ],
+    "id": "algebra_059",
+    "category": "algebra"
+  },
+  {
+    "title": "Multiply 97×103 in Your Head INSTANTLY! 🤯",
+    "hook": "Can you multiply these without a calculator in 5 seconds?",
+    "problem_statement": "Calculate 97 × 103 using mental math. No calculator allowed!",
+    "solution": "Step 1: Notice both numbers are near 100 (100-3 and 100+3)\nStep 2: Use the pattern (100-a)(100+b) = 10000 - ab + 100(b-a)\nStep 3: Even simpler: (100-3)(100+3) = 100² - 3² = 10000 - 9\nStep 4: 10000 - 9 = 9991",
+    "answer": "9991 (solved in seconds using the difference of squares trick!)",
+    "difficulty": "easy",
+    "tags": [
+      "mental_math",
+      "shortcut",
+      "difference_of_squares",
+      "viral_trick",
+      "speed_math"
+    ],
+    "id": "algebra_060",
+    "category": "algebra"
+  },
+  {
+    "title": "Why Does (a+b)² ≠ a²+b²? This Mistake Costs Students POINTS! 😱",
+    "hook": "This algebra mistake appears on 70% of failed tests. Are YOU making it?",
+    "problem_statement": "If a=3 and b=4, calculate both (a+b)² and a²+b². Why are they different?",
+    "solution": "Step 1: Calculate (a+b)² = (3+4)² = 7² = 49\nStep 2: Calculate a²+b² = 3² + 4² = 9 + 16 = 25\nStep 3: The difference is 49 - 25 = 24\nStep 4: The missing term is 2ab = 2(3)(4) = 24\nStep 5: Correct formula: (a+b)² = a² + 2ab + b²",
+    "answer": "(a+b)² = 49, but a²+b² = 25. The missing 2ab term (24) makes all the difference!",
+    "difficulty": "easy",
+    "tags": [
+      "common_mistake",
+      "binomial_expansion",
+      "algebra_fail",
+      "test_trap",
+      "viral_education"
+    ],
+    "id": "algebra_061",
+    "category": "algebra"
+  },
+  {
+    "title": "The Age Puzzle That Breaks Your Brain! 🧠",
+    "hook": "A father is 3 times older than his son. In 12 years, he'll be twice as old. Can you solve this?",
+    "problem_statement": "A father is currently 3 times as old as his son. In 12 years, the father will be twice as old as his son. How old are they now?",
+    "solution": "Step 1: Let son's age = x, father's age = 3x\nStep 2: In 12 years: son = x+12, father = 3x+12\nStep 3: Set up equation: 3x + 12 = 2(x + 12)\nStep 4: Expand: 3x + 12 = 2x + 24\nStep 5: Solve: x = 12\nStep 6: Father = 3(12) = 36",
+    "answer": "Son is 12 years old, Father is 36 years old",
+    "difficulty": "medium",
+    "tags": [
+      "age_puzzle",
+      "word_problem",
+      "system_equations",
+      "brain_teaser",
+      "viral_puzzle"
+    ],
+    "id": "algebra_062",
+    "category": "algebra"
+  },
+  {
+    "title": "This Pattern Predicts Nature! Can You See It? 🌻",
+    "hook": "This sequence appears in sunflowers, hurricanes, and galaxies. What comes next?",
+    "problem_statement": "Find the pattern and the next two numbers: 1, 1, 2, 3, 5, 8, 13, ?, ?",
+    "solution": "Step 1: Look at how each number relates to previous ones\nStep 2: 1+1=2, 1+2=3, 2+3=5, 3+5=8, 5+8=13\nStep 3: Each number is the SUM of the previous two!\nStep 4: Next number: 8+13=21\nStep 5: Following number: 13+21=34\nStep 6: This is the famous Fibonacci sequence found everywhere in nature!",
+    "answer": "21 and 34 (This pattern controls spiral shells, flower petals, and even stock markets!)",
+    "difficulty": "easy",
+    "tags": [
+      "fibonacci",
+      "pattern_recognition",
+      "nature_math",
+      "sequence",
+      "golden_ratio"
+    ],
+    "id": "algebra_063",
+    "category": "algebra"
+  },
+  {
+    "title": "The Credit Card Trap That Costs You $1000s! 💳😰",
+    "hook": "You owe $1000 at 18% APR. Minimum payment is $25/month. How long to pay off?",
+    "problem_statement": "Credit card balance: $1000, APR: 18% (1.5% monthly), minimum payment: $25. How many months to pay off if you only pay minimum?",
+    "solution": "Step 1: Monthly interest rate = 18%/12 = 1.5% = 0.015\nStep 2: Each month: New balance = Old balance × 1.015 - 25\nStep 3: Set up equation: 1000(1.015)^n - 25[(1.015^n - 1)/0.015] = 0\nStep 4: Simplify using compound interest formula\nStep 5: Solve: n ≈ 62 months (over 5 years!)\nStep 6: Total paid: 62 × $25 = $1,550",
+    "answer": "62 months (5+ years) and you'll pay $1,550 total—that's $550 in interest alone! 😱",
+    "difficulty": "hard",
+    "tags": [
+      "compound_interest",
+      "real_world",
+      "financial_literacy",
+      "exponential_growth",
+      "debt_trap"
+    ],
+    "id": "algebra_064",
+    "category": "algebra"
+  },
+  {
+    "title": "Solve This System in 3 SECONDS! (Elimination Trick) ⚡",
+    "hook": "Most people take 2 minutes. Geniuses see the shortcut instantly!",
+    "problem_statement": "Solve: 3x + 2y = 13 and 3x - 2y = 5. Find x and y in under 10 seconds!",
+    "solution": "Step 1: Notice the 2y terms are opposites (+2y and -2y)\nStep 2: ADD both equations: (3x+2y) + (3x-2y) = 13+5\nStep 3: The y terms cancel! 6x = 18\nStep 4: Therefore x = 3\nStep 5: Substitute back: 3(3) + 2y = 13 → 9 + 2y = 13\nStep 6: 2y = 4, so y = 2",
+    "answer": "x = 3, y = 2 (The elimination trick saves you minutes!)",
+    "difficulty": "easy",
+    "tags": [
+      "system_equations",
+      "elimination_method",
+      "speed_trick",
+      "algebra_hack",
+      "test_shortcut"
+    ],
+    "id": "algebra_065",
+    "category": "algebra"
+  },
+  {
+    "title": "The Quadratic Formula Shortcut They Don't Teach! 🎯",
+    "hook": "Solve x² - 6x + 8 = 0 without the quadratic formula!",
+    "problem_statement": "Solve x² - 6x + 8 = 0 using the sum-product method (faster than quadratic formula!)",
+    "solution": "Step 1: Need two numbers that MULTIPLY to +8 and ADD to -6\nStep 2: List factors of 8: (1,8), (2,4)\nStep 3: Check: -2 + (-4) = -6 ✓ and (-2)×(-4) = 8 ✓\nStep 4: Therefore: (x - 2)(x - 4) = 0\nStep 5: Solutions: x = 2 or x = 4\nStep 6: This method is 3× faster than the quadratic formula for simple cases!",
+    "answer": "x = 2 or x = 4 (solved in 10 seconds with factoring!)",
+    "difficulty": "medium",
+    "tags": [
+      "quadratic_equations",
+      "factoring_trick",
+      "sum_product",
+      "algebra_shortcut",
+      "test_hack"
+    ],
+    "id": "algebra_066",
+    "category": "algebra"
+  },
+  {
+    "title": "This Absolute Value Paradox Will Confuse You! 🤔",
+    "hook": "If |x| = 5, is x always 5? The answer will surprise you!",
+    "problem_statement": "Solve |2x - 3| = 7. Most people miss one of the answers!",
+    "solution": "Step 1: Remember |A| = B means A = B OR A = -B\nStep 2: Case 1: 2x - 3 = 7\nStep 3: Solve: 2x = 10, so x = 5\nStep 4: Case 2: 2x - 3 = -7\nStep 5: Solve: 2x = -4, so x = -2\nStep 6: Check both: |2(5)-3| = |7| = 7 ✓ and |2(-2)-3| = |-7| = 7 ✓",
+    "answer": "x = 5 or x = -2 (Two solutions! Did you get both?)",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value",
+      "two_solutions",
+      "common_mistake",
+      "algebra_trap",
+      "paradox"
+    ],
+    "id": "algebra_067",
+    "category": "algebra"
+  },
+  {
+    "title": "The Train Problem That Went VIRAL! 🚂💨",
+    "hook": "Two trains, 200 miles apart, heading toward each other. One goes 60mph, other 40mph. When do they meet?",
+    "problem_statement": "Two trains start 200 miles apart and travel toward each other. Train A: 60 mph, Train B: 40 mph. How long until they meet?",
+    "solution": "Step 1: They're approaching each other, so ADD their speeds\nStep 2: Combined approach speed = 60 + 40 = 100 mph\nStep 3: Distance to cover = 200 miles\nStep 4: Time = Distance ÷ Speed\nStep 5: Time = 200 ÷ 100 = 2 hours\nStep 6: In 2 hours, Train A goes 120 miles, Train B goes 80 miles (120+80=200 ✓)",
+    "answer": "They meet in 2 hours (The trick: add the speeds when moving toward each other!)",
+    "difficulty": "medium",
+    "tags": [
+      "distance_problem",
+      "relative_speed",
+      "word_problem",
+      "physics_math",
+      "viral_classic"
+    ],
+    "id": "algebra_068",
+    "category": "algebra"
+  },
+  {
+    "title": "The Square Root Trick That SHOCKS Teachers! 😲",
+    "hook": "Calculate √48 in your head using this ONE WEIRD TRICK!",
+    "problem_statement": "Simplify √48 without a calculator. Use prime factorization for instant results!",
+    "solution": "Step 1: Break 48 into prime factors: 48 = 16 × 3\nStep 2: Rewrite: √48 = √(16 × 3)\nStep 3: Split the radical: √48 = √16 × √3\nStep 4: Simplify perfect square: √16 = 4\nStep 5: Final answer: 4√3\nStep 6: Pro tip: Always look for perfect square factors (4, 9, 16, 25, 36...)",
+    "answer": "4√3 ≈ 6.93 (Simplified form is 4√3—no calculator needed!)",
+    "difficulty": "easy",
+    "tags": [
+      "square_roots",
+      "simplification",
+      "radical_expressions",
+      "mental_math",
+      "algebra_trick"
+    ],
+    "id": "algebra_069",
+    "category": "algebra"
+  },
+  {
+    "title": "Multiply 97×103 in Your Head Instantly! 🧠⚡",
+    "hook": "Can you multiply these without a calculator in 5 seconds?",
+    "problem_statement": "Calculate 97 × 103 using the difference of squares trick. No calculator allowed!",
+    "solution": "Step 1: Notice both numbers are near 100. Step 2: Rewrite as (100-3)(100+3). Step 3: Use the formula (a-b)(a+b) = a² - b². Step 4: This becomes 100² - 3² = 10,000 - 9 = 9,991.",
+    "answer": "9,991 (solved in seconds using the difference of squares pattern!)",
+    "difficulty": "easy",
+    "tags": [
+      "mental_math",
+      "difference_of_squares",
+      "shortcut",
+      "viral_trick"
+    ],
+    "id": "algebra_070",
+    "category": "algebra"
+  },
+  {
+    "title": "Why Does (a+b)² ≠ a²+b²? This Mistake Costs Students Grades! 😱",
+    "hook": "If a=3 and b=4, let's see why this 'shortcut' fails spectacularly...",
+    "problem_statement": "Given a=3 and b=4, calculate both (a+b)² and a²+b². Why aren't they equal? What's the missing piece?",
+    "solution": "Step 1: Calculate (a+b)² = (3+4)² = 7² = 49. Step 2: Calculate a²+b² = 3²+4² = 9+16 = 25. Step 3: The difference is 49-25 = 24. Step 4: The correct formula is (a+b)² = a² + 2ab + b². The missing term is 2ab = 2(3)(4) = 24!",
+    "answer": "They differ by 2ab = 24. The correct expansion is (a+b)² = a² + 2ab + b²",
+    "difficulty": "easy",
+    "tags": [
+      "common_mistake",
+      "binomial_expansion",
+      "algebra_basics",
+      "viral_error"
+    ],
+    "id": "algebra_071",
+    "category": "algebra"
+  },
+  {
+    "title": "This Age Puzzle Broke the Internet! Can You Solve It? 🤯",
+    "hook": "A father is 3 times his son's age. In 12 years, he'll be twice his son's age. How old are they NOW?",
+    "problem_statement": "Let the son's current age be x. The father's age is 3x. In 12 years: father = 3x+12, son = x+12. Set up the equation: 3x+12 = 2(x+12). Solve for x.",
+    "solution": "Step 1: Write equation: 3x + 12 = 2(x + 12). Step 2: Expand: 3x + 12 = 2x + 24. Step 3: Subtract 2x from both sides: x + 12 = 24. Step 4: Solve: x = 12. Step 5: Father's age = 3(12) = 36.",
+    "answer": "Son is 12 years old, Father is 36 years old",
+    "difficulty": "medium",
+    "tags": [
+      "age_puzzle",
+      "word_problem",
+      "linear_equations",
+      "viral_puzzle"
+    ],
+    "id": "algebra_072",
+    "category": "algebra"
+  },
+  {
+    "title": "The Credit Card Trap: See How $1,000 Becomes $2,000! 💳😨",
+    "hook": "You owe $1,000 at 18% annual interest. If you pay only minimums, how long to double?",
+    "problem_statement": "Using the Rule of 72 approximation, estimate how many years it takes for debt to double at 18% annual compound interest if unpaid.",
+    "solution": "Step 1: Use the Rule of 72: Years to double = 72 ÷ interest rate. Step 2: Calculate: 72 ÷ 18 = 4 years. Step 3: This means $1,000 becomes $2,000 in just 4 years! Step 4: Verify: 1000(1.18)⁴ ≈ $1,939 (close to $2,000).",
+    "answer": "Approximately 4 years for debt to double at 18% interest",
+    "difficulty": "medium",
+    "tags": [
+      "compound_interest",
+      "real_world",
+      "rule_of_72",
+      "financial_literacy"
+    ],
+    "id": "algebra_073",
+    "category": "algebra"
+  },
+  {
+    "title": "Solve This System in 3 Seconds Using THIS Trick! ⚡🎯",
+    "hook": "Most people take 2 minutes. Can you spot the shortcut?",
+    "problem_statement": "Solve the system: x + y = 10 and x - y = 4. Use the addition method trick!",
+    "solution": "Step 1: Stack the equations vertically. Step 2: ADD them: (x+y) + (x-y) = 10+4. Step 3: Simplify: 2x = 14, so x = 7. Step 4: Subtract them: (x+y) - (x-y) = 10-4. Step 5: Simplify: 2y = 6, so y = 3.",
+    "answer": "x = 7, y = 3 (solved by adding and subtracting equations simultaneously!)",
+    "difficulty": "easy",
+    "tags": [
+      "system_of_equations",
+      "elimination_method",
+      "speed_trick",
+      "viral_shortcut"
+    ],
+    "id": "algebra_074",
+    "category": "algebra"
+  },
+  {
+    "title": "This Pattern Predicts the Next Number! 99% Miss It! 🔢✨",
+    "hook": "What comes next: 1, 1, 2, 3, 5, 8, 13, __?",
+    "problem_statement": "Identify the pattern in the sequence 1, 1, 2, 3, 5, 8, 13 and find the next three numbers. Express the pattern algebraically.",
+    "solution": "Step 1: Notice each number is the sum of the previous two. Step 2: 1+1=2, 1+2=3, 2+3=5, 3+5=8, 5+8=13. Step 3: Next: 8+13=21, 13+21=34, 21+34=55. Step 4: Formula: F(n) = F(n-1) + F(n-2), where F(1)=1, F(2)=1.",
+    "answer": "Next three numbers: 21, 34, 55 (This is the famous Fibonacci sequence!)",
+    "difficulty": "easy",
+    "tags": [
+      "fibonacci",
+      "pattern_recognition",
+      "sequences",
+      "viral_pattern"
+    ],
+    "id": "algebra_075",
+    "category": "algebra"
+  },
+  {
+    "title": "The Quadratic Formula Shortcut Nobody Teaches! 🚀📐",
+    "hook": "Solve x² - 6x + 8 = 0 in 5 seconds without the quadratic formula!",
+    "problem_statement": "Factor x² - 6x + 8 = 0 by finding two numbers that multiply to 8 and add to -6.",
+    "solution": "Step 1: Need two numbers that multiply to +8 and add to -6. Step 2: Try factors of 8: -1×-8=-8 (adds to -9), -2×-4=8 (adds to -6) ✓. Step 3: Factor: (x-2)(x-4) = 0. Step 4: Solutions: x = 2 or x = 4.",
+    "answer": "x = 2 or x = 4 (factoring beats the formula for simple quadratics!)",
+    "difficulty": "medium",
+    "tags": [
+      "quadratic_equations",
+      "factoring",
+      "shortcut",
+      "speed_solving"
+    ],
+    "id": "algebra_076",
+    "category": "algebra"
+  },
+  {
+    "title": "This Absolute Value Paradox Will Melt Your Brain! 🤯|x|",
+    "hook": "If |x-3| = 5, why are there TWO answers?",
+    "problem_statement": "Solve |x - 3| = 5 and explain geometrically why two solutions exist.",
+    "solution": "Step 1: Absolute value means distance from zero. Step 2: x-3 can be +5 or -5. Step 3: Case 1: x-3 = 5, so x = 8. Step 4: Case 2: x-3 = -5, so x = -2. Step 5: Geometric meaning: x is 5 units away from 3 on the number line (either direction!).",
+    "answer": "x = 8 or x = -2 (both are exactly 5 units from 3!)",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value",
+      "distance_concept",
+      "two_solutions",
+      "geometric_thinking"
+    ],
+    "id": "algebra_077",
+    "category": "algebra"
+  },
+  {
+    "title": "The Train Paradox: Why Faster ≠ Half the Time! 🚂⏱️",
+    "hook": "A train goes 60 mph there, 30 mph back. Is the average speed 45 mph? WRONG!",
+    "problem_statement": "A train travels 60 miles at 60 mph, then returns at 30 mph. Calculate the average speed for the entire trip. (Hint: It's NOT 45 mph!)",
+    "solution": "Step 1: Time going = 60 miles ÷ 60 mph = 1 hour. Step 2: Time returning = 60 miles ÷ 30 mph = 2 hours. Step 3: Total distance = 120 miles, Total time = 3 hours. Step 4: Average speed = 120 ÷ 3 = 40 mph (NOT the arithmetic mean!).",
+    "answer": "40 mph (average speed uses total distance/total time, not average of speeds!)",
+    "difficulty": "hard",
+    "tags": [
+      "average_speed",
+      "harmonic_mean",
+      "counterintuitive",
+      "word_problem"
+    ],
+    "id": "algebra_078",
+    "category": "algebra"
+  },
+  {
+    "title": "This Inequality Trick Saves 10 Minutes on Tests! ⏰✅",
+    "hook": "Solve |2x - 1| < 5 without checking multiple cases!",
+    "problem_statement": "Solve the inequality |2x - 1| < 5 using the shortcut method: -5 < 2x - 1 < 5.",
+    "solution": "Step 1: Rewrite as compound inequality: -5 < 2x - 1 < 5. Step 2: Add 1 to all parts: -4 < 2x < 6. Step 3: Divide all parts by 2: -2 < x < 3. Step 4: Solution in interval notation: (-2, 3).",
+    "answer": "x ∈ (-2, 3) or -2 < x < 3 (one compound inequality beats two cases!)",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value_inequality",
+      "compound_inequality",
+      "test_strategy",
+      "shortcut"
+    ],
+    "id": "algebra_079",
+    "category": "algebra"
+  },
+  {
+    "title": "Multiply 97×103 in Your Head INSTANTLY! 🤯",
+    "hook": "Can you multiply these WITHOUT a calculator in under 5 seconds?",
+    "problem_statement": "Calculate 97 × 103 using only mental math. No calculator allowed!",
+    "solution": "Step 1: Notice both numbers are close to 100 (97 = 100-3, 103 = 100+3). Step 2: Use the formula (100-a)(100+b) = 10000 + 100(b-a) - ab. Step 3: Here: 10000 + 100(3-3) - (3×3) = 10000 - 9. Step 4: Even simpler: (100-3)(100+3) = 100² - 3² = 10000 - 9 = 9991.",
+    "answer": "9991 (using the difference of squares trick!)",
+    "difficulty": "easy",
+    "tags": [
+      "mental_math",
+      "difference_of_squares",
+      "viral_trick",
+      "speed_math",
+      "pattern"
+    ],
+    "id": "algebra_080",
+    "category": "algebra"
+  },
+  {
+    "title": "This Age Puzzle Breaks Everyone's Brain! 🧠",
+    "hook": "A father is 3 times older than his son. In 10 years, he'll only be twice as old. How old are they NOW?",
+    "problem_statement": "Currently, a father's age is 3 times his son's age. In 10 years, the father will be twice as old as the son. Find their current ages.",
+    "solution": "Step 1: Let son's age = x, father's age = 3x. Step 2: In 10 years: son = x+10, father = 3x+10. Step 3: Set up equation: 3x+10 = 2(x+10). Step 4: Solve: 3x+10 = 2x+20, so x = 10. Step 5: Son is 10, father is 30.",
+    "answer": "Son is 10 years old, Father is 30 years old",
+    "difficulty": "medium",
+    "tags": [
+      "age_puzzle",
+      "system_equations",
+      "word_problem",
+      "viral_riddle",
+      "logic"
+    ],
+    "id": "algebra_081",
+    "category": "algebra"
+  },
+  {
+    "title": "Why (a+b)² ≠ a²+b²? This Mistake Costs Students MILLIONS! 💸",
+    "hook": "99% of students make THIS algebra mistake. Are you one of them?",
+    "problem_statement": "Show why (a+b)² is NOT equal to a²+b² using a=3 and b=4 as an example, then explain the correct formula.",
+    "solution": "Step 1: Test with a=3, b=4: (3+4)² = 7² = 49. Step 2: But a²+b² = 9+16 = 25. NOT equal! Step 3: Correct expansion: (a+b)² = a² + 2ab + b². Step 4: With our numbers: 9 + 2(3)(4) + 16 = 9+24+16 = 49 ✓. Step 5: The MISSING term is 2ab (the 24)!",
+    "answer": "Correct formula: (a+b)² = a²+2ab+b² (don't forget the middle term!)",
+    "difficulty": "easy",
+    "tags": [
+      "common_mistake",
+      "binomial",
+      "expansion",
+      "viral_error",
+      "algebra_basics"
+    ],
+    "id": "algebra_082",
+    "category": "algebra"
+  },
+  {
+    "title": "This Credit Card Math Will SHOCK You! 😱💳",
+    "hook": "You owe $1000 on a credit card at 24% APR. If you pay $50/month, how long until you're debt-free?",
+    "problem_statement": "Starting debt: $1000. Interest rate: 24% per year (2% per month). Monthly payment: $50. How many months to pay off? (Simplified model)",
+    "solution": "Step 1: Monthly interest rate = 0.02. Step 2: After payment, debt formula: D(n) = D(n-1)×1.02 - 50. Step 3: This is a geometric series. Use formula: months = log(P/(P-Dr))/log(1+r). Step 4: Plugging in: log(50/(50-1000×0.02))/log(1.02) = log(50/30)/log(1.02). Step 5: = log(1.667)/0.0198 ≈ 26 months. Step 6: Total paid = 26×50 = $1,300 (you pay $300 in interest!).",
+    "answer": "26 months to pay off, costing you $300 in interest!",
+    "difficulty": "hard",
+    "tags": [
+      "compound_interest",
+      "real_world",
+      "debt",
+      "exponential",
+      "finance"
+    ],
+    "id": "algebra_083",
+    "category": "algebra"
+  },
+  {
+    "title": "Solve This Quadratic in 3 SECONDS! ⚡ No Formula Needed!",
+    "hook": "Can you factor x² + 7x + 12 faster than I can say it?",
+    "problem_statement": "Solve x² + 7x + 12 = 0 without using the quadratic formula. Use the fast factoring trick!",
+    "solution": "Step 1: Find two numbers that multiply to 12 and add to 7. Step 2: List factor pairs of 12: (1,12), (2,6), (3,4). Step 3: Which pair adds to 7? → 3+4 = 7 ✓. Step 4: Factor: (x+3)(x+4) = 0. Step 5: Solutions: x = -3 or x = -4.",
+    "answer": "x = -3 or x = -4 (factored in seconds!)",
+    "difficulty": "easy",
+    "tags": [
+      "quadratic",
+      "factoring",
+      "speed_trick",
+      "mental_math",
+      "shortcut"
+    ],
+    "id": "algebra_084",
+    "category": "algebra"
+  },
+  {
+    "title": "This Pattern Predicts the FUTURE! 🔮 (Hidden Sequence)",
+    "hook": "What's the next number: 1, 1, 2, 3, 5, 8, 13, __?",
+    "problem_statement": "Identify the pattern and find the next three numbers in the sequence: 1, 1, 2, 3, 5, 8, 13, ?, ?, ?",
+    "solution": "Step 1: Look at differences... no simple pattern. Step 2: Try adding consecutive terms: 1+1=2, 1+2=3, 2+3=5, 3+5=8, 5+8=13. Step 3: Pattern found! Each term = sum of previous two terms (Fibonacci sequence). Step 4: Next terms: 8+13=21, 13+21=34, 21+34=55.",
+    "answer": "21, 34, 55 (It's the famous Fibonacci sequence!)",
+    "difficulty": "medium",
+    "tags": [
+      "fibonacci",
+      "pattern_recognition",
+      "sequence",
+      "viral_math",
+      "nature"
+    ],
+    "id": "algebra_085",
+    "category": "algebra"
+  },
+  {
+    "title": "This Absolute Value Paradox Will BREAK Your Calculator! 🤯",
+    "hook": "If |x-3| = -5, what is x? Think carefully...",
+    "problem_statement": "Solve for x: |x-3| = -5. What's wrong with this equation?",
+    "solution": "Step 1: Recall that absolute value |a| means distance from zero. Step 2: Distance is ALWAYS non-negative (≥0). Step 3: So |anything| can NEVER equal -5 (a negative number). Step 4: This equation has NO SOLUTION! Step 5: It's a trap question to test understanding.",
+    "answer": "NO SOLUTION! (Absolute values cannot be negative)",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value",
+      "paradox",
+      "trick_question",
+      "no_solution",
+      "trap"
+    ],
+    "id": "algebra_086",
+    "category": "algebra"
+  },
+  {
+    "title": "Two Trains Leave a Station... Can You Beat the Clock? 🚂⏰",
+    "hook": "This classic puzzle stumps 90% of people. Can you solve it in 30 seconds?",
+    "problem_statement": "Two trains leave stations 300 miles apart, heading toward each other. Train A goes 60 mph, Train B goes 90 mph. How long until they meet?",
+    "solution": "Step 1: The KEY insight: they're closing the gap TOGETHER. Step 2: Combined speed = 60 + 90 = 150 mph. Step 3: Distance to close = 300 miles. Step 4: Time = Distance/Speed = 300/150 = 2 hours. Step 5: Don't overthink it!",
+    "answer": "2 hours (they meet after traveling a combined 300 miles)",
+    "difficulty": "easy",
+    "tags": [
+      "distance_rate_time",
+      "relative_speed",
+      "word_problem",
+      "classic_puzzle",
+      "trains"
+    ],
+    "id": "algebra_087",
+    "category": "algebra"
+  },
+  {
+    "title": "This System of Equations Has a GENIUS Shortcut! 🧩",
+    "hook": "Solve x+y=10 and x-y=4 in 5 seconds WITHOUT substitution!",
+    "problem_statement": "Solve the system: x+y=10 and x-y=4. Use the addition method for instant results!",
+    "solution": "Step 1: Stack the equations vertically. Step 2: ADD them together: (x+y)+(x-y) = 10+4. Step 3: Simplify: 2x = 14, so x = 7. Step 4: Substitute back: 7+y=10, so y = 3. Step 5: Check: 7-3=4 ✓. Done in seconds!",
+    "answer": "x = 7, y = 3 (using the elimination trick!)",
+    "difficulty": "easy",
+    "tags": [
+      "system_equations",
+      "elimination_method",
+      "shortcut",
+      "speed_solving",
+      "linear"
+    ],
+    "id": "algebra_088",
+    "category": "algebra"
+  },
+  {
+    "title": "This Square Root Trick is BANNED in Exams! 🚫✨",
+    "hook": "Estimate √50 in your head WITHOUT a calculator. I'll show you how!",
+    "problem_statement": "Estimate √50 to one decimal place using mental math techniques.",
+    "solution": "Step 1: Find perfect squares nearby: 7²=49 and 8²=64. Step 2: So √50 is between 7 and 8. Step 3: 50 is very close to 49 (only 1 away). Step 4: Use linear approximation: √50 ≈ 7 + (50-49)/(64-49) = 7 + 1/15 ≈ 7.07. Step 5: Actual value is 7.071... we nailed it!",
+    "answer": "√50 ≈ 7.1 (using the estimation trick!)",
+    "difficulty": "medium",
+    "tags": [
+      "square_root",
+      "estimation",
+      "mental_math",
+      "approximation",
+      "banned_trick"
+    ],
+    "id": "algebra_089",
+    "category": "algebra"
+  },
+  {
+    "title": "Multiply 97×103 in Your Head INSTANTLY! 🤯",
+    "hook": "Can you multiply these numbers WITHOUT a calculator in under 5 seconds?",
+    "problem_statement": "Calculate 97 × 103 using mental math. No calculator allowed!",
+    "solution": "Step 1: Notice both numbers are close to 100. Step 2: Rewrite as (100-3)(100+3). Step 3: Use difference of squares: 100² - 3² = 10,000 - 9. Step 4: Answer = 9,991. The trick: (a-b)(a+b) = a²-b² works for ANY numbers equidistant from a middle value!",
+    "answer": "9,991",
+    "difficulty": "easy",
+    "tags": [
+      "mental_math",
+      "difference_of_squares",
+      "shortcut",
+      "viral_trick"
+    ],
+    "id": "algebra_090",
+    "category": "algebra"
+  },
+  {
+    "title": "This Age Puzzle Broke the Internet! 👶👴",
+    "hook": "A father is 4 times older than his son. In 20 years, he'll only be twice as old. How is this possible?!",
+    "problem_statement": "A father is currently 4 times as old as his son. In 20 years, the father will be twice as old as his son. Find their current ages.",
+    "solution": "Step 1: Let son's age = x, father's age = 4x. Step 2: In 20 years: son = x+20, father = 4x+20. Step 3: Set up equation: 4x+20 = 2(x+20). Step 4: Solve: 4x+20 = 2x+40 → 2x = 20 → x = 10. Step 5: Son is 10, father is 40. Check: In 20 years, son is 30, father is 60 (exactly twice!)",
+    "answer": "Son is 10 years old, Father is 40 years old",
+    "difficulty": "medium",
+    "tags": [
+      "age_puzzle",
+      "linear_equations",
+      "real_world",
+      "viral_puzzle"
+    ],
+    "id": "algebra_091",
+    "category": "algebra"
+  },
+  {
+    "title": "WHY (a+b)² ≠ a²+b²? The $1 Million Mistake! 💸",
+    "hook": "This common algebra mistake costs students MILLIONS in lost scholarships. Are YOU making it?",
+    "problem_statement": "Show why (a+b)² does NOT equal a²+b² using a=3, b=4. Then reveal the correct formula.",
+    "solution": "Step 1: Test with a=3, b=4. Left side: (3+4)² = 7² = 49. Step 2: Right side: 3²+4² = 9+16 = 25. Step 3: 49 ≠ 25! They're NOT equal! Step 4: Correct formula: (a+b)² = a² + 2ab + b². Step 5: Verify: 9 + 2(3)(4) + 16 = 9 + 24 + 16 = 49 ✓. The missing term is 2ab!",
+    "answer": "The correct expansion is (a+b)² = a² + 2ab + b². The missing term 2ab makes all the difference!",
+    "difficulty": "easy",
+    "tags": [
+      "common_mistake",
+      "binomial_expansion",
+      "viral_error",
+      "algebra_basics"
+    ],
+    "id": "algebra_092",
+    "category": "algebra"
+  },
+  {
+    "title": "Crack This Pattern in 10 Seconds! 🧠⚡",
+    "hook": "1, 1, 2, 3, 5, 8, 13... What's the next number? 99% fail this!",
+    "problem_statement": "Find the next three numbers in the sequence: 1, 1, 2, 3, 5, 8, 13, __, __, __. Then find the 20th term.",
+    "solution": "Step 1: Each number is the SUM of the previous two! Step 2: 8+13=21, 13+21=34, 21+34=55. Step 3: This is the famous Fibonacci sequence! Step 4: For 20th term, continue the pattern (or use formula φⁿ/√5 where φ=1.618...). Step 5: The 20th term is 6,765!",
+    "answer": "Next three numbers: 21, 34, 55. The 20th term is 6,765",
+    "difficulty": "medium",
+    "tags": [
+      "fibonacci",
+      "pattern_recognition",
+      "sequences",
+      "viral_pattern"
+    ],
+    "id": "algebra_093",
+    "category": "algebra"
+  },
+  {
+    "title": "This Credit Card Math Will SHOCK You! 💳😱",
+    "hook": "You owe $1,000 at 20% APR. Paying minimum ($25/month) - guess how long to pay it off?",
+    "problem_statement": "A $1,000 credit card debt at 20% annual interest (compounded monthly). Paying only $25/month, how many months to pay off? Assume no new charges.",
+    "solution": "Step 1: Monthly interest rate = 20%/12 = 1.667%. Step 2: Each month: New balance = 1.01667(Old balance) - 25. Step 3: This creates equation: 1000(1.01667)ⁿ - 25[(1.01667ⁿ-1)/0.01667] = 0. Step 4: Solving (or using financial calculator): n ≈ 62 months! Step 5: Total paid: 62×$25 = $1,550 (you paid $550 in interest!)",
+    "answer": "62 months (over 5 years!) and you'll pay $1,550 total - that's 55% more than you borrowed!",
+    "difficulty": "hard",
+    "tags": [
+      "compound_interest",
+      "real_world",
+      "financial_literacy",
+      "exponential_growth"
+    ],
+    "id": "algebra_094",
+    "category": "algebra"
+  },
+  {
+    "title": "Solve This System WITHOUT Substitution! 🚀",
+    "hook": "This INSANE trick solves systems of equations in ONE step. Teachers hate it!",
+    "problem_statement": "Solve instantly: 3x + 2y = 13 and 3x - 2y = 5. No substitution or elimination needed!",
+    "solution": "Step 1: ADD both equations directly! (3x+2y) + (3x-2y) = 13+5. Step 2: Notice the y terms CANCEL: 6x = 18 → x = 3. Step 3: SUBTRACT the equations: (3x+2y) - (3x-2y) = 13-5. Step 4: The x terms cancel: 4y = 8 → y = 2. Step 5: Solution (3,2) in just TWO operations! This works when coefficients are opposites!",
+    "answer": "x = 3, y = 2",
+    "difficulty": "easy",
+    "tags": [
+      "systems_of_equations",
+      "elimination_trick",
+      "shortcut",
+      "time_saver"
+    ],
+    "id": "algebra_095",
+    "category": "algebra"
+  },
+  {
+    "title": "This Absolute Value Paradox is IMPOSSIBLE! 🤔",
+    "hook": "Solve |x-3| = -5. Wait... something's VERY wrong here!",
+    "problem_statement": "Solve for x: |x-3| = -5. What's happening?!",
+    "solution": "Step 1: Recall absolute value definition: |anything| ≥ 0 ALWAYS. Step 2: Absolute values represent DISTANCE, which can't be negative! Step 3: The equation asks: 'What number is 5 units away from 3, but distance is -5?' Step 4: This is IMPOSSIBLE in real numbers! Step 5: The solution set is EMPTY (∅). This teaches domain restrictions!",
+    "answer": "No solution exists! The equation is impossible because absolute values cannot equal negative numbers.",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value",
+      "paradox",
+      "no_solution",
+      "counterintuitive"
+    ],
+    "id": "algebra_096",
+    "category": "algebra"
+  },
+  {
+    "title": "Quadratic Formula Shortcut They Don't Teach! ⚡📐",
+    "hook": "Solve x² - 8x + 12 = 0 in your HEAD using this secret pattern!",
+    "problem_statement": "Solve x² - 8x + 12 = 0 without the quadratic formula. Find the shortcut!",
+    "solution": "Step 1: For x² + bx + c, find two numbers that MULTIPLY to c (12) and ADD to b (-8). Step 2: Factors of 12: 1×12, 2×6, 3×4. Step 3: Which pair adds to -8? (-2) + (-6) = -8 ✓. Step 4: Therefore: (x-2)(x-6) = 0. Step 5: Solutions: x = 2 or x = 6. This 'factor by inspection' beats the formula when c is small!",
+    "answer": "x = 2 or x = 6",
+    "difficulty": "easy",
+    "tags": [
+      "quadratic_equations",
+      "factoring_trick",
+      "mental_math",
+      "shortcut"
+    ],
+    "id": "algebra_097",
+    "category": "algebra"
+  },
+  {
+    "title": "The Train Problem That Went VIRAL! 🚂💨",
+    "hook": "Two trains, 200 miles apart, head toward each other. One goes 50mph, other 30mph. When do they meet?",
+    "problem_statement": "Two trains are 200 miles apart, traveling toward each other on the same track. Train A travels at 50 mph, Train B at 30 mph. In how many hours will they meet? And how far will each have traveled?",
+    "solution": "Step 1: Since they're approaching, ADD their speeds: 50+30 = 80 mph (combined closing speed). Step 2: Time = Distance/Speed = 200/80 = 2.5 hours. Step 3: Train A travels: 50×2.5 = 125 miles. Step 4: Train B travels: 30×2.5 = 75 miles. Step 5: Check: 125+75 = 200 miles ✓. Key insight: use RELATIVE speed for meeting problems!",
+    "answer": "They meet in 2.5 hours. Train A travels 125 miles, Train B travels 75 miles.",
+    "difficulty": "medium",
+    "tags": [
+      "distance_rate_time",
+      "relative_speed",
+      "word_problem",
+      "real_world"
+    ],
+    "id": "algebra_098",
+    "category": "algebra"
+  },
+  {
+    "title": "This Number is Its Own Square! 🔄🤯",
+    "hook": "Find a number where x² = x. But wait, there are TWO answers and one will surprise you!",
+    "problem_statement": "Solve for all values of x where x² = x. Most people only find ONE answer!",
+    "solution": "Step 1: Rewrite equation: x² - x = 0. Step 2: Factor out x: x(x-1) = 0. Step 3: By zero product property: x = 0 OR x-1 = 0. Step 4: Solutions: x = 0 or x = 1. Step 5: Verify: 0² = 0 ✓ and 1² = 1 ✓. Most people forget about ZERO! These are the only two numbers equal to their own square.",
+    "answer": "x = 0 or x = 1 (Two solutions!)",
+    "difficulty": "easy",
+    "tags": [
+      "factoring",
+      "zero_product_property",
+      "surprise_answer",
+      "counterintuitive"
+    ],
+    "id": "algebra_099",
+    "category": "algebra"
+  },
+  {
+    "title": "Multiply 97×103 in Your Head (No Calculator!)",
+    "hook": "Can you multiply these numbers faster than a calculator?",
+    "problem_statement": "Calculate 97 × 103 mentally using the difference of squares trick. No pen, no calculator!",
+    "solution": "Step 1: Notice both numbers are near 100. Write as (100-3)(100+3). Step 2: Use the formula (a-b)(a+b) = a² - b². Step 3: This becomes 100² - 3² = 10,000 - 9 = 9,991. Done in 3 seconds!",
+    "answer": "9,991",
+    "difficulty": "easy",
+    "tags": [
+      "mental_math",
+      "difference_of_squares",
+      "shortcut",
+      "viral_trick",
+      "speed_math"
+    ],
+    "id": "algebra_100",
+    "category": "algebra"
+  },
+  {
+    "title": "Why Does (a+b)² ≠ a²+b²? (Mind = Blown)",
+    "hook": "This mistake costs students MILLIONS of points every year!",
+    "problem_statement": "If a=3 and b=4, calculate both (a+b)² and a²+b². Why are they different?",
+    "solution": "Step 1: Calculate (a+b)² = (3+4)² = 7² = 49. Step 2: Calculate a²+b² = 3²+4² = 9+16 = 25. Step 3: They're different because (a+b)² = a²+2ab+b², NOT a²+b². The missing piece is 2ab = 2(3)(4) = 24. Step 4: Check: 25 + 24 = 49 ✓",
+    "answer": "(a+b)² = 49, but a²+b² = 25. The difference is 2ab = 24!",
+    "difficulty": "easy",
+    "tags": [
+      "common_mistake",
+      "binomial_expansion",
+      "algebra_fail",
+      "viral_error",
+      "aha_moment"
+    ],
+    "id": "algebra_101",
+    "category": "algebra"
+  },
+  {
+    "title": "This Age Puzzle Broke the Internet! 🤯",
+    "hook": "Can you solve this viral riddle in under 30 seconds?",
+    "problem_statement": "A father is 3 times as old as his son. In 12 years, he'll be twice as old as his son. How old is the son NOW?",
+    "solution": "Step 1: Let son's age = x, father's age = 3x. Step 2: In 12 years: son = x+12, father = 3x+12. Step 3: Set up equation: 3x+12 = 2(x+12). Step 4: Solve: 3x+12 = 2x+24, so x = 12. Step 5: Check: Now son is 12, father is 36 (3×12). In 12 years: son is 24, father is 48 (2×24) ✓",
+    "answer": "The son is 12 years old",
+    "difficulty": "medium",
+    "tags": [
+      "age_puzzle",
+      "word_problem",
+      "viral_riddle",
+      "linear_equations",
+      "real_world"
+    ],
+    "id": "algebra_102",
+    "category": "algebra"
+  },
+  {
+    "title": "Solve This Equation Without Solving It! 😱",
+    "hook": "There's a genius trick that makes this INSTANT!",
+    "problem_statement": "Without solving for x, find the value of x²+1/x² if you know that x+1/x = 5.",
+    "solution": "Step 1: Square both sides of x+1/x = 5. Step 2: (x+1/x)² = 25. Step 3: Expand: x²+2(x)(1/x)+1/x² = 25. Step 4: Simplify middle term: x²+2+1/x² = 25. Step 5: Subtract 2: x²+1/x² = 23. Never found x!",
+    "answer": "23 (without ever finding x!)",
+    "difficulty": "hard",
+    "tags": [
+      "shortcut",
+      "no_solving",
+      "clever_trick",
+      "algebra_hack",
+      "genius_method"
+    ],
+    "id": "algebra_103",
+    "category": "algebra"
+  },
+  {
+    "title": "This Pattern Predicts Your Bank Account! 💰",
+    "hook": "Compound interest follows THIS secret sequence...",
+    "problem_statement": "You invest $100 at 10% annual interest, compounded yearly. After year 1: $110. After year 2: $121. What's the pattern? Predict year 5 without calculating!",
+    "solution": "Step 1: Year 0: $100, Year 1: $100(1.1), Year 2: $100(1.1)². Step 2: Pattern: Amount = 100(1.1)ⁿ where n = years. Step 3: Year 5: 100(1.1)⁵ = 100(1.61051) = $161.05. Step 4: The 'hidden' pattern: each year multiplies by 1.1, creating exponential growth!",
+    "answer": "$161.05 after 5 years (your money grows exponentially!)",
+    "difficulty": "medium",
+    "tags": [
+      "compound_interest",
+      "exponential_growth",
+      "real_world",
+      "money_math",
+      "pattern_recognition"
+    ],
+    "id": "algebra_104",
+    "category": "algebra"
+  },
+  {
+    "title": "Only 2% Can Solve This System in 10 Seconds! ⏱️",
+    "hook": "There's a trick that makes this INSTANT. Can you find it?",
+    "problem_statement": "Solve this system: x+y=10 and x-y=4. Find x WITHOUT substitution or elimination!",
+    "solution": "Step 1: ADD both equations: (x+y)+(x-y) = 10+4. Step 2: Simplify: 2x = 14. Step 3: Therefore x = 7. Step 4: Substitute back: 7+y=10, so y=3. Step 5: The trick: Adding eliminates y instantly!",
+    "answer": "x = 7, y = 3 (solved in 10 seconds!)",
+    "difficulty": "easy",
+    "tags": [
+      "system_of_equations",
+      "speed_trick",
+      "elimination_shortcut",
+      "instant_solve",
+      "challenge"
+    ],
+    "id": "algebra_105",
+    "category": "algebra"
+  },
+  {
+    "title": "This Absolute Value Paradox Will Confuse You! 🤔",
+    "hook": "Wait... how can this equation have TWO answers?!",
+    "problem_statement": "Solve |2x-6| = 4. Why does this simple equation give you TWO different values of x?",
+    "solution": "Step 1: Absolute value means 'distance from zero', so 2x-6 could be +4 OR -4. Step 2: Case 1: 2x-6=4, so 2x=10, x=5. Step 3: Case 2: 2x-6=-4, so 2x=2, x=1. Step 4: Check both: |2(5)-6|=|4|=4 ✓ and |2(1)-6|=|-4|=4 ✓. Step 5: The paradox: Both 4 and -4 have the same absolute value!",
+    "answer": "x = 5 OR x = 1 (two solutions from one equation!)",
+    "difficulty": "medium",
+    "tags": [
+      "absolute_value",
+      "two_solutions",
+      "paradox",
+      "aha_moment",
+      "counterintuitive"
+    ],
+    "id": "algebra_106",
+    "category": "algebra"
+  },
+  {
+    "title": "Quadratic Formula? You Don't Need It! 🚀",
+    "hook": "Factor this quadratic in 5 seconds using THIS trick!",
+    "problem_statement": "Solve x²-7x+12=0 without the quadratic formula. Find two numbers that multiply to 12 and add to -7.",
+    "solution": "Step 1: Need two numbers: product = 12, sum = -7. Step 2: List factors of 12: (1,12), (2,6), (3,4). Step 3: Which pair adds to -7? (-3)+(-4) = -7 ✓. Step 4: Factor: (x-3)(x-4)=0. Step 5: Solutions: x=3 or x=4. Done in seconds!",
+    "answer": "x = 3 or x = 4 (no formula needed!)",
+    "difficulty": "easy",
+    "tags": [
+      "factoring",
+      "quadratic_shortcut",
+      "no_formula",
+      "speed_solving",
+      "mental_math"
+    ],
+    "id": "algebra_107",
+    "category": "algebra"
+  }
+]

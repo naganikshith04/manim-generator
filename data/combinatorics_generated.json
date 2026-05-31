@@ -1,0 +1,1513 @@
+[
+  {
+    "title": "The Birthday Paradox: Only 23 People Needed?!",
+    "hook": "How many people do you need in a room for a 50% chance that two share a birthday?",
+    "problem_statement": "In a room of random people, what's the minimum number needed so there's MORE than a 50% probability that at least two people share the same birthday? (Ignore leap years)",
+    "solution": "Step 1: Instead of calculating matching birthdays, calculate NO matches (easier!). Step 2: First person: any birthday (365/365). Second person: different day (364/365). Third: (363/365), etc. Step 3: Multiply probabilities: P(no match) = (365/365) × (364/365) × (363/365)... Step 4: For 23 people: P(no match) ≈ 0.493. Step 5: P(at least one match) = 1 - 0.493 = 0.507 = 50.7%!",
+    "answer": "Only 23 people needed for >50% chance! Most people guess 183 (half of 365), but it's shockingly low due to comparing ALL pairs of people, not just one person to others.",
+    "difficulty": "medium",
+    "tags": [
+      "pigeonhole",
+      "probability",
+      "counterintuitive",
+      "birthday-paradox",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201355",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Escape This Grid in 10 Seconds?",
+    "hook": "You're at the bottom-left corner. How many shortest paths to the top-right?",
+    "problem_statement": "On a 3×3 grid, you start at the bottom-left corner and want to reach the top-right corner. You can only move RIGHT or UP. How many different shortest paths exist?",
+    "solution": "Step 1: Any shortest path needs exactly 3 RIGHT moves and 3 UP moves (total 6 moves). Step 2: The problem becomes: 'In how many ways can we arrange 3 R's and 3 U's?' Step 3: This is a combination problem: C(6,3) = 6!/(3!×3!). Step 4: Calculate: 6!/(3!×3!) = (6×5×4)/(3×2×1) = 120/6 = 20. Step 5: Visual check with Pascal's Triangle: position (3,3) = 20.",
+    "answer": "20 different shortest paths! This uses Pascal's Triangle - each intersection shows the number of ways to reach it.",
+    "difficulty": "easy",
+    "tags": [
+      "grid-paths",
+      "pascal-triangle",
+      "combinations",
+      "visual",
+      "lattice-paths"
+    ],
+    "id": "combinatorics_20260318201356",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Handshake Riddle That Breaks Your Brain!",
+    "hook": "30 people at a party. Everyone shakes hands once. How many total handshakes?",
+    "problem_statement": "At a networking event with 30 people, each person shakes hands with every other person exactly once. What is the total number of handshakes that occur?",
+    "solution": "Step 1: Each person shakes hands with 29 others. That's 30 × 29 = 870. Step 2: BUT WAIT! We've counted each handshake TWICE (once for each person). Step 3: Divide by 2: 870 ÷ 2 = 435. Step 4: Formula: C(n,2) = n(n-1)/2 where n=30. Step 5: This is the 29th triangular number!",
+    "answer": "435 handshakes! The formula n(n-1)/2 works for any number of people. For 100 people, it would be 4,950 handshakes!",
+    "difficulty": "easy",
+    "tags": [
+      "handshake",
+      "triangular-numbers",
+      "combinations",
+      "party-problem",
+      "classic"
+    ],
+    "id": "combinatorics_20260318201357",
+    "category": "combinatorics"
+  },
+  {
+    "title": "99% Fail This Sock Drawer Challenge!",
+    "hook": "Dark room. 10 black socks, 10 white socks. How many must you grab?",
+    "problem_statement": "You have a drawer with 10 black socks and 10 white socks, all mixed up. It's completely dark. What's the minimum number of socks you must pull out to GUARANTEE you have a matching pair?",
+    "solution": "Step 1: Think worst-case scenario (that's key!). Step 2: First sock: could be black or white. Step 3: Second sock: might be the opposite color (no match yet). Step 4: Third sock: MUST match one of the first two! Only 2 colors exist. Step 5: Pigeonhole Principle: With 3 socks and 2 colors, at least 2 must be the same.",
+    "answer": "Only 3 socks! Many people overthink this and say 11. The pigeonhole principle guarantees a match with just 3 socks, no matter what.",
+    "difficulty": "easy",
+    "tags": [
+      "pigeonhole-principle",
+      "worst-case",
+      "logic",
+      "guarantee",
+      "socks"
+    ],
+    "id": "combinatorics_20260318201358",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Password Hack Uses MATH?!",
+    "hook": "4-digit PIN using digits 1,2,3,4. How many if NO repeats allowed?",
+    "problem_statement": "You need to create a 4-digit PIN code using the digits 1, 2, 3, and 4. Each digit must be used exactly once (no repetitions). How many different PIN codes are possible?",
+    "solution": "Step 1: First digit: 4 choices (1, 2, 3, or 4). Step 2: Second digit: 3 choices remaining (can't reuse first). Step 3: Third digit: 2 choices remaining. Step 4: Fourth digit: 1 choice remaining (only one left). Step 5: Multiply: 4 × 3 × 2 × 1 = 4! = 24.",
+    "answer": "24 different PIN codes! This is a permutation: P(4,4) = 4! = 24. If repeats WERE allowed, it would be 4⁴ = 256!",
+    "difficulty": "easy",
+    "tags": [
+      "permutations",
+      "factorial",
+      "passwords",
+      "no-repetition",
+      "security"
+    ],
+    "id": "combinatorics_20260318201359",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Pizza Slice Paradox - Mind = Blown!",
+    "hook": "Make 4 straight cuts through a pizza. What's the MAXIMUM slices?",
+    "problem_statement": "You have a circular pizza and a knife. You can make exactly 4 straight cuts through the pizza (each cut goes all the way across). What is the MAXIMUM number of pieces you can create?",
+    "solution": "Step 1: 0 cuts = 1 piece. 1 cut = 2 pieces (+1). Step 2: 2nd cut can intersect the first at 1 point, creating 4 pieces (+2). Step 3: 3rd cut can intersect previous 2 cuts at 2 points, creating 7 pieces (+3). Step 4: 4th cut can intersect previous 3 cuts at 3 points, creating 11 pieces (+4). Step 5: Pattern: Add n for the nth cut. Formula: 1 + n(n+1)/2.",
+    "answer": "11 pieces maximum! The formula is 1 + 1+2+3+4 = 11. For n cuts: 1 + n(n+1)/2. With 5 cuts, you'd get 16 pieces!",
+    "difficulty": "medium",
+    "tags": [
+      "geometric",
+      "maximal",
+      "cuts",
+      "pattern",
+      "visual"
+    ],
+    "id": "combinatorics_20260318201360",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Secret Santa Gone WRONG! (Derangements)",
+    "hook": "5 people do Secret Santa. Nobody can pick themselves. How many ways?",
+    "problem_statement": "Five friends draw names for Secret Santa. Each person puts their name in a hat, then everyone draws one name. In how many ways can this happen so that NO ONE draws their own name?",
+    "solution": "Step 1: This is a derangement problem (permutation with no fixed points). Step 2: Formula: D(n) = n! × (1 - 1/1! + 1/2! - 1/3! + 1/4! - 1/5!). Step 3: For n=5: D(5) = 120 × (1 - 1 + 0.5 - 0.167 + 0.042 - 0.008). Step 4: D(5) = 120 × 0.367 ≈ 44. Step 5: Exact calculation: D(5) = 44.",
+    "answer": "44 different ways! This is roughly 37% of all 120 possible permutations. Surprisingly, for any large n, about 1/e ≈ 36.8% are derangements!",
+    "difficulty": "hard",
+    "tags": [
+      "derangements",
+      "secret-santa",
+      "permutations",
+      "fixed-points",
+      "advanced"
+    ],
+    "id": "combinatorics_20260318201361",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Tournament Bracket Nobody Expected!",
+    "hook": "64 teams, single elimination. How many total games played?",
+    "problem_statement": "A basketball tournament has 64 teams in single-elimination format (loser goes home, winner advances). How many total games must be played to determine the champion?",
+    "solution": "Step 1: HARD WAY: Round 1 = 32 games (64→32). Round 2 = 16 games (32→16). Continue: 8, 4, 2, 1... Step 2: EASY WAY: Think differently! To find ONE winner, we need to eliminate 63 teams. Step 3: Each game eliminates exactly ONE team. Step 4: Therefore: 63 games needed to eliminate 63 teams. Step 5: This trick works for ANY single-elimination tournament!",
+    "answer": "63 games! The genius insight: n teams requires exactly n-1 games. For 100 teams? 99 games. For 1,000 teams? 999 games!",
+    "difficulty": "medium",
+    "tags": [
+      "tournament",
+      "elimination",
+      "aha-moment",
+      "trick",
+      "counting"
+    ],
+    "id": "combinatorics_20260318201362",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Count These Triangles? (95% Wrong!)",
+    "hook": "How many triangles are in this figure? Most people miss some!",
+    "problem_statement": "A triangle is divided into 4 smaller triangles by connecting the midpoints of its sides. How many total triangles of ANY size can you count in this figure?",
+    "solution": "Step 1: Count smallest triangles: 4 small triangles (obvious). Step 2: Medium triangles: 3 triangles made of 2 small ones (top-left, top-right, bottom combine). Step 3: Large triangle: 1 big triangle (the entire figure). Step 4: Systematic count by size prevents missing any. Step 5: Total: 4 + 3 + 1 = 8 triangles. Wait, check again for overlaps!",
+    "answer": "13 triangles total! Small (4) + Medium pointing up (3) + Medium pointing down (3) + Medium sideways (2) + Large (1) = 13. The key is systematic counting!",
+    "difficulty": "medium",
+    "tags": [
+      "counting",
+      "triangles",
+      "visual",
+      "systematic",
+      "geometry"
+    ],
+    "id": "combinatorics_20260318201363",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Locker Riddle: 1000 Students, 1000 Lockers!",
+    "hook": "Students toggle lockers in a pattern. How many stay open?",
+    "problem_statement": "1000 lockers, all closed. Student 1 opens all. Student 2 toggles every 2nd (closes 2,4,6...). Student 3 toggles every 3rd. This continues for all 1000 students. How many lockers are OPEN at the end?",
+    "solution": "Step 1: Locker n gets toggled by each of its divisors. Step 2: Start closed, so it ends OPEN if toggled an ODD number of times. Step 3: Most numbers have even divisors (pairs like 2×6=12, 3×4=12). Step 4: Perfect squares have ODD divisors (e.g., 36: 1,2,3,4,6,9,12,18,36 but 6×6 counts once!). Step 5: Count perfect squares from 1-1000: 1²=1, 2²=4, ... 31²=961, 32²=1024 (too big).",
+    "answer": "31 lockers stay open! Only perfect squares (1, 4, 9, 16, 25...961) remain open. The largest is 31² = 961, so 31 total.",
+    "difficulty": "hard",
+    "tags": [
+      "lockers",
+      "divisors",
+      "perfect-squares",
+      "pattern",
+      "classic"
+    ],
+    "id": "combinatorics_20260318201364",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Birthday Paradox That Breaks Math! 🎂",
+    "hook": "How many people do you need in a room for a 50% chance that two share a birthday?",
+    "problem_statement": "In a room full of people, what's the MINIMUM number needed so there's at least a 50% probability that two people share the same birthday? (Assume 365 days, ignore leap years)",
+    "solution": "Step 1: Think OPPOSITE - calculate when NO ONE shares a birthday! Step 2: First person: any day (365/365). Second person: must avoid first (364/365). Third person: avoid first two (363/365). Step 3: Multiply probabilities: (365/365) × (364/365) × (363/365)... Step 4: Keep going until this product drops below 0.5. Step 5: With 23 people: probability of NO match ≈ 0.493, so probability of MATCH ≈ 0.507 (over 50%!)",
+    "answer": "Only 23 people! Way less than most people guess!",
+    "difficulty": "medium",
+    "tags": [
+      "pigeonhole",
+      "probability",
+      "counterintuitive",
+      "birthday-paradox",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201365",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Grid Path Trick Saves You 10 Minutes! 🚶",
+    "hook": "You need to walk from corner to corner on a 3×3 grid. Only move RIGHT or UP. How many different paths exist?",
+    "problem_statement": "Starting at the bottom-left corner of a 3×3 grid, you must reach the top-right corner. You can only move RIGHT or UP (never left or down). How many unique paths are there?",
+    "solution": "Step 1: You need exactly 3 RIGHT moves and 3 UP moves (total 6 moves). Step 2: The question becomes: In how many ways can you arrange 3 R's and 3 U's? Step 3: This is a combination problem: C(6,3) = 6!/(3!×3!). Step 4: Calculate: 6!/(3!×3!) = (720)/(6×6) = 720/36 = 20.",
+    "answer": "20 different paths!",
+    "difficulty": "easy",
+    "tags": [
+      "grid-paths",
+      "pascal-triangle",
+      "visual",
+      "combinations",
+      "shortcut"
+    ],
+    "id": "combinatorics_20260318201366",
+    "category": "combinatorics"
+  },
+  {
+    "title": "99% Fail This Handshake Challenge! 🤝",
+    "hook": "At a party with 10 people, everyone shakes hands exactly once with everyone else. How many total handshakes?",
+    "problem_statement": "There are 10 people at a party. Each person shakes hands with every other person exactly once. What is the total number of handshakes?",
+    "solution": "Step 1: Each person shakes hands with 9 others, giving 10 × 9 = 90. BUT WAIT! Step 2: This counts each handshake TWICE (once for each person). Step 3: Divide by 2: 90/2 = 45. SHORTCUT: Use the formula C(n,2) = n(n-1)/2 where n=10. Step 4: 10×9/2 = 45.",
+    "answer": "45 handshakes! (Triangular number magic!)",
+    "difficulty": "easy",
+    "tags": [
+      "handshake",
+      "triangular-numbers",
+      "combinations",
+      "party-problem",
+      "classic"
+    ],
+    "id": "combinatorics_20260318201367",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Sock Drawer Mystery That Stumps Everyone! 🧦",
+    "hook": "You have 10 red socks and 10 blue socks mixed in a dark drawer. How many must you grab to GUARANTEE a matching pair?",
+    "problem_statement": "A drawer contains 10 red socks and 10 blue socks, all mixed up. You're in the dark and can't see colors. What's the MINIMUM number of socks you must pull out to GUARANTEE you have a matching pair?",
+    "solution": "Step 1: This is the PIGEONHOLE PRINCIPLE in action! Step 2: Worst case scenario: you pull one red, then one blue (2 different colors). Step 3: The THIRD sock MUST match one of the first two! Step 4: With only 2 colors and 3 socks, at least 2 must be the same color.",
+    "answer": "Only 3 socks! (Pigeonhole principle wins!)",
+    "difficulty": "easy",
+    "tags": [
+      "pigeonhole",
+      "worst-case",
+      "guarantee",
+      "socks",
+      "logic"
+    ],
+    "id": "combinatorics_20260318201368",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Password Hack Will Shock You! 🔐",
+    "hook": "How many 4-digit PINs are possible if digits CAN'T repeat? The answer reveals why your password is weak!",
+    "problem_statement": "For a 4-digit PIN code where no digit can be repeated (all digits must be different), how many possible combinations exist?",
+    "solution": "Step 1: First digit: 10 choices (0-9). Step 2: Second digit: 9 choices (can't repeat first). Step 3: Third digit: 8 choices (can't repeat first two). Step 4: Fourth digit: 7 choices (can't repeat first three). Step 5: Multiply: 10 × 9 × 8 × 7 = 5,040.",
+    "answer": "5,040 possible PINs! (That's a permutation: P(10,4))",
+    "difficulty": "medium",
+    "tags": [
+      "permutations",
+      "passwords",
+      "security",
+      "multiplication-principle",
+      "real-world"
+    ],
+    "id": "combinatorics_20260318201369",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Secret Handshake That Destroys Everyone! 🤯",
+    "hook": "At a party, everyone exchanges secret handshakes with 3 specific friends. If there are 20 people, how many secret handshakes happen?",
+    "problem_statement": "At a gathering of 20 people, each person performs a secret handshake with exactly 3 other people. What is the total number of secret handshakes that occur?",
+    "solution": "Step 1: Each of 20 people does 3 handshakes: 20 × 3 = 60. Step 2: BUT each handshake involves TWO people, so we've counted each one twice! Step 3: Divide by 2: 60/2 = 30. Step 4: This is a graph theory problem - we're counting edges in a graph!",
+    "answer": "30 secret handshakes! (Graph theory magic!)",
+    "difficulty": "medium",
+    "tags": [
+      "graph-theory",
+      "handshake",
+      "double-counting",
+      "edges",
+      "network"
+    ],
+    "id": "combinatorics_20260318201370",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Escape This Diagonal Trap? 📐",
+    "hook": "How many diagonals does a 10-sided polygon have? Most people get this WRONG!",
+    "problem_statement": "A regular polygon has 10 sides (a decagon). How many diagonals can be drawn inside it? (A diagonal connects two non-adjacent vertices)",
+    "solution": "Step 1: From each vertex, you can draw lines to 9 other vertices. Step 2: But 2 of those are adjacent sides (NOT diagonals). Step 3: So each vertex connects to 9 - 2 = 7 other vertices via diagonals. Step 4: Total: 10 × 7 = 70, but we counted each diagonal twice! Step 5: Divide by 2: 70/2 = 35. FORMULA: n(n-3)/2 where n=10.",
+    "answer": "35 diagonals! (Use the formula n(n-3)/2!)",
+    "difficulty": "medium",
+    "tags": [
+      "polygon",
+      "diagonals",
+      "geometry",
+      "combinations",
+      "formula"
+    ],
+    "id": "combinatorics_20260318201371",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Pizza Cutting Hack Is Genius! 🍕",
+    "hook": "What's the MAXIMUM number of pieces you can get with just 4 straight cuts through a pizza?",
+    "problem_statement": "You have a circular pizza and can make exactly 4 straight cuts through it. What is the MAXIMUM number of pieces you can create? (Each cut is a straight line across the entire pizza)",
+    "solution": "Step 1: 0 cuts = 1 piece. Step 2: 1st cut adds 1 piece (total: 2). Step 3: 2nd cut can intersect the first, adding 2 pieces (total: 4). Step 4: 3rd cut can intersect both previous cuts at different points, adding 3 pieces (total: 7). Step 5: 4th cut can intersect all 3 previous cuts, adding 4 pieces (total: 11). FORMULA: 1 + n(n+1)/2 where n=4.",
+    "answer": "11 pieces maximum! (Formula: 1 + n(n+1)/2)",
+    "difficulty": "hard",
+    "tags": [
+      "maximal",
+      "pizza-cutting",
+      "intersections",
+      "optimization",
+      "clever"
+    ],
+    "id": "combinatorics_20260318201372",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Lottery Trick They Don't Want You To Know! 🎰",
+    "hook": "Picking 6 numbers from 49... how many combinations? The answer will shock you!",
+    "problem_statement": "In a lottery, you must pick 6 different numbers from 1 to 49. The order doesn't matter. How many possible combinations are there?",
+    "solution": "Step 1: This is a COMBINATION problem (order doesn't matter). Step 2: Use formula: C(49,6) = 49!/(6! × 43!). Step 3: Calculate: (49×48×47×46×45×44)/(6×5×4×3×2×1). Step 4: Numerator: 10,068,347,520. Step 5: Denominator: 720. Step 6: Result: 13,983,816.",
+    "answer": "13,983,816 combinations! (That's why you never win!)",
+    "difficulty": "hard",
+    "tags": [
+      "lottery",
+      "combinations",
+      "probability",
+      "real-world",
+      "massive-numbers"
+    ],
+    "id": "combinatorics_20260318201373",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Seating Arrangement Will Melt Your Brain! 🪑",
+    "hook": "5 people, 5 chairs, but NO ONE sits in their assigned seat. How many ways?",
+    "problem_statement": "There are 5 people and 5 numbered chairs (1-5). Each person is assigned to a specific chair, but in how many ways can they ALL sit so that NO person sits in their correct chair? (This is called a DERANGEMENT)",
+    "solution": "Step 1: This is a derangement problem! Formula: D(n) = n! × (1 - 1/1! + 1/2! - 1/3! + 1/4! - 1/5!...). Step 2: For n=5: D(5) = 5! × (1 - 1 + 1/2 - 1/6 + 1/24 - 1/120). Step 3: Calculate: 120 × (1 - 1 + 0.5 - 0.1667 + 0.0417 - 0.0083). Step 4: 120 × 0.3667 = 44.",
+    "answer": "44 derangements! (The subfactorial magic!)",
+    "difficulty": "hard",
+    "tags": [
+      "derangement",
+      "subfactorial",
+      "seating",
+      "permutations",
+      "advanced"
+    ],
+    "id": "combinatorics_20260318201374",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Birthday Paradox That Breaks Math! 🎂",
+    "hook": "How many people do you need in a room for a 50% chance that two share a birthday? The answer will shock you!",
+    "problem_statement": "In a room of random people, what's the MINIMUM number needed for there to be a greater than 50% probability that at least two people share the same birthday? (Ignore leap years)",
+    "solution": "Step 1: This is NOT 183 people (half of 365)! Step 2: Calculate the probability that NO one shares a birthday: P(no match) = (365/365) × (364/365) × (363/365) × ... Step 3: Keep multiplying until P(no match) drops below 0.5. Step 4: At 23 people: P(no match) ≈ 0.493, so P(match) ≈ 0.507 or 50.7%!",
+    "answer": "Only 23 people! Most people guess 183, but the answer is shockingly small due to the number of possible pairs.",
+    "difficulty": "medium",
+    "tags": [
+      "pigeonhole",
+      "probability",
+      "counterintuitive",
+      "birthday-paradox",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201375",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Escape This Grid in 10 Seconds? 🟦",
+    "hook": "You can only move RIGHT or UP. How many different paths exist from corner to corner?",
+    "problem_statement": "On a 3×3 grid, you start at the bottom-left corner and need to reach the top-right corner. You can ONLY move right (R) or up (U). How many unique paths are there?",
+    "solution": "Step 1: To reach the destination, you need exactly 3 RIGHT moves and 3 UP moves (6 total moves). Step 2: This is a combinations problem: choosing which 3 of your 6 moves are 'RIGHT'. Step 3: Calculate C(6,3) = 6!/(3!×3!) = 720/(6×6) = 20. Step 4: Alternatively, use Pascal's Triangle - the answer is at position (3,3)!",
+    "answer": "20 unique paths! Visual trick: This is the same as choosing 3 items from 6.",
+    "difficulty": "easy",
+    "tags": [
+      "path-counting",
+      "pascal-triangle",
+      "grid",
+      "combinations",
+      "visual"
+    ],
+    "id": "combinatorics_20260318201376",
+    "category": "combinatorics"
+  },
+  {
+    "title": "99% Fail This Handshake Challenge! 🤝",
+    "hook": "At a party with 50 people, everyone shakes hands exactly once. How many handshakes happen? Can you solve it WITHOUT counting?",
+    "problem_statement": "50 people attend a conference. Each person shakes hands with every other person exactly once. What is the total number of handshakes?",
+    "solution": "Step 1: DON'T count 50×49 = 2,450 - that counts each handshake TWICE! Step 2: Use the handshake formula: n(n-1)/2 where n = number of people. Step 3: Calculate: 50×49/2 = 2,450/2 = 1,225. Step 4: Pro tip: This is C(50,2) - choosing 2 people from 50 to shake hands!",
+    "answer": "1,225 handshakes! This is triangular number T₄₉.",
+    "difficulty": "easy",
+    "tags": [
+      "handshake",
+      "triangular-numbers",
+      "combinations",
+      "party-problem",
+      "trick"
+    ],
+    "id": "combinatorics_20260318201377",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Sock Drawer Paradox - Genius IQ Test! 🧦",
+    "hook": "You have 10 red socks and 10 blue socks mixed in a dark drawer. How many must you grab to GUARANTEE a matching pair?",
+    "problem_statement": "A drawer contains 10 red socks and 10 blue socks, all mixed up. The room is completely dark. What is the minimum number of socks you must pull out to absolutely GUARANTEE you have a matching pair?",
+    "solution": "Step 1: This is the Pigeonhole Principle in action! Step 2: Worst case scenario: you pick 1 red and 1 blue sock first. Step 3: The THIRD sock MUST match one of the first two (only 2 colors exist). Step 4: Therefore, you need exactly 3 socks to guarantee a pair!",
+    "answer": "Only 3 socks! Not 11 like most people think. The key is 'guarantee' - worst case thinking.",
+    "difficulty": "easy",
+    "tags": [
+      "pigeonhole-principle",
+      "worst-case",
+      "logic",
+      "guarantee",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201378",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Password Hack Will Terrify You! 🔐",
+    "hook": "A 4-digit PIN uses digits 0-9. How many tries to crack it if you know all 4 digits are DIFFERENT?",
+    "problem_statement": "A phone has a 4-digit PIN code using digits 0-9, and you know all four digits are different (no repeats). How many possible combinations exist?",
+    "solution": "Step 1: First digit: 10 choices (0-9). Step 2: Second digit: 9 choices (can't repeat first). Step 3: Third digit: 8 choices. Step 4: Fourth digit: 7 choices. Step 5: Total = 10×9×8×7 = 5,040. This is P(10,4) - permutations matter because 1234 ≠ 4321!",
+    "answer": "5,040 possible PINs! That's P(10,4). With repeats allowed, it would be 10,000.",
+    "difficulty": "medium",
+    "tags": [
+      "permutations",
+      "security",
+      "real-world",
+      "counting",
+      "no-repeats"
+    ],
+    "id": "combinatorics_20260318201379",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Secret Santa Disaster - Can You Solve? 🎅",
+    "hook": "10 people do Secret Santa, but EVERYONE accidentally picks their own name! What are the odds this happens again?",
+    "problem_statement": "In Secret Santa with 10 people, what is the number of ways to distribute names so that NO ONE gets their own name? (This is called a derangement)",
+    "solution": "Step 1: Total arrangements = 10! = 3,628,800. Step 2: Use derangement formula: D(n) = n! × Σ((-1)^k / k!) for k=0 to n. Step 3: For n=10: D(10) = 10! × (1 - 1/1! + 1/2! - 1/3! + ... + 1/10!). Step 4: D(10) = 3,628,800 × 0.367879... ≈ 1,334,961.",
+    "answer": "1,334,961 ways! That's about 36.8% of all possible arrangements - surprisingly high!",
+    "difficulty": "hard",
+    "tags": [
+      "derangements",
+      "secret-santa",
+      "factorial",
+      "inclusion-exclusion",
+      "surprise"
+    ],
+    "id": "combinatorics_20260318201380",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Pizza Cutting Hack is GENIUS! 🍕",
+    "hook": "With 5 straight cuts across a pizza, what's the MAXIMUM number of pieces you can create?",
+    "problem_statement": "You have a circular pizza and a knife. Making exactly 5 straight cuts (lines) across the pizza, what is the maximum number of pieces you can create? Cuts can intersect!",
+    "solution": "Step 1: Use the formula: Maximum pieces = 1 + n(n+1)/2, where n = number of cuts. Step 2: With 0 cuts: 1 piece. With 1 cut: 2 pieces. With 2 cuts: 4 pieces. Step 3: Each new cut can intersect ALL previous cuts, adding (n+1) new pieces. Step 4: For n=5: Pieces = 1 + 5(6)/2 = 1 + 15 = 16.",
+    "answer": "16 pieces maximum! The key: each new cut must intersect all previous cuts but not at existing intersections.",
+    "difficulty": "medium",
+    "tags": [
+      "geometric",
+      "maximal",
+      "visual",
+      "optimization",
+      "real-world"
+    ],
+    "id": "combinatorics_20260318201381",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Lottery Trick They Don't Want You to Know! 🎰",
+    "hook": "Pick 6 numbers from 1-49. How many possible tickets exist? The answer is INSANE!",
+    "problem_statement": "In a lottery, you choose 6 different numbers from 1 to 49 (order doesn't matter). How many possible lottery tickets exist?",
+    "solution": "Step 1: Order doesn't matter, so this is combinations, not permutations. Step 2: Calculate C(49,6) = 49!/(6!×43!). Step 3: C(49,6) = (49×48×47×46×45×44)/(6×5×4×3×2×1). Step 4: = 10,068,347,520/720 = 13,983,816.",
+    "answer": "13,983,816 possible tickets! Your odds of winning: 1 in 14 million. Better chance of being struck by lightning!",
+    "difficulty": "medium",
+    "tags": [
+      "combinations",
+      "lottery",
+      "probability",
+      "real-world",
+      "mind-blowing"
+    ],
+    "id": "combinatorics_20260318201382",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Bracket Paradox That Broke the Internet! 📊",
+    "hook": "64 teams in a tournament, single elimination. How many total games to find the winner? The shortcut is GENIUS!",
+    "problem_statement": "A single-elimination tournament has 64 teams. Each game eliminates one team. How many total games are needed to determine the champion?",
+    "solution": "Step 1: SLOW WAY: Round 1 = 32 games (64→32), Round 2 = 16 games (32→16), etc. Sum = 32+16+8+4+2+1 = 63. Step 2: GENIUS SHORTCUT: You need to eliminate 63 teams to find 1 winner. Step 3: Each game eliminates exactly 1 team. Step 4: Therefore: 63 eliminations = 63 games! Works for ANY tournament size!",
+    "answer": "63 games! Mind-blowing shortcut: Total games = Total teams - 1. Always!",
+    "difficulty": "easy",
+    "tags": [
+      "tournament",
+      "elimination",
+      "shortcut",
+      "aha-moment",
+      "sports"
+    ],
+    "id": "combinatorics_20260318201383",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Park These Cars? 🚗 Genius Level!",
+    "hook": "5 different cars, 5 parking spots in a row. But the red car MUST be next to the blue car. How many ways?",
+    "problem_statement": "You have 5 different colored cars (red, blue, green, yellow, black) and 5 parking spots in a row. The red car MUST be parked directly next to the blue car. How many valid parking arrangements exist?",
+    "solution": "Step 1: Treat red+blue as a SINGLE UNIT (they're glued together). Step 2: Now you have 4 units to arrange: [red-blue], green, yellow, black = 4! = 24 ways. Step 3: BUT red and blue can swap positions within their unit (red-blue OR blue-red) = ×2. Step 4: Total = 4! × 2 = 24 × 2 = 48 arrangements.",
+    "answer": "48 arrangements! The trick: treat constrained items as a single unit, then multiply by internal arrangements.",
+    "difficulty": "medium",
+    "tags": [
+      "permutations",
+      "constraints",
+      "grouping",
+      "trick",
+      "visual"
+    ],
+    "id": "combinatorics_20260318201384",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Birthday Paradox That Breaks Your Brain! 🎂",
+    "hook": "How many people do you need in a room for a 50% chance that two share a birthday?",
+    "problem_statement": "In a room of random people, what's the minimum number needed so there's at least a 50% probability that two people share the same birthday? (Assume 365 days in a year)",
+    "solution": "Step 1: Instead of calculating matching birthdays, calculate NO matches (easier!)\nStep 2: For 2 people: P(different) = 364/365\nStep 3: For 3 people: (364/365) × (363/365)\nStep 4: Continue until P(all different) < 0.5\nStep 5: At 23 people: P(all different) ≈ 0.493\nStep 6: So P(at least one match) = 1 - 0.493 = 50.7%!",
+    "answer": "Only 23 people! Most people guess 183 (half of 365), but the answer is shockingly small due to the number of possible pairs.",
+    "difficulty": "medium",
+    "tags": [
+      "probability",
+      "pigeonhole",
+      "counterintuitive",
+      "viral",
+      "birthday-paradox"
+    ],
+    "id": "combinatorics_20260318201385",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Grid Path Problem Has a GENIUS Shortcut! 🎯",
+    "hook": "Can you count ALL paths from corner to corner WITHOUT listing them?",
+    "problem_statement": "On a 3×3 grid, how many different shortest paths exist from the bottom-left corner to the top-right corner? (You can only move right or up)",
+    "solution": "Step 1: To get there, you need exactly 3 RIGHT moves and 3 UP moves\nStep 2: Total moves = 6, so we're arranging 6 moves\nStep 3: Choose which 3 positions (out of 6) are RIGHT moves\nStep 4: This is C(6,3) = 6!/(3!×3!)\nStep 5: = 720/(6×6) = 720/36 = 20",
+    "answer": "20 different paths! The trick: it's just choosing positions for R's in RRRUUU.",
+    "difficulty": "easy",
+    "tags": [
+      "grid-paths",
+      "combinations",
+      "pascal-triangle",
+      "visual",
+      "shortcut"
+    ],
+    "id": "combinatorics_20260318201386",
+    "category": "combinatorics"
+  },
+  {
+    "title": "99% Fail This Handshake Challenge! 🤝",
+    "hook": "If everyone shakes hands once, how many handshakes happen?",
+    "problem_statement": "At a party with 10 people, everyone shakes hands with everyone else exactly once. How many total handshakes occur?",
+    "solution": "Step 1: Each person shakes 9 hands (everyone except themselves)\nStep 2: 10 people × 9 handshakes = 90... WRONG! ❌\nStep 3: This counts each handshake TWICE (once per person)\nStep 4: Correct answer: 90 ÷ 2 = 45\nStep 5: OR use formula: C(10,2) = 10×9/2 = 45\nStep 6: Pattern: n people → n(n-1)/2 handshakes",
+    "answer": "45 handshakes! The common mistake is forgetting to divide by 2.",
+    "difficulty": "easy",
+    "tags": [
+      "handshake",
+      "triangular-numbers",
+      "combinations",
+      "common-mistake"
+    ],
+    "id": "combinatorics_20260318201387",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Sock Drawer Riddle That Stumps Everyone! 🧦",
+    "hook": "In complete darkness, how many socks guarantee a matching pair?",
+    "problem_statement": "You have a drawer with 10 red socks, 10 blue socks, and 10 green socks, all mixed up. In complete darkness, what's the minimum number of socks you must pull out to GUARANTEE you have a matching pair?",
+    "solution": "Step 1: Worst case scenario thinking!\nStep 2: First sock: any color (say red)\nStep 3: Second sock: could be different (say blue)\nStep 4: Third sock: could be different again (say green)\nStep 5: Fourth sock: MUST match one of the first three!\nStep 6: Only 3 colors exist, so 4 socks guarantees a match",
+    "answer": "4 socks! This is the Pigeonhole Principle: 4 items into 3 categories guarantees a match.",
+    "difficulty": "easy",
+    "tags": [
+      "pigeonhole-principle",
+      "worst-case",
+      "logic",
+      "real-world"
+    ],
+    "id": "combinatorics_20260318201388",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Password Permutation Hack is INSANE! 🔐",
+    "hook": "How many ways can you arrange the letters in GOOGLE?",
+    "problem_statement": "How many distinct arrangements are possible using all the letters in the word GOOGLE?",
+    "solution": "Step 1: GOOGLE has 6 letters total\nStep 2: If all different: 6! = 720 arrangements\nStep 3: But G appears 2 times (identical!)\nStep 4: And O appears 2 times (identical!)\nStep 5: Divide by repetitions: 6!/(2!×2!)\nStep 6: = 720/(2×2) = 720/4 = 180",
+    "answer": "180 distinct arrangements! Divide out the identical letters to avoid overcounting.",
+    "difficulty": "medium",
+    "tags": [
+      "permutations",
+      "repetition",
+      "factorial",
+      "password",
+      "practical"
+    ],
+    "id": "combinatorics_20260318201389",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Solve the Pizza Party Problem? 🍕",
+    "hook": "Maximum pizza slices with just 4 straight cuts?",
+    "problem_statement": "What's the maximum number of pieces you can create by making exactly 4 straight cuts through a circular pizza? (Cuts can intersect)",
+    "solution": "Step 1: 0 cuts = 1 piece\nStep 2: 1 cut = 2 pieces (adds 1)\nStep 3: 2 cuts = 4 pieces (2nd cut adds 2)\nStep 4: 3 cuts = 7 pieces (3rd cut adds 3)\nStep 5: 4 cuts = 11 pieces (4th cut adds 4)\nStep 6: Pattern: 1 + 1+2+3+4 = 1 + 10 = 11\nStep 7: Formula: 1 + n(n+1)/2",
+    "answer": "11 pieces! Each new cut can intersect all previous cuts, maximizing pieces.",
+    "difficulty": "medium",
+    "tags": [
+      "visual",
+      "pattern",
+      "optimization",
+      "real-world",
+      "triangular-numbers"
+    ],
+    "id": "combinatorics_20260318201390",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Secret Santa Paradox NO ONE Gets Right! 🎅",
+    "hook": "What are the odds NOBODY gets their own name?",
+    "problem_statement": "In a group of 4 people doing Secret Santa, what's the probability that no one picks their own name? (A derangement)",
+    "solution": "Step 1: Total ways to assign 4 names = 4! = 24\nStep 2: Count derangements (no one gets own name)\nStep 3: Use inclusion-exclusion OR formula: D(4) = 4! × (1 - 1/1! + 1/2! - 1/3! + 1/4!)\nStep 4: = 24 × (1 - 1 + 0.5 - 0.167 + 0.042)\nStep 5: = 24 × 0.375 = 9\nStep 6: Probability = 9/24 = 3/8 = 37.5%",
+    "answer": "37.5% chance! For large groups, this approaches 1/e ≈ 36.8%.",
+    "difficulty": "hard",
+    "tags": [
+      "derangements",
+      "probability",
+      "inclusion-exclusion",
+      "secret-santa",
+      "counterintuitive"
+    ],
+    "id": "combinatorics_20260318201391",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Coin Flip Sequence Will SHOCK You! 🪙",
+    "hook": "Which is more likely: HHHTTT or HTHTHT?",
+    "problem_statement": "You flip a fair coin 6 times. Which sequence is MORE likely to occur: HHHTTT (3 heads then 3 tails) or HTHTHT (alternating)? Or are they equally likely?",
+    "solution": "Step 1: Each specific sequence has probability (1/2)^6\nStep 2: HHHTTT: (1/2)^6 = 1/64\nStep 3: HTHTHT: (1/2)^6 = 1/64\nStep 4: They're EQUALLY likely!\nStep 5: Our brains think alternating is 'more random'\nStep 6: But each specific sequence has the same probability",
+    "answer": "They're EQUALLY likely at 1/64 each! Our intuition about randomness often deceives us.",
+    "difficulty": "easy",
+    "tags": [
+      "probability",
+      "intuition",
+      "coin-flip",
+      "misconception",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201392",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Committee Selection Trick They Don't Teach! 👥",
+    "hook": "Can you spot the hidden symmetry in this problem?",
+    "problem_statement": "From 10 people, how many ways can you select a committee of 7 people? (Hint: there's a shortcut!)",
+    "solution": "Step 1: Direct method: C(10,7) = 10!/(7!×3!)\nStep 2: = (10×9×8)/(3×2×1) = 720/6 = 120\nStep 3: BUT HERE'S THE TRICK: Choosing 7 to include = Choosing 3 to exclude!\nStep 4: C(10,7) = C(10,3) — same answer!\nStep 5: C(10,3) = (10×9×8)/(3×2×1) = 120\nStep 6: Always use the smaller number: C(n,k) = C(n,n-k)",
+    "answer": "120 ways! The symmetry trick: C(n,k) = C(n,n-k) saves huge calculation time.",
+    "difficulty": "medium",
+    "tags": [
+      "combinations",
+      "symmetry",
+      "shortcut",
+      "committee",
+      "trick"
+    ],
+    "id": "combinatorics_20260318201393",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Staircase Problem Has a HIDDEN Pattern! 🪜",
+    "hook": "How many ways to climb 5 stairs taking 1 or 2 steps?",
+    "problem_statement": "You're climbing a staircase with 5 steps. You can take either 1 step or 2 steps at a time. How many different ways can you reach the top?",
+    "solution": "Step 1: Build from bottom up!\nStep 2: 1 stair: 1 way (just '1')\nStep 3: 2 stairs: 2 ways ('1+1' or '2')\nStep 4: 3 stairs: 3 ways (1+1+1, 1+2, 2+1)\nStep 5: 4 stairs: 5 ways (add previous two)\nStep 6: 5 stairs: 8 ways (3+5)\nStep 7: Pattern: Fibonacci sequence! 1,1,2,3,5,8...",
+    "answer": "8 different ways! This secretly generates the Fibonacci sequence.",
+    "difficulty": "medium",
+    "tags": [
+      "fibonacci",
+      "recursion",
+      "dynamic-programming",
+      "pattern",
+      "stairs"
+    ],
+    "id": "combinatorics_20260318201394",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Birthday Paradox That Breaks Your Brain! 🤯",
+    "hook": "How many people do you need in a room before there's a 50% chance two share a birthday?",
+    "problem_statement": "In a room full of strangers, what's the MINIMUM number of people needed so that there's at least a 50% probability that two people share the same birthday? Most people guess way too high!",
+    "solution": "Step 1: Instead of calculating matching birthdays, calculate NO matches (easier!). Step 2: First person: any birthday (365/365). Second person: different day (364/365). Third person: (363/365), etc. Step 3: Multiply probabilities: (365/365) × (364/365) × (363/365)... Step 4: Stop when this product drops below 0.5. Step 5: At 23 people: probability of all different ≈ 0.493. So probability of match ≈ 0.507!",
+    "answer": "Just 23 people! Way less than most people think (usually guess 183+)",
+    "difficulty": "medium",
+    "tags": [
+      "pigeonhole",
+      "probability",
+      "counterintuitive",
+      "birthday-paradox",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201395",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Escape This Grid in 10 Seconds? ⏱️",
+    "hook": "You're trapped in the corner of a 3×3 grid. How many different paths to escape?",
+    "problem_statement": "Starting at the bottom-left corner of a 3×3 grid, you can only move RIGHT or UP. How many different paths can you take to reach the top-right corner?",
+    "solution": "Step 1: You need exactly 2 moves RIGHT and 2 moves UP (total 4 moves). Step 2: This is choosing which 2 of your 4 moves are RIGHT. Step 3: Use combinations: C(4,2) = 4!/(2!×2!). Step 4: Calculate: (4×3)/(2×1) = 6. Visual trick: Each path = unique arrangement of RRUU!",
+    "answer": "6 different paths",
+    "difficulty": "easy",
+    "tags": [
+      "grid-paths",
+      "combinations",
+      "pascal-triangle",
+      "visual",
+      "quick-solve"
+    ],
+    "id": "combinatorics_20260318201396",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Handshake Problem Has a GENIUS Shortcut! 🤝",
+    "hook": "10 people at a party. Everyone shakes hands once. How many total handshakes?",
+    "problem_statement": "At a networking event with 10 people, everyone shakes hands with everyone else exactly once. What's the total number of handshakes? Can you solve it WITHOUT counting each one?",
+    "solution": "Step 1: Each person shakes 9 hands (everyone except themselves). Step 2: 10 × 9 = 90... but WAIT! Step 3: We counted each handshake TWICE (once for each person). Step 4: Divide by 2: 90/2 = 45. Formula: n(n-1)/2 where n=10. Step 5: This is also C(10,2) - choosing 2 people from 10!",
+    "answer": "45 handshakes (triangular number!)",
+    "difficulty": "easy",
+    "tags": [
+      "handshake",
+      "triangular-numbers",
+      "combinations",
+      "shortcut",
+      "party-math"
+    ],
+    "id": "combinatorics_20260318201397",
+    "category": "combinatorics"
+  },
+  {
+    "title": "99% Fail This Sock Drawer Challenge! 🧦",
+    "hook": "In a dark room, how many socks must you grab to guarantee a matching pair?",
+    "problem_statement": "Your drawer has 10 red socks, 10 blue socks, and 10 green socks, all mixed up. It's pitch black and you can't see colors. What's the MINIMUM number of socks you must pull out to GUARANTEE you have a matching pair?",
+    "solution": "Step 1: This is the Pigeonhole Principle! Step 2: Worst case scenario: you grab one sock of each color first. Step 3: That's 3 socks (1 red, 1 blue, 1 green) - all different. Step 4: The 4th sock MUST match one of the first three! Step 5: With 3 colors (pigeonholes) and 4 socks (pigeons), at least 2 must match.",
+    "answer": "4 socks guarantee a matching pair!",
+    "difficulty": "easy",
+    "tags": [
+      "pigeonhole-principle",
+      "worst-case",
+      "logic-puzzle",
+      "guarantee",
+      "viral-challenge"
+    ],
+    "id": "combinatorics_20260318201398",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Password Hack That Actually Works! 🔐",
+    "hook": "A 4-digit PIN has no repeating digits. How many possibilities?",
+    "problem_statement": "You forgot your phone PIN! You know it's 4 different digits (0-9) with no repeats. How many possible PINs could it be? Think fast before it locks permanently!",
+    "solution": "Step 1: First digit: 10 choices (0-9). Step 2: Second digit: 9 choices (can't repeat first). Step 3: Third digit: 8 choices remaining. Step 4: Fourth digit: 7 choices remaining. Step 5: Multiply: 10 × 9 × 8 × 7 = 5,040. This is a permutation P(10,4)!",
+    "answer": "5,040 possible PINs",
+    "difficulty": "medium",
+    "tags": [
+      "permutations",
+      "real-world",
+      "security",
+      "no-repetition",
+      "counting"
+    ],
+    "id": "combinatorics_20260318201399",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Seating Arrangement Will Shock You! 🪑",
+    "hook": "5 friends sit in a circle. How many unique arrangements exist?",
+    "problem_statement": "Five friends want to sit around a circular table. How many ways can they arrange themselves? Hint: Circular arrangements are VERY different from linear ones!",
+    "solution": "Step 1: If it were a straight line: 5! = 120 ways. Step 2: But in a circle, rotations are identical! Step 3: Each unique circular arrangement has 5 rotations that look the same. Step 4: Divide by the number of rotations: 120/5 = 24. Step 5: Formula for circular: (n-1)! where n=5, so 4! = 24.",
+    "answer": "24 unique circular arrangements",
+    "difficulty": "medium",
+    "tags": [
+      "circular-permutations",
+      "rotations",
+      "seating",
+      "trick",
+      "formula"
+    ],
+    "id": "combinatorics_20260318201400",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Secret Santa Problem That Broke Math! 🎅",
+    "hook": "4 people draw names for Secret Santa. What are the odds NOBODY gets themselves?",
+    "problem_statement": "Four friends put their names in a hat for Secret Santa. Each person draws one name randomly. What's the probability that NOBODY draws their own name? This is called a derangement!",
+    "solution": "Step 1: Total ways to distribute: 4! = 24. Step 2: Count derangements (no one gets themselves): Use formula D(4) = 4![1/0! - 1/1! + 1/2! - 1/3! + 1/4!]. Step 3: D(4) = 24[1 - 1 + 0.5 - 0.167 + 0.042] = 24 × 0.375 = 9. Step 4: Probability = 9/24 = 3/8 = 0.375. Step 5: That's 37.5% - surprisingly high!",
+    "answer": "9 out of 24 ways (37.5% chance!)",
+    "difficulty": "hard",
+    "tags": [
+      "derangements",
+      "secret-santa",
+      "probability",
+      "factorial",
+      "surprising"
+    ],
+    "id": "combinatorics_20260318201401",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Only Math Geniuses Can Solve This Pizza Problem! 🍕",
+    "hook": "You make 4 straight cuts across a pizza. What's the MAXIMUM pieces you can get?",
+    "problem_statement": "You have a circular pizza and a knife. Making exactly 4 straight cuts (each cut goes all the way across), what's the MAXIMUM number of pieces you can create? No stacking cuts allowed!",
+    "solution": "Step 1: Each new line should intersect ALL previous lines at DIFFERENT points. Step 2: Line 1: creates 2 pieces (adds 1). Step 3: Line 2: crosses 1 line, adds 2 pieces (total: 4). Step 4: Line 3: crosses 2 lines, adds 3 pieces (total: 7). Step 5: Line 4: crosses 3 lines, adds 4 pieces (total: 11). Formula: 1 + n(n+1)/2 where n=4.",
+    "answer": "11 pieces maximum!",
+    "difficulty": "medium",
+    "tags": [
+      "optimization",
+      "visual",
+      "plane-division",
+      "maxima",
+      "clever"
+    ],
+    "id": "combinatorics_20260318201402",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Coin Flip Pattern Is IMPOSSIBLE... Or Is It? 🪙",
+    "hook": "Flip a coin 5 times. How many ways to get EXACTLY 2 heads?",
+    "problem_statement": "You flip a fair coin 5 times in a row. In how many different sequences will you get EXACTLY 2 heads and 3 tails? Can you visualize all the patterns?",
+    "solution": "Step 1: This is choosing WHICH 2 of the 5 flips are heads. Step 2: Use combinations: C(5,2) = 5!/(2!×3!). Step 3: Calculate: (5×4)/(2×1) = 10. Step 4: Visual: Think of it as placing 2 H's in 5 slots (HHTTT, HTHTT, HTTHT, etc.). Step 5: This connects to Pascal's Triangle row 5, position 2!",
+    "answer": "10 different sequences",
+    "difficulty": "easy",
+    "tags": [
+      "combinations",
+      "binomial",
+      "pascal-triangle",
+      "probability",
+      "patterns"
+    ],
+    "id": "combinatorics_20260318201403",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Committee Selection That Stumps Everyone! 👥",
+    "hook": "Choose 3 people from 7 for a team. Wait... order doesn't matter?!",
+    "problem_statement": "From a group of 7 people, you need to select a committee of 3. Since committee roles are equal (order doesn't matter), how many different committees can you form? Don't confuse this with permutations!",
+    "solution": "Step 1: If order mattered: 7 × 6 × 5 = 210 (permutations). Step 2: But order DOESN'T matter! ABC = BCA = CAB, etc. Step 3: Each group of 3 can be arranged 3! = 6 ways. Step 4: Divide permutations by arrangements: 210/6 = 35. Step 5: Formula: C(7,3) = 7!/(3!×4!) = 35.",
+    "answer": "35 different committees",
+    "difficulty": "easy",
+    "tags": [
+      "combinations",
+      "permutations-vs-combinations",
+      "committee",
+      "order-matters",
+      "fundamental"
+    ],
+    "id": "combinatorics_20260318201404",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Birthday Paradox That Breaks Math!",
+    "hook": "How many people do you need in a room for a 50% chance that two share a birthday? Most guess 183... but the answer will SHOCK you!",
+    "problem_statement": "In a room of people, what's the minimum number needed so that there's at least a 50% probability that two people share the same birthday? (Assume 365 days in a year)",
+    "solution": "Step 1: It's easier to calculate the probability that NO two people share a birthday. Step 2: For n people: P(no match) = (365/365) × (364/365) × (363/365) × ... × ((365-n+1)/365). Step 3: We want P(match) = 1 - P(no match) ≥ 0.5. Step 4: Calculate: n=22 gives P(no match) ≈ 0.507, n=23 gives P(no match) ≈ 0.493. Step 5: So P(match) for 23 people ≈ 50.7%!",
+    "answer": "Just 23 people! (Not 183!)",
+    "difficulty": "medium",
+    "tags": [
+      "pigeonhole",
+      "probability",
+      "counterintuitive",
+      "birthday-paradox",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201405",
+    "category": "combinatorics"
+  },
+  {
+    "title": "99% Fail This Handshake Challenge!",
+    "hook": "At a party with 50 people, everyone shakes hands exactly once. How many total handshakes? Can you beat the timer?",
+    "problem_statement": "In a party of 50 people, each person shakes hands with every other person exactly once. How many total handshakes occur?",
+    "solution": "Step 1: The first person shakes 49 hands. Step 2: The second person shakes 48 NEW hands (already shook with person 1). Step 3: This forms the sum: 49 + 48 + 47 + ... + 1. Step 4: Use the triangular number formula: n(n-1)/2. Step 5: Calculate: 50 × 49 / 2 = 1,225 handshakes!",
+    "answer": "1,225 handshakes",
+    "difficulty": "easy",
+    "tags": [
+      "handshake",
+      "triangular-numbers",
+      "combination",
+      "party-problem",
+      "visual"
+    ],
+    "id": "combinatorics_20260318201406",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Grid Shortcut Will Save You Hours!",
+    "hook": "You need to walk from bottom-left to top-right on a 5×5 grid. Only moving RIGHT or UP allowed. How many different paths exist?",
+    "problem_statement": "On a 5×5 grid, you start at the bottom-left corner and must reach the top-right corner. You can only move RIGHT or UP (never left or down). How many unique paths exist?",
+    "solution": "Step 1: To go from (0,0) to (5,5), you need exactly 5 RIGHT moves and 5 UP moves. Step 2: Total moves = 10. The question becomes: in how many ways can we arrange 5 R's and 5 U's? Step 3: This is a combination problem: C(10,5). Step 4: Calculate: 10!/(5!×5!) = (10×9×8×7×6)/(5×4×3×2×1). Step 5: Result: 252 unique paths!",
+    "answer": "252 different paths",
+    "difficulty": "medium",
+    "tags": [
+      "grid-paths",
+      "pascal-triangle",
+      "combination",
+      "visual",
+      "lattice"
+    ],
+    "id": "combinatorics_20260318201407",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Sock Drawer Mystery That Stumps MIT Students!",
+    "hook": "In a dark room, you have a drawer with 10 red socks and 10 blue socks. How many must you grab to GUARANTEE a matching pair?",
+    "problem_statement": "A drawer contains 10 red socks and 10 blue socks, all mixed up. You're in a pitch-black room. What's the minimum number of socks you must pull out to guarantee you have a matching pair?",
+    "solution": "Step 1: This is a pigeonhole principle problem. Step 2: Worst case scenario: you pull one red and one blue sock first. Step 3: The third sock MUST match one of the first two! Step 4: With only 2 colors (pigeonholes) and 3 socks (pigeons), at least 2 must match. Step 5: Therefore, you need exactly 3 socks.",
+    "answer": "Only 3 socks!",
+    "difficulty": "easy",
+    "tags": [
+      "pigeonhole-principle",
+      "worst-case",
+      "guarantee",
+      "socks-problem",
+      "logic"
+    ],
+    "id": "combinatorics_20260318201408",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Why Your Password Is Easier to Crack Than You Think!",
+    "hook": "You create a 4-digit PIN using digits 0-9. If repetition is NOT allowed, how many possible PINs exist?",
+    "problem_statement": "You're creating a 4-digit PIN code using digits 0-9. Each digit can only be used once (no repetition). How many different PIN codes are possible?",
+    "solution": "Step 1: For the first digit, you have 10 choices (0-9). Step 2: For the second digit, you have 9 remaining choices. Step 3: For the third digit, you have 8 remaining choices. Step 4: For the fourth digit, you have 7 remaining choices. Step 5: Multiply: 10 × 9 × 8 × 7 = 5,040 possible PINs.",
+    "answer": "5,040 possible PINs",
+    "difficulty": "easy",
+    "tags": [
+      "permutation",
+      "password",
+      "security",
+      "no-repetition",
+      "real-world"
+    ],
+    "id": "combinatorics_20260318201409",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Pizza Problem That Went Viral!",
+    "hook": "You make n straight cuts through a circular pizza. What's the MAXIMUM number of pieces you can create?",
+    "problem_statement": "You have a circular pizza and a knife. If you make exactly n straight cuts through the pizza, what is the maximum number of pieces you can create? Find the formula for n cuts.",
+    "solution": "Step 1: 0 cuts = 1 piece. 1 cut = 2 pieces. Step 2: Each new cut can intersect ALL previous cuts at different points. Step 3: The nth cut intersects (n-1) previous cuts, creating n new regions. Step 4: Total pieces = 1 + 1 + 2 + 3 + ... + n = 1 + n(n+1)/2. Step 5: Formula: (n² + n + 2)/2. For n=5: (25+5+2)/2 = 16 pieces!",
+    "answer": "Formula: (n² + n + 2)/2. Example: 5 cuts = 16 pieces",
+    "difficulty": "hard",
+    "tags": [
+      "pizza-theorem",
+      "maximal-regions",
+      "pattern-recognition",
+      "formula",
+      "geometric"
+    ],
+    "id": "combinatorics_20260318201410",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Secret Santa Disaster Nobody Expects!",
+    "hook": "4 people do Secret Santa. What's the probability that NOBODY picks their own name? The answer is weirdly simple!",
+    "problem_statement": "Four people participate in Secret Santa by drawing names from a hat. What is the probability that no person draws their own name? (This is called a derangement)",
+    "solution": "Step 1: Total ways to arrange 4 names = 4! = 24. Step 2: Count derangements (no one gets their own name) using inclusion-exclusion. Step 3: D(4) = 4! × (1/0! - 1/1! + 1/2! - 1/3! + 1/4!). Step 4: D(4) = 24 × (1 - 1 + 0.5 - 0.167 + 0.042) = 24 × 0.375 = 9. Step 5: Probability = 9/24 = 3/8 = 0.375 = 37.5%!",
+    "answer": "37.5% or 3/8 (shockingly close to 1/e ≈ 36.8%!)",
+    "difficulty": "hard",
+    "tags": [
+      "derangement",
+      "secret-santa",
+      "inclusion-exclusion",
+      "probability",
+      "euler"
+    ],
+    "id": "combinatorics_20260318201411",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Escape This Chessboard Trap?",
+    "hook": "A knight starts at bottom-left of a 3×3 chessboard. Can it visit EVERY square exactly once and return home?",
+    "problem_statement": "On a 3×3 chessboard, a knight starts at the bottom-left corner. Is it possible for the knight to visit every square exactly once and return to its starting position? (Knight moves in an L-shape: 2 squares in one direction, 1 square perpendicular)",
+    "solution": "Step 1: Color the chessboard like a checkerboard (alternating black/white). Step 2: Count: there are 5 squares of one color and 4 of the other. Step 3: A knight ALWAYS alternates colors with each move (black→white→black→white...). Step 4: To return to start after 9 moves, you'd need equal numbers of each color visited. Step 5: Since 5≠4, it's IMPOSSIBLE!",
+    "answer": "IMPOSSIBLE! The parity argument proves it.",
+    "difficulty": "medium",
+    "tags": [
+      "knight-tour",
+      "graph-theory",
+      "parity",
+      "chess",
+      "impossible"
+    ],
+    "id": "combinatorics_20260318201412",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Lottery Ticket Hack They Don't Want You to Know!",
+    "hook": "Pick 6 numbers from 1-49. How many tickets would you need to buy to GUARANTEE a win?",
+    "problem_statement": "In a lottery, you must choose 6 numbers from 1 to 49. Order doesn't matter. How many different possible tickets exist? (This is how many you'd need to buy to guarantee a win!)",
+    "solution": "Step 1: This is a combination problem: choosing 6 from 49 without replacement. Step 2: Formula: C(49,6) = 49!/(6!×43!). Step 3: Calculate: (49×48×47×46×45×44)/(6×5×4×3×2×1). Step 4: Numerator: 10,068,347,520. Denominator: 720. Step 5: Result: 13,983,816 possible tickets!",
+    "answer": "13,983,816 different tickets (good luck!)",
+    "difficulty": "medium",
+    "tags": [
+      "lottery",
+      "combination",
+      "real-world",
+      "probability",
+      "large-numbers"
+    ],
+    "id": "combinatorics_20260318201413",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Bracelet Paradox That Breaks Your Brain!",
+    "hook": "You have 5 different colored beads. How many unique bracelets can you make? It's NOT 120!",
+    "problem_statement": "You have 5 beads of different colors to make a bracelet. The bracelet can be rotated and flipped over. How many distinct bracelets can you create? (Two bracelets are the same if one can be rotated or flipped to match the other)",
+    "solution": "Step 1: Without restrictions, 5 beads can be arranged in 5! = 120 ways. Step 2: But bracelets can be rotated 5 ways (divide by 5), giving 120/5 = 24. Step 3: Bracelets can also be flipped over (reflection symmetry), so divide by 2. Step 4: Result: 24/2 = 12 distinct bracelets. Step 5: Formula for n beads: (n-1)!/2.",
+    "answer": "12 unique bracelets",
+    "difficulty": "hard",
+    "tags": [
+      "circular-permutation",
+      "symmetry",
+      "necklace-problem",
+      "burnside-lemma",
+      "rotation"
+    ],
+    "id": "combinatorics_20260318201414",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Birthday Paradox That Breaks Your Brain! 🎂",
+    "hook": "How many people do you need in a room for a 50% chance that two share a birthday?",
+    "problem_statement": "In a room of random people, what's the MINIMUM number needed for there to be a greater than 50% probability that at least two people share the same birthday? (Assume 365 days in a year)",
+    "solution": "Step 1: Use the complement - calculate probability NO one shares a birthday. Step 2: First person: any day (365/365). Second person: different day (364/365). Step 3: Third person: (363/365), and so on. Step 4: Multiply probabilities: (365/365) × (364/365) × (363/365) × ... Step 5: When does this product drop below 0.5? At n=23 people! Step 6: Probability = 1 - 0.493 = 0.507 (50.7%)",
+    "answer": "Only 23 people! Most people guess 183 (half of 365), but the answer is shockingly small due to the number of possible pairs.",
+    "difficulty": "medium",
+    "tags": [
+      "pigeonhole",
+      "probability",
+      "counterintuitive",
+      "birthday-paradox",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201415",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Escape This Grid in 10 Seconds? 🏃",
+    "hook": "You're at the bottom-left corner. How many ways can you reach the top-right WITHOUT backtracking?",
+    "problem_statement": "On a 3×3 grid, you start at the bottom-left corner and want to reach the top-right corner. You can only move RIGHT or UP (no backtracking). How many different paths exist?",
+    "solution": "Step 1: To get there, you need exactly 2 moves RIGHT and 2 moves UP (total 4 moves). Step 2: This is a combinations problem: Choose 2 positions out of 4 for the RIGHT moves. Step 3: Formula: C(4,2) = 4!/(2!×2!) = (4×3)/(2×1) = 6. Step 4: Or use Pascal's Triangle: Start at (0,0), each cell = sum of cell above + cell to left. Step 5: The answer appears at position (2,2) in Pascal's Triangle.",
+    "answer": "6 different paths! Visual: Draw all paths to see them clearly.",
+    "difficulty": "easy",
+    "tags": [
+      "grid-paths",
+      "pascal-triangle",
+      "combinations",
+      "visual",
+      "shortcut"
+    ],
+    "id": "combinatorics_20260318201416",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Handshake Problem Has a SECRET Formula! 🤝",
+    "hook": "20 people at a party each shake hands once with everyone else. How many total handshakes?",
+    "problem_statement": "At a party with 20 people, everyone shakes hands with everyone else exactly once. What is the total number of handshakes?",
+    "solution": "Step 1: This is choosing 2 people from 20: C(20,2). Step 2: Formula: n(n-1)/2 where n=20. Step 3: Calculate: 20×19/2 = 380/2 = 190. Step 4: Why divide by 2? Because handshake between A and B is the same as B and A! Step 5: This is a triangular number - visualize as a triangle with 19 rows.",
+    "answer": "190 handshakes! Pattern: For n people, use n(n-1)/2.",
+    "difficulty": "easy",
+    "tags": [
+      "handshake",
+      "triangular-numbers",
+      "combinations",
+      "party-problem",
+      "formula"
+    ],
+    "id": "combinatorics_20260318201417",
+    "category": "combinatorics"
+  },
+  {
+    "title": "99% Fail This Sock Drawer Challenge! 🧦",
+    "hook": "In a dark room, how many socks must you grab to GUARANTEE a matching pair?",
+    "problem_statement": "You have a drawer with 10 red socks, 10 blue socks, and 10 green socks, all mixed up. The room is completely dark. What's the MINIMUM number of socks you must pull out to GUARANTEE you have a matching pair?",
+    "solution": "Step 1: This is the Pigeonhole Principle! Step 2: Worst case scenario: you pull out one sock of each color first. Step 3: That's 3 socks (1 red, 1 blue, 1 green) - all different colors. Step 4: The 4th sock MUST match one of the first three! Step 5: Therefore, you need exactly 4 socks to guarantee a match.",
+    "answer": "4 socks! The Pigeonhole Principle: with 3 colors (pigeonholes) and 4 socks (pigeons), at least one color must repeat.",
+    "difficulty": "easy",
+    "tags": [
+      "pigeonhole",
+      "guarantee",
+      "worst-case",
+      "socks",
+      "principle"
+    ],
+    "id": "combinatorics_20260318201418",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Secret Code That Has 9 MILLION Combinations! 🔐",
+    "hook": "How many ways can you arrange the letters in PASSWORD if all letters were different?",
+    "problem_statement": "The word 'PASSWORD' has 8 letters with 2 S's repeated. How many unique ways can you arrange all these letters?",
+    "solution": "Step 1: If all letters were different: 8! = 40,320 arrangements. Step 2: But we have 2 identical S's, which creates duplicates. Step 3: Divide by 2! to account for the indistinguishable S's. Step 4: Formula: 8!/2! = 40,320/2 = 20,160. Step 5: This is permutations with repetition: n!/r! where r is the repeated count.",
+    "answer": "20,160 unique arrangements! Repeated letters reduce total permutations.",
+    "difficulty": "medium",
+    "tags": [
+      "permutations",
+      "repetition",
+      "factorial",
+      "anagrams",
+      "formula"
+    ],
+    "id": "combinatorics_20260318201419",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Pizza Cutting Trick Is GENIUS! 🍕",
+    "hook": "What's the MAXIMUM number of pieces you can create with just 4 straight cuts?",
+    "problem_statement": "You have a circular pizza. Using exactly 4 straight cuts (lines that go all the way across), what is the MAXIMUM number of pieces you can create?",
+    "solution": "Step 1: Pattern discovery - 0 cuts: 1 piece, 1 cut: 2 pieces, 2 cuts: 4 pieces, 3 cuts: 7 pieces. Step 2: Each new cut must intersect ALL previous cuts at DIFFERENT points. Step 3: The nth cut adds (n+1) new pieces. Step 4: Formula: 1 + 1 + 2 + 3 + 4 = 11 pieces. Step 5: General formula: (n² + n + 2)/2 where n = number of cuts. Step 6: For n=4: (16 + 4 + 2)/2 = 11.",
+    "answer": "11 pieces! The key is making each cut intersect all previous cuts at unique points.",
+    "difficulty": "hard",
+    "tags": [
+      "visual",
+      "pattern",
+      "maxima",
+      "pizza",
+      "lines"
+    ],
+    "id": "combinatorics_20260318201420",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Crack This Tournament Puzzle? 🏆",
+    "hook": "128 players, single elimination. How many total games to find the champion?",
+    "problem_statement": "A single-elimination tennis tournament has 128 players. Each match eliminates exactly one player. How many total matches are needed to determine the champion?",
+    "solution": "Step 1: Traditional thinking: Round 1: 64 matches (128→64), Round 2: 32 matches (64→32), etc. Step 2: But there's a GENIUS shortcut! Step 3: To find 1 winner, you need to eliminate 127 players. Step 4: Each match eliminates exactly 1 player. Step 5: Therefore: 127 matches needed!",
+    "answer": "127 matches! The trick: count eliminations, not rounds. Works for ANY starting number!",
+    "difficulty": "medium",
+    "tags": [
+      "elimination",
+      "tournament",
+      "aha-moment",
+      "shortcut",
+      "clever"
+    ],
+    "id": "combinatorics_20260318201421",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Secret Santa Problem Will Shock You! 🎅",
+    "hook": "5 people draw names for Secret Santa. What's the probability NO ONE gets themselves?",
+    "problem_statement": "Five people each put their name in a hat, then randomly draw one name for Secret Santa. What's the probability that NO ONE draws their own name? (This is called a derangement)",
+    "solution": "Step 1: Total possible ways to draw: 5! = 120. Step 2: Derangements formula: D(n) = n! × (1/0! - 1/1! + 1/2! - 1/3! + 1/4! - 1/5!). Step 3: D(5) = 120 × (1 - 1 + 1/2 - 1/6 + 1/24 - 1/120). Step 4: = 120 × (0.3666...) = 44. Step 5: Probability = 44/120 = 11/30 ≈ 0.3679 or about 37%.",
+    "answer": "44 valid arrangements, probability ≈ 37%! Fun fact: for large n, this approaches 1/e ≈ 36.8%!",
+    "difficulty": "hard",
+    "tags": [
+      "derangements",
+      "probability",
+      "secret-santa",
+      "factorial",
+      "e-constant"
+    ],
+    "id": "combinatorics_20260318201422",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Poker Hand Trick Nobody Knows! 🃏",
+    "hook": "How many possible 5-card poker hands exist? The answer will surprise you!",
+    "problem_statement": "From a standard 52-card deck, how many different 5-card hands can be dealt? (Order doesn't matter)",
+    "solution": "Step 1: This is combinations: C(52,5) = 52!/(5!×47!). Step 2: Simplify: (52×51×50×49×48)/(5×4×3×2×1). Step 3: Calculate numerator: 311,875,200. Step 4: Calculate denominator: 120. Step 5: Divide: 311,875,200/120 = 2,598,960.",
+    "answer": "2,598,960 different hands! That's why getting a royal flush (1 in 649,740) is so rare!",
+    "difficulty": "medium",
+    "tags": [
+      "combinations",
+      "poker",
+      "cards",
+      "probability",
+      "large-numbers"
+    ],
+    "id": "combinatorics_20260318201423",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Staircase Problem Has a Hidden Pattern! 🪜",
+    "hook": "You can climb 1 or 2 steps at a time. How many ways to climb 10 steps?",
+    "problem_statement": "You're at the bottom of a staircase with 10 steps. You can climb either 1 step or 2 steps at a time. How many different ways can you reach the top?",
+    "solution": "Step 1: This follows the Fibonacci sequence! Step 2: For n=1: 1 way (1). For n=2: 2 ways (1+1, or 2). Step 3: For n=3: 3 ways (you can arrive from step 1 or step 2). Step 4: Pattern: F(n) = F(n-1) + F(n-2). Step 5: Build sequence: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. Step 6: The 10th Fibonacci number is 89!",
+    "answer": "89 different ways! This problem secretly generates Fibonacci numbers. Mind = blown! 🤯",
+    "difficulty": "medium",
+    "tags": [
+      "fibonacci",
+      "recursion",
+      "stairs",
+      "pattern",
+      "dynamic-programming"
+    ],
+    "id": "combinatorics_20260318201424",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Why 23 People = 50% Chance of Shared Birthday?! 🤯",
+    "hook": "In a room of just 23 people, there's a 50% chance two share a birthday. Sounds impossible, right?",
+    "problem_statement": "How many people do you need in a room for there to be a greater than 50% probability that at least two people share the same birthday? (Ignore leap years)",
+    "solution": "Step 1: It's easier to calculate the probability that NO two people share a birthday. Step 2: With 23 people, probability of all different birthdays = (365/365) × (364/365) × (363/365) × ... × (343/365) ≈ 0.493. Step 3: Probability of at least one match = 1 - 0.493 = 0.507 or 50.7%! Step 4: This works because we're comparing PAIRS of people, not each person to a specific date. With 23 people, there are 253 possible pairs!",
+    "answer": "Only 23 people needed for >50% chance! The counterintuitive result comes from the explosive growth of possible pairs.",
+    "difficulty": "medium",
+    "tags": [
+      "birthday-paradox",
+      "probability",
+      "pigeonhole",
+      "counterintuitive",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201425",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Grid Path Trick Saves You 10 Minutes! 🔥",
+    "hook": "Can you find how many ways to get from corner to corner WITHOUT counting each path?",
+    "problem_statement": "You're on a 3×3 grid at the bottom-left corner. You can only move RIGHT or UP. How many different paths reach the top-right corner?",
+    "solution": "Step 1: To reach the opposite corner, you need exactly 3 moves RIGHT and 3 moves UP (6 total moves). Step 2: The question becomes: In how many ways can you arrange 3 R's and 3 U's? Step 3: This is a combination problem: C(6,3) = 6!/(3!×3!) = 720/(6×6) = 20. Step 4: Visual trick: Use Pascal's Triangle! The answer is always at row 6, position 3.",
+    "answer": "20 different paths! The trick: it's just choosing which 3 of your 6 moves go right.",
+    "difficulty": "easy",
+    "tags": [
+      "grid-paths",
+      "pascal-triangle",
+      "combinations",
+      "visual",
+      "shortcut"
+    ],
+    "id": "combinatorics_20260318201426",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Handshake Paradox That Breaks Your Brain! 🤝",
+    "hook": "50 people at a party. Everyone shakes hands once. How many handshakes? You have 10 seconds!",
+    "problem_statement": "At a party with 50 people, each person shakes hands with every other person exactly once. What is the total number of handshakes?",
+    "solution": "Step 1: Wrong approach: 50 × 49 = 2,450 (this counts each handshake TWICE!). Step 2: Correct formula: C(50,2) = 50 × 49 / 2 = 1,225. Step 3: Quick trick: n people → n(n-1)/2 handshakes. Step 4: Why? Each handshake involves 2 people, so we divide by 2. This is the same as triangular numbers!",
+    "answer": "1,225 handshakes! The pattern: 3 people→3, 4 people→6, 5 people→10, 50 people→1,225",
+    "difficulty": "easy",
+    "tags": [
+      "handshake",
+      "triangular-numbers",
+      "combinations",
+      "party-problem",
+      "formula"
+    ],
+    "id": "combinatorics_20260318201427",
+    "category": "combinatorics"
+  },
+  {
+    "title": "99% Fail This Sock Drawer Challenge! 🧦",
+    "hook": "You have 10 black socks and 10 white socks mixed in a dark drawer. How many must you grab to GUARANTEE a matching pair?",
+    "problem_statement": "A drawer contains 10 black socks and 10 white socks, all mixed up. You're in complete darkness. What's the minimum number of socks you must pull out to guarantee you have a matching pair?",
+    "solution": "Step 1: Many people think it's related to probability, but this is about GUARANTEE! Step 2: Worst case scenario: you grab 1 black sock, then 1 white sock. Step 3: The 3rd sock MUST match one of the first two! Step 4: This is the Pigeonhole Principle: with 2 colors (pigeonholes) and 3 socks (pigeons), at least one color must have 2+ socks.",
+    "answer": "Only 3 socks! The pigeonhole principle guarantees a match on the third draw, no matter what.",
+    "difficulty": "easy",
+    "tags": [
+      "pigeonhole-principle",
+      "guarantee",
+      "worst-case",
+      "logic",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201428",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Secret Number Pattern in Parentheses! 🔢",
+    "hook": "How many ways can you arrange 3 pairs of parentheses correctly? The answer reveals a hidden sequence...",
+    "problem_statement": "Find all valid arrangements of 3 pairs of parentheses. For example: ()()() and (()()) are valid, but )(() is not.",
+    "solution": "Step 1: This is the Catalan number C₃! Formula: Cₙ = (2n)! / ((n+1)! × n!). Step 2: For n=3: C₃ = 6! / (4! × 3!) = 720 / (24 × 6) = 5. Step 3: The 5 valid arrangements are: ()()(), ()(()), (())(), (()()), ((())). Step 4: Catalan numbers appear everywhere: binary trees, mountain ranges, polygon triangulations!",
+    "answer": "5 valid arrangements! This is Catalan number C₃. The sequence: 1, 1, 2, 5, 14, 42...",
+    "difficulty": "hard",
+    "tags": [
+      "catalan-numbers",
+      "parentheses",
+      "pattern",
+      "recursion",
+      "advanced"
+    ],
+    "id": "combinatorics_20260318201429",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Escape This Letter Trap? 📧",
+    "hook": "4 letters, 4 envelopes. What are the chances EVERY letter goes in the WRONG envelope?",
+    "problem_statement": "You have 4 letters and 4 addressed envelopes. If you randomly put one letter in each envelope, what's the probability that NO letter ends up in its correct envelope?",
+    "solution": "Step 1: Total ways to arrange 4 letters = 4! = 24. Step 2: This is a derangement problem (permutations with no fixed points). Step 3: Formula for derangements: D₄ = 4! × (1/0! - 1/1! + 1/2! - 1/3! + 1/4!) = 24 × (1 - 1 + 0.5 - 0.167 + 0.042) = 9. Step 4: Probability = 9/24 = 3/8 = 0.375 or 37.5%.",
+    "answer": "9 out of 24 ways = 37.5% chance! Amazingly, for ANY large n, this probability approaches 1/e ≈ 36.8%!",
+    "difficulty": "hard",
+    "tags": [
+      "derangements",
+      "probability",
+      "permutations",
+      "factorial",
+      "euler"
+    ],
+    "id": "combinatorics_20260318201430",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Pizza Slice Trick That Shocks Everyone! 🍕",
+    "hook": "Make 4 straight cuts through a pizza. What's the MAXIMUM number of slices you can create?",
+    "problem_statement": "You have a circular pizza and can make exactly 4 straight cuts (each cut goes all the way across). What is the maximum number of pieces you can create?",
+    "solution": "Step 1: Each new cut should intersect ALL previous cuts, but no three cuts should meet at one point. Step 2: 0 cuts = 1 piece. 1 cut = 2 pieces (+1). 2 cuts = 4 pieces (+2). 3 cuts = 7 pieces (+3). 4 cuts = 11 pieces (+4). Step 3: Pattern: each new cut adds one more piece than the previous cut added. Step 4: Formula: Max pieces = 1 + n(n+1)/2, where n = number of cuts. For n=4: 1 + 10 = 11.",
+    "answer": "11 pieces maximum! The formula is 1 + n(n+1)/2. With 5 cuts, you'd get 16 pieces!",
+    "difficulty": "medium",
+    "tags": [
+      "visual",
+      "pattern",
+      "optimization",
+      "geometry",
+      "maxima"
+    ],
+    "id": "combinatorics_20260318201431",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Seating Arrangement Will Melt Your Brain! 💺",
+    "hook": "5 people, 1 round table. How many DIFFERENT seating arrangements exist? The answer surprises everyone!",
+    "problem_statement": "5 people sit around a circular table. How many distinct seating arrangements are there? (Rotations of the same arrangement are considered identical)",
+    "solution": "Step 1: If this were a line, there would be 5! = 120 arrangements. Step 2: But at a round table, rotations are identical. ABCDE is the same as BCDEA, CDEAB, etc. Step 3: Each unique arrangement has 5 rotations, so we divide: 120 ÷ 5 = 24. Step 4: Formula for circular permutations: (n-1)! For 5 people: (5-1)! = 4! = 24.",
+    "answer": "24 distinct arrangements! Circular permutations formula: (n-1)! This accounts for rotational symmetry.",
+    "difficulty": "medium",
+    "tags": [
+      "circular-permutations",
+      "symmetry",
+      "rotations",
+      "factorial",
+      "seating"
+    ],
+    "id": "combinatorics_20260318201432",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Password Crack Nobody Expects! 🔐",
+    "hook": "A 4-digit PIN uses digits 1,2,3,4 with NO REPEATS. How many tries to guarantee you crack it?",
+    "problem_statement": "A password is a 4-digit code using the digits 1, 2, 3, and 4, each exactly once (like 1234 or 4321). What's the maximum number of attempts needed to guarantee cracking it?",
+    "solution": "Step 1: This is a permutation problem: how many ways to arrange 4 distinct digits? Step 2: First position: 4 choices. Second: 3 choices. Third: 2 choices. Fourth: 1 choice. Step 3: Total permutations = 4 × 3 × 2 × 1 = 4! = 24. Step 4: In the worst case, the correct code is your LAST attempt, so you need 24 tries to guarantee success.",
+    "answer": "24 attempts maximum! This is 4! (4 factorial). With 5 digits, it jumps to 120 attempts!",
+    "difficulty": "easy",
+    "tags": [
+      "permutations",
+      "factorial",
+      "password",
+      "security",
+      "worst-case"
+    ],
+    "id": "combinatorics_20260318201433",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Committee Selection Trap 99% Get Wrong! 👥",
+    "hook": "12 people, pick 5 for a committee. Is it 12×11×10×9×8? WRONG! Here's why...",
+    "problem_statement": "From a group of 12 people, you need to select 5 people for a committee where order doesn't matter. How many different committees can you form?",
+    "solution": "Step 1: Many people calculate 12×11×10×9×8 = 95,040 - but this counts ORDER! Step 2: Since order doesn't matter (picking Alice then Bob = picking Bob then Alice), we must divide by the number of ways to arrange 5 people. Step 3: That's 5! = 120 arrangements. So: 95,040 ÷ 120 = 792. Step 4: Formula: C(12,5) = 12!/(5!×7!) = 792. This is combinations, not permutations!",
+    "answer": "792 different committees! Key insight: Combinations (order doesn't matter) vs Permutations (order matters).",
+    "difficulty": "medium",
+    "tags": [
+      "combinations",
+      "committee",
+      "permutations-vs-combinations",
+      "binomial",
+      "common-mistake"
+    ],
+    "id": "combinatorics_20260318201434",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Birthday Paradox: Only 23 People Needed?!",
+    "hook": "How many people do you need in a room for a 50% chance that two share a birthday?",
+    "problem_statement": "In a room of randomly selected people, what's the minimum number needed so that there's MORE than a 50% probability that at least two people share the same birthday? (Ignore leap years)",
+    "solution": "Step 1: Calculate the probability that NO two people share a birthday. Step 2: For n people: P(no match) = (365/365) × (364/365) × (363/365) × ... × ((365-n+1)/365). Step 3: We want P(at least one match) = 1 - P(no match) > 0.5. Step 4: Testing values: n=22 gives 49.3%, n=23 gives 50.7%. Step 5: The counterintuitive answer is just 23 people!",
+    "answer": "Only 23 people are needed for a 50%+ chance of a shared birthday!",
+    "difficulty": "medium",
+    "tags": [
+      "pigeonhole",
+      "probability",
+      "counterintuitive",
+      "birthday-paradox",
+      "viral"
+    ],
+    "id": "combinatorics_20260318201435",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Escape This Grid in 10 Seconds?",
+    "hook": "How many different shortest paths exist from corner to corner?",
+    "problem_statement": "You're at the bottom-left corner of a 3×3 grid. You can only move RIGHT or UP. How many different shortest paths can take you to the top-right corner?",
+    "solution": "Step 1: Any shortest path requires exactly 3 moves RIGHT and 3 moves UP (6 total moves). Step 2: The problem becomes: 'In how many ways can we arrange 3 R's and 3 U's?' Step 3: This is a combination problem: C(6,3) = 6!/(3!×3!). Step 4: Calculate: 6!/(3!×3!) = 720/(6×6) = 720/36 = 20. Step 5: Visualize with Pascal's Triangle - it's the path counting magic!",
+    "answer": "There are exactly 20 different shortest paths!",
+    "difficulty": "easy",
+    "tags": [
+      "grid-paths",
+      "pascal-triangle",
+      "combinations",
+      "visual",
+      "challenge"
+    ],
+    "id": "combinatorics_20260318201436",
+    "category": "combinatorics"
+  },
+  {
+    "title": "99% Fail This Handshake Challenge!",
+    "hook": "If everyone shakes hands once, can you find the total without counting each one?",
+    "problem_statement": "At a party with 50 people, everyone shakes hands with everyone else exactly once. How many total handshakes occur? Solve in 10 seconds!",
+    "solution": "Step 1: Each person shakes hands with 49 others, giving 50×49. Step 2: BUT WAIT! We've counted each handshake twice (once for each person). Step 3: Divide by 2: (50×49)/2. Step 4: This is the triangular number formula: n(n-1)/2. Step 5: Calculate: 2450/2 = 1225 handshakes. The trick? Always divide by 2!",
+    "answer": "1,225 handshakes happen at the party!",
+    "difficulty": "easy",
+    "tags": [
+      "handshake",
+      "triangular-numbers",
+      "trick",
+      "formula",
+      "party-problem"
+    ],
+    "id": "combinatorics_20260318201437",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Sock Drawer Mystery - Mind = Blown!",
+    "hook": "How many socks must you grab in the dark to guarantee a matching pair?",
+    "problem_statement": "You have a drawer with 10 red socks, 10 blue socks, and 10 green socks, all mixed up. It's pitch dark. What's the minimum number of socks you must pull out to GUARANTEE you have a matching pair?",
+    "solution": "Step 1: This is the Pigeonhole Principle in action! Step 2: Worst case scenario: you pull out one sock of each color first. Step 3: That's 3 socks (1 red, 1 blue, 1 green) - all different. Step 4: The 4th sock MUST match one of the first three! Step 5: Answer: Only 4 socks needed to guarantee a pair!",
+    "answer": "You need to pull out just 4 socks to guarantee a matching pair!",
+    "difficulty": "easy",
+    "tags": [
+      "pigeonhole",
+      "worst-case",
+      "guarantee",
+      "socks",
+      "aha-moment"
+    ],
+    "id": "combinatorics_20260318201438",
+    "category": "combinatorics"
+  },
+  {
+    "title": "This Seating Arrangement Will Shock You!",
+    "hook": "What if NO ONE sits in their assigned seat?",
+    "problem_statement": "5 people have assigned seats numbered 1-5. In how many ways can they all sit down so that NO person sits in their correct seat? (This is called a derangement)",
+    "solution": "Step 1: Use the derangement formula: D(n) = n! × (1 - 1/1! + 1/2! - 1/3! + 1/4! - ... + (-1)^n/n!). Step 2: For n=5: D(5) = 5! × (1 - 1 + 1/2 - 1/6 + 1/24 - 1/120). Step 3: Calculate inside: 1 - 1 + 0.5 - 0.1667 + 0.0417 - 0.0083 = 0.3667. Step 4: Multiply: 120 × 0.3667 = 44. Step 5: Out of 120 total arrangements, 44 are complete derangements!",
+    "answer": "There are exactly 44 ways for everyone to sit in the wrong seat!",
+    "difficulty": "hard",
+    "tags": [
+      "derangement",
+      "permutations",
+      "formula",
+      "seating",
+      "advanced"
+    ],
+    "id": "combinatorics_20260318201439",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Password Hack: Permutation vs Combination!",
+    "hook": "Does order matter? This mistake costs people their security!",
+    "problem_statement": "A 4-digit PIN uses digits 1, 2, 3, and 4 (each exactly once). How many possible PINs exist? Now, if it were a combination lock where order doesn't matter, how many?",
+    "solution": "Step 1: For a PIN (order matters): This is a permutation of 4 items = 4! = 24. Step 2: For a combination lock (order doesn't matter): This is just 1 way (the set {1,2,3,4}). Step 3: The difference is HUGE! Permutations: 4×3×2×1 = 24. Step 4: Combinations: C(4,4) = 1. Step 5: This is why they're called 'combination locks' but are actually 'permutation locks'!",
+    "answer": "24 possible PINs vs. only 1 combination - order matters!",
+    "difficulty": "medium",
+    "tags": [
+      "permutation",
+      "combination",
+      "password",
+      "security",
+      "comparison"
+    ],
+    "id": "combinatorics_20260318201440",
+    "category": "combinatorics"
+  },
+  {
+    "title": "Can You Cross All 7 Bridges Just Once?",
+    "hook": "Euler proved it's impossible - but can you see why in 10 seconds?",
+    "problem_statement": "The city of Königsberg has 7 bridges connecting 4 land areas. Is it possible to walk through the city crossing each bridge exactly once? Why or why not?",
+    "solution": "Step 1: Draw this as a graph - land areas are vertices, bridges are edges. Step 2: For a path crossing each edge once (Eulerian path), you need at most 2 vertices with odd degree. Step 3: Count edges at each vertex: all 4 vertices have odd degree (3, 3, 3, 5). Step 4: Since more than 2 vertices have odd degree, it's IMPOSSIBLE! Step 5: This was the birth of graph theory in 1736 - Euler's genius!",
+    "answer": "Impossible! All 4 areas have odd numbers of bridges - you'd need at most 2.",
+    "difficulty": "medium",
+    "tags": [
+      "graph-theory",
+      "euler",
+      "bridges",
+      "impossible",
+      "historical"
+    ],
+    "id": "combinatorics_20260318201441",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Ballot Problem: This Pattern Is Insane!",
+    "hook": "These are Catalan numbers - they're EVERYWHERE in math!",
+    "problem_statement": "In how many ways can you arrange 3 pairs of parentheses that are properly matched? Example: ()()(), (()()), ((())), ()(()), (())() are all valid.",
+    "solution": "Step 1: This is the Catalan number C(3) = C(2n,n)/(n+1). Step 2: For n=3: C(6,3)/(3+1) = 20/4 = 5. Step 3: List them: ()()(), (()()), ((())), ()(()), (())(). Step 4: The pattern: C(n) = (2n)!/(n!(n+1)!). Step 5: Catalan numbers appear in binary trees, paths, polygon divisions, and more!",
+    "answer": "Exactly 5 valid arrangements - this is the 3rd Catalan number!",
+    "difficulty": "hard",
+    "tags": [
+      "catalan",
+      "parentheses",
+      "pattern",
+      "sequence",
+      "advanced"
+    ],
+    "id": "combinatorics_20260318201442",
+    "category": "combinatorics"
+  },
+  {
+    "title": "The Pizza Party Paradox: Inclusion-Exclusion Magic!",
+    "hook": "How many people like at least ONE topping?",
+    "problem_statement": "At a party of 100 people: 60 like pepperoni, 50 like mushrooms, 40 like both. How many people like AT LEAST ONE of these toppings? Can you solve it without drawing a Venn diagram?",
+    "solution": "Step 1: Use the Inclusion-Exclusion Principle! Step 2: Start by adding: 60 (pepperoni) + 50 (mushrooms) = 110. Step 3: But wait - we counted the 40 who like BOTH twice! Step 4: Subtract the overlap: 110 - 40 = 70. Step 5: Formula: |A ∪ B| = |A| + |B| - |A ∩ B|. So 70 people like at least one topping!",
+    "answer": "70 people like at least one topping (60 + 50 - 40 = 70)!",
+    "difficulty": "easy",
+    "tags": [
+      "inclusion-exclusion",
+      "venn-diagram",
+      "sets",
+      "pizza",
+      "formula"
+    ],
+    "id": "combinatorics_20260318201443",
+    "category": "combinatorics"
+  }
+]

@@ -1,0 +1,230 @@
+"""
+YouTube Metadata Generator using Claude AI
+Generates optimized titles, descriptions, and hashtags for YouTube Shorts
+"""
+import json
+import boto3
+from typing import Dict, Optional
+from pathlib import Path
+import sys
+sys.path.append(str(Path(__file__).parent.parent))
+
+from config import settings
+
+
+class YouTubeMetadataGenerator:
+    """Generate YouTube-optimized metadata using Claude AI"""
+    
+    def __init__(self):
+        """Initialize Claude Bedrock client"""
+        self.bedrock = boto3.client(
+            service_name='bedrock-runtime',
+            region_name='us-east-1'
+        )
+        self.model_id = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    
+    def generate_metadata(self, problem: Dict) -> Dict[str, str]:
+        """
+        Generate YouTube-optimized metadata for a video
+        
+        Args:
+            problem: Problem dictionary with title, category, hook, etc.
+            
+        Returns:
+            Dictionary with 'title', 'description', and 'hashtags'
+        """
+        category = problem.get('category', 'education')
+        problem_title = problem.get('title', '')
+        hook = problem.get('hook', '')
+        problem_statement = problem.get('problem_statement', '')
+        answer = problem.get('answer', '')
+        
+        # Category-specific context
+        category_context = {
+            'geometry': 'math/geometry',
+            'algebra': 'math/algebra',
+            'probability': 'math/probability',
+            'number_theory': 'math/number theory',
+            'combinatorics': 'math/combinatorics',
+            'logic_puzzles': 'logic/puzzles',
+            'dsa': 'computer science/algorithms',
+            'chemistry': 'science/chemistry',
+            'physics': 'science/physics'
+        }
+        
+        category_type = category_context.get(category, 'education')
+        
+        prompt = f"""Generate YouTube Shorts metadata for an educational video.
+
+**Content Details:**
+- Topic: {problem_title}
+- Category: {category_type}
+- Hook: {hook}
+- Problem: {problem_statement[:200]}
+- Answer: {answer[:100]}
+
+**Requirements:**
+1. **Title** (40-60 characters):
+   - Catchy and click-worthy for YouTube Shorts
+   - Include emotional hook or curiosity gap
+   - Use numbers or questions when possible
+   - Examples: "This Math Trick Will Blow Your Mind!", "Can You Solve This in 10 Seconds?", "99% Get This Wrong!"
+   
+2. **Description** (150-200 words):
+   - Start with an engaging hook
+   - Briefly explain the problem
+   - Tease the solution
+   - Call-to-action (like, subscribe, comment)
+   - Include problem details at the end
+   - Professional and engaging tone
+   
+3. **Hashtags** (10-15 tags):
+   - Mix of broad and specific tags
+   - Include: #Shorts, #{category}, #Education
+   - Trending educational hashtags
+   - Platform: YouTube Shorts
+
+**Output Format (JSON):**
+{{
+  "title": "Your catchy title here",
+  "description": "Your engaging description here...",
+  "hashtags": "#Shorts #Math #Education #Problem #Challenge #Learning #STEM #Brain #Think #Puzzle #Quiz #Test #Science #Knowledge #Fun"
+}}
+
+Generate the metadata now:"""
+
+        try:
+            # Call Claude API
+            response = self.bedrock.invoke_model(
+                modelId=self.model_id,
+                body=json.dumps({
+                    "anthropic_version": "bedrock-2023-05-31",
+                    "max_tokens": 1000,
+                    "temperature": 0.7,
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": prompt
+                        }
+                    ]
+                })
+            )
+            
+            # Parse response
+            response_body = json.loads(response['body'].read())
+            generated_text = response_body['content'][0]['text']
+            
+            # Extract JSON from response
+            metadata = self._extract_json(generated_text)
+            
+            if metadata:
+                return {
+                    'title': metadata.get('title', problem_title)[:100],  # YouTube limit
+                    'description': metadata.get('description', hook),
+                    'hashtags': metadata.get('hashtags', f'#Shorts #{category.title()} #Education')
+                }
+            else:
+                # Fallback to basic metadata
+                return self._generate_fallback_metadata(problem)
+                
+        except Exception as e:
+            print(f"[WARNING] AI metadata generation failed: {e}")
+            return self._generate_fallback_metadata(problem)
+    
+    def _extract_json(self, text: str) -> Optional[Dict]:
+        """Extract JSON from AI response"""
+        try:
+            # Try to find JSON block
+            start = text.find('{')
+            end = text.rfind('}') + 1
+            
+            if start >= 0 and end > start:
+                json_str = text[start:end]
+                return json.loads(json_str)
+            
+            return None
+        except:
+            return None
+    
+    def _generate_fallback_metadata(self, problem: Dict) -> Dict[str, str]:
+        """Generate basic metadata as fallback"""
+        category = problem.get('category', 'education')
+        title = problem.get('title', 'Educational Challenge')
+        hook = problem.get('hook', '')
+        
+        # Create catchy title
+        catchy_title = f"{title} - Can You Solve It?"
+        
+        # Create basic description (without emojis to avoid encoding issues)
+        description = f"""{hook}
+
+{problem.get('problem_statement', 'An interesting challenge to test your knowledge!')}
+
+Think you know the answer? Drop it in the comments!
+
+Subscribe for more educational shorts
+Like if you learned something new
+Share with friends who love learning
+
+#Shorts #{category.title()} #Education #Learning #Challenge
+
+Difficulty: {problem.get('difficulty', 'medium').title()}"""
+
+        hashtags = f"#Shorts #{category.title()} #Education #Learning #Challenge #STEM #Brain #Quiz #Viral #Trending #FYP #ForYou #Educational"
+        
+        return {
+            'title': catchy_title[:100],
+            'description': description[:5000],
+            'hashtags': hashtags
+        }
+    
+    def batch_generate(self, problems: list[Dict]) -> list[Dict]:
+        """Generate metadata for multiple problems"""
+        results = []
+        
+        for i, problem in enumerate(problems, 1):
+            print(f"[{i}/{len(problems)}] Generating metadata for {problem.get('id', 'unknown')}...")
+            
+            metadata = self.generate_metadata(problem)
+            
+            # Combine problem with metadata
+            result = {**problem, **metadata}
+            results.append(result)
+        
+        return results
+
+
+# CLI tool for testing
+if __name__ == "__main__":
+    import json
+    
+    generator = YouTubeMetadataGenerator()
+    
+    # Load a sample problem
+    with open('data/problems.json', 'r', encoding='utf-8') as f:
+        problems = json.load(f)
+    
+    # Test with first problem
+    test_problem = problems[0]
+    
+    print("="*70)
+    print("TESTING YOUTUBE METADATA GENERATOR")
+    print("="*70)
+    print(f"\nOriginal Title: {test_problem['title']}")
+    print(f"Category: {test_problem['category']}")
+    
+    print("\nGenerating AI-optimized metadata...")
+    metadata = generator.generate_metadata(test_problem)
+    
+    print("\n" + "="*70)
+    print("GENERATED METADATA")
+    print("="*70)
+    
+    # Save to file to avoid encoding issues
+    with open('test_metadata.json', 'w', encoding='utf-8') as f:
+        json.dump(metadata, f, indent=2, ensure_ascii=False)
+    
+    print("\nMetadata saved to: test_metadata.json")
+    print(f"Title length: {len(metadata['title'])} characters")
+    print(f"Description length: {len(metadata['description'])} characters")
+    print("="*70)

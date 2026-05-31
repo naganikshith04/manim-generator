@@ -63,7 +63,10 @@ class NarrationGenerator:
             'probability': f"Think you understand probability? {title}. The answer might surprise you!",
             'number_theory': f"Here's an intriguing number theory problem. {title}. Let's explore!",
             'combinatorics': f"Can you count the possibilities? {title}. Let's see!",
-            'logic_puzzles': f"Test your logic with this puzzle. {title}. Think carefully!"
+            'logic_puzzles': f"Test your logic with this puzzle. {title}. Think carefully!",
+            'dsa': f"Ever wondered how this works? {title}. Let's dive into the details!",
+            'chemistry': f"Here's a fascinating chemistry concept. {title}. Let's explore!",
+            'physics': f"Ready for some physics? {title}. The answer might surprise you!"
         }
         
         return hooks.get(category, f"{title}. An interesting mathematical challenge!")
@@ -131,7 +134,10 @@ class NarrationGenerator:
             'probability': "First, we identify all possible outcomes. Then we count the favorable outcomes. By dividing favorable by total outcomes, we get the probability.",
             'number_theory': "We analyze the properties of the numbers involved. Using number theory principles and divisibility rules, we can identify the pattern and find the solution.",
             'combinatorics': "We identify what we're counting and the constraints. Using combinatorial formulas and systematic counting, we determine the total number of possibilities.",
-            'logic_puzzles': "We examine the clues carefully and eliminate impossible options. Through logical deduction and systematic reasoning, we narrow down to the correct answer."
+            'logic_puzzles': "We examine the clues carefully and eliminate impossible options. Through logical deduction and systematic reasoning, we narrow down to the correct answer.",
+            'dsa': "We break down the system architecture and data flow. By visualizing each layer and component interaction, we understand how the process works from start to finish.",
+            'chemistry': "We examine the molecular structure and chemical reactions. By analyzing the bonds and electron interactions, we understand the underlying chemistry.",
+            'physics': "We identify the forces and physical principles at play. By applying physics laws and equations, we can calculate and understand the phenomenon."
         }
         
         return solutions.get(category, "By applying mathematical principles and working through the problem systematically, we can find the solution. Each step builds on the previous one, leading us to the final answer.")

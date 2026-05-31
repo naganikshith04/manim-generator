@@ -232,7 +232,82 @@ WARNING: Total video duration = total audio duration (shown above)
         else:
             timing_section = "\n\nSTRICT TIMING STRUCTURE (Total 45-60 seconds):"
         
-        prompt = f"""Generate a complete, working Manim Community script for this YouTube Short math problem.
+        # Detect category type for specialized instructions
+        category = problem.get('category', '').lower()
+        is_dsa = category in ['dsa', 'data structures', 'algorithms']
+        is_chemistry = category == 'chemistry'
+        is_physics = category == 'physics'
+        
+        category_specific = ""
+        if is_dsa:
+            category_specific = """
+🖥️ DSA-SPECIFIC VISUALIZATION REQUIREMENTS:
+
+For Data Structures & Algorithms, you MUST create visual representations:
+
+ARRAY/LIST VISUALIZATION:
+- Use Rectangle() objects to create array cells
+- Group with VGroup: cells = VGroup(*[Rectangle(width=1, height=0.8) for _ in range(n)])
+- Arrange: cells.arrange(RIGHT, buff=0.1)
+- Add Text inside cells: Text("value").move_to(cell.get_center())
+- Example: Show array = [3, 7, 1, 9] as 4 rectangles with numbers inside
+
+TREE VISUALIZATION:
+- Use Circle() for nodes with Text() for values
+- Use Line() or Arrow() to connect parent to children
+- Position nodes hierarchically: root at UP*2, children at ORIGIN, etc.
+- Example: Binary tree with labeled nodes and edges
+
+GRAPH VISUALIZATION:
+- Use Dot() or Circle() for vertices
+- Use Line() or Arrow() for edges
+- Add Text labels for vertex names
+- Position in circular or grid layout
+
+ALGORITHM STEPS:
+- Show code snippets using Code() mobject if available, or Text with monospace
+- Highlight current line with SurroundingRectangle(color=YELLOW)
+- Show variable state with Text boxes
+- Animate changes with Transform()
+- Example: "i = 0" → "i = 1" with color change
+
+SORTING/SEARCHING:
+- Show array with numbers
+- Highlight comparing elements with rectangles
+- Use ReplacementTransform() for swapping
+- Show pointers with Arrow() objects
+- Animate step-by-step with clear visual changes
+
+COMPLEXITY NOTATION:
+- Show O(n), O(log n) etc. using MathTex(r"O(n)")
+- Graph time complexity with simple Axes and curves
+
+ALWAYS INCLUDE:
+- Visual representation of the data structure
+- Step-by-step animation of the algorithm
+- Clear labels and annotations
+- Color coding: BLUE for untouched, YELLOW for comparing, GREEN for sorted/found
+"""
+        elif is_chemistry:
+            category_specific = """
+🧪 CHEMISTRY-SPECIFIC VISUALIZATION:
+- Use Circle() for atoms, different colors for elements
+- Use Line() for bonds
+- Show molecular structures with proper geometry
+- Animate reactions with Transform()
+- Use Text for element symbols (H, O, C, etc.)
+"""
+        elif is_physics:
+            category_specific = """
+⚛️ PHYSICS-SPECIFIC VISUALIZATION:
+- Use Arrow() for vectors (force, velocity)
+- Show motion with MoveAlongPath()
+- Use Axes for graphs (position-time, velocity-time)
+- Animate moving objects
+- Label forces, distances, angles clearly
+"""
+        
+        prompt = f"""Generate a complete, working Manim Community script for this YouTube Short problem.
 
 PROBLEM DETAILS:
 - Title: {problem['title']}
@@ -243,6 +318,8 @@ PROBLEM DETAILS:
 - Solution Steps: {', '.join(problem['solution_steps'])}
 - Answer: {problem['answer']}
 - Audio file: {audio_file}
+
+{category_specific}
 
 CRITICAL REQUIREMENTS (MUST FOLLOW OR CODE WILL BE REJECTED):
 
