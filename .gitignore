@@ -60,4 +60,8 @@ token.pickle
 data/daily_problems_*.json
 data/daily_picked_*.json
 data/pipeline_v2_cache.json
-data/rotation_state.json
+data/rotation_state.json*.bat
+daily_3_*.py
+test_*.py
+reauth_*.py
+add_youtube_metadata.py
