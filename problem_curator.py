@@ -284,7 +284,7 @@ Requirements for EACH problem:
 For each problem, provide:
 - id: (format: category_###)
 - title: (catchy, engaging)
-- category: (geometry/probability/number_theory/combinatorics/logic_puzzles/algebra)
+- category: (geometry/probability/number_theory/combinatorics/logic_puzzles/algebra/physics/chemistry/dsa/linear_algebra)
 - difficulty: (easy/medium)
 - problem_statement: (clear, concise)
 - solution_outline: (3-5 key steps as list)

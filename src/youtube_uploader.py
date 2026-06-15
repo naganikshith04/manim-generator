@@ -5,6 +5,12 @@ import os
 from pathlib import Path
 from typing import Optional, Dict
 import sys
+import io
+# Force UTF-8 on Windows stdout/stderr to avoid charmap encoding errors with emoji
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 sys.path.append(str(Path(__file__).parent.parent))
 
 from config import settings
@@ -118,7 +124,9 @@ class YouTubeUploader:
             }
             label = category_labels.get(category, 'Short')
             
-            title = f"{problem['title']} - {label} #{problem['id']}"
+            # Use hook as title — never expose the internal problem_id
+            hook = problem.get('hook', '') or problem.get('title', 'Math Challenge')
+            title = hook[:97] + ('...' if len(hook) > 97 else '')
             description = self._generate_description(problem)
         
         tags = settings.YOUTUBE_TAGS + problem.get('tags', [])
@@ -188,26 +196,15 @@ class YouTubeUploader:
     
     def _generate_description(self, problem: Dict) -> str:
         """Generate video description from problem data"""
-        description = f"""{problem['hook']}
+        cat = problem.get('category', 'math').title()
+        description = f"""{problem.get('hook', '')}
 
-{problem['problem_statement']}
+{problem.get('problem_statement', '')}
 
-Solution:
-{problem['answer']}
+Drop your answer in the comments!
+Subscribe for daily math shorts.
 
----
-
-🎯 Challenge yourself with more math problems!
-📚 Subscribe for daily math shorts
-💡 Comment your solution method below!
-
-#MathShorts #Mathematics #{problem['category'].title()} #Education #ProblemSolving #Manim
-
----
-Problem ID: {problem['id']}
-Difficulty: {problem['difficulty'].title()}
-Category: {problem['category'].title()}
-"""
+#Shorts #Math #MathShorts #{cat} #Education #STEM #MathPuzzle #Brain #Learning #FYP #ForYouPage"""
         return description
     
     def batch_upload(self, videos: list[tuple[Path, Dict]]) -> list[str]:

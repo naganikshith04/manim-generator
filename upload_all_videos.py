@@ -6,36 +6,43 @@ import json
 from pathlib import Path
 from src.youtube_uploader import YouTubeUploader
 import sys
+# Force UTF-8 on Windows stdout/stderr to avoid charmap errors with emoji
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
 def load_problem_metadata(problem_id: str) -> dict:
-    """Load problem metadata from problems.json"""
+    """Load problem metadata - checks pipeline v2 cache first, then problems.json"""
+
+    # 1. Check v2 pipeline cache (AI-generated problems)
+    cache_file = Path("data/pipeline_v2_cache.json")
+    if cache_file.exists():
+        try:
+            cache = json.loads(cache_file.read_text(encoding="utf-8"))
+            if problem_id in cache:
+                return cache[problem_id]
+        except Exception:
+            pass
+
+    # 2. Check static problems.json
     problems_file = Path("data/problems.json")
-    
-    if not problems_file.exists():
-        return {
-            'id': problem_id,
-            'title': f'Math Problem {problem_id}',
-            'category': 'mathematics',
-            'difficulty': 'medium',
-            'answer': 'See video for solution',
-            'tags': ['math', 'education', 'problem-solving']
-        }
-    
-    with open(problems_file, 'r') as f:
-        problems = json.load(f)
-    
-    # Find matching problem
-    for problem in problems:
-        if problem['id'] == problem_id:
-            return problem
-    
-    # Return default if not found
+    if problems_file.exists():
+        with open(problems_file, 'r') as f:
+            problems = json.load(f)
+        for problem in problems:
+            if problem['id'] == problem_id:
+                return problem
+
+    # 3. Bare fallback — no problem_id in title
     return {
         'id': problem_id,
-        'title': f'Math Problem {problem_id}',
+        'title': 'Math Challenge',
+        'hook': 'Can you solve this math puzzle?',
         'category': 'mathematics',
         'difficulty': 'medium',
-        'answer': 'See video for solution',
+        'problem_statement': 'A challenging math problem.',
+        'answer': 'Watch the video to find out!',
         'tags': ['math', 'education', 'problem-solving']
     }
 
@@ -96,7 +103,10 @@ def upload_videos(privacy_status='unlisted', dry_run=False, use_ai_metadata=True
     
     print(f"\nFound {len(videos)} video(s) to upload:\n")
     for video_path, problem_id in videos:
-        print(f"  📹 {problem_id}: {video_path.name}")
+        try:
+            print(f"  [VIDEO] {problem_id}: {video_path.name}")
+        except UnicodeEncodeError:
+            print(f"  [VIDEO] {problem_id}: {video_path.name}".encode('ascii', 'replace').decode('ascii'))
     
     if dry_run:
         print("\n(Dry run - no upload performed)")
@@ -183,6 +193,58 @@ def main():
     
     upload_videos(privacy_status=args.privacy, dry_run=args.dry_run, 
                  use_ai_metadata=not args.no_ai)
+
+def upload_videos_batch(video_files=None, privacy='public', privacy_status=None, category=None, dry_run=False, use_ai_metadata=True) -> int:
+    """
+    Non-interactive batch upload for automated pipelines.
+    video_files: list of paths (optional; if None, auto-discovers)
+    Returns: number of videos successfully uploaded.
+    """
+    effective_privacy = privacy_status or privacy or 'public'
+
+    if video_files:
+        videos = [(Path(p), Path(p).parent.name) for p in video_files if Path(p).exists()]
+    else:
+        videos = find_videos_to_upload()
+
+    if not videos:
+        print("No videos to upload.")
+        return 0
+
+    if dry_run:
+        print(f"(dry run) Would upload {len(videos)} video(s)")
+        return len(videos)
+
+    try:
+        uploader = YouTubeUploader(use_ai_metadata=use_ai_metadata)
+    except Exception as e:
+        print(f"Failed to initialize YouTube uploader: {e}")
+        return 0
+
+    uploaded = 0
+    for video_path, problem_id in videos:
+        problem = load_problem_metadata(problem_id)
+        try:
+            vid_id = uploader.upload_video(video_path, problem)
+            if vid_id:
+                uploaded += 1
+                print(f"Uploaded: https://youtube.com/shorts/{vid_id}")
+            else:
+                print(f"Upload failed: {problem_id}")
+        except Exception as e:
+            print(f"Error uploading {problem_id}: {e}")
+
+    uploaded_log = Path("output/uploaded_videos.json")
+    all_uploaded = []
+    if uploaded_log.exists():
+        with open(uploaded_log) as f:
+            all_uploaded = json.load(f)
+    all_uploaded.extend([vid for _, vid in videos[:uploaded]])
+    with open(uploaded_log, 'w') as f:
+        json.dump(all_uploaded, f, indent=2)
+
+    return uploaded
+
 
 if __name__ == "__main__":
     main()
