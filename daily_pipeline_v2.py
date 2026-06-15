@@ -1,0 +1,342 @@
+"""
+Daily Pipeline V2 — Visual-only Manim + audio + burned-in CC subtitles.
+
+Architecture:
+  Gemini      → narration script (plain text)
+  edge-tts    → audio.mp3 + word-level SRT
+  Claude      → visual-only Manim code (no VoiceoverScene, no narration text)
+  Manim       → silent.mp4
+  Gemini Vision → frame validation
+  ffmpeg      → final.mp4 (video + audio + burned-in subtitles)
+
+Usage:
+    python daily_pipeline_v2.py
+    python daily_pipeline_v2.py --categories geometry algebra probability
+    python daily_pipeline_v2.py --no-upload
+    python daily_pipeline_v2.py --skip-validate   # skip Gemini Vision check
+"""
+import argparse
+import json
+import logging
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+from typing import Dict, List, Optional
+
+sys.path.insert(0, str(Path(__file__).parent / "src"))
+sys.path.insert(0, str(Path(__file__).parent))
+
+from config import settings
+
+
+def _sanitize_manim_code(code: str) -> str:
+    """Remove common AI-generated Manim patterns that break older versions."""
+    import re
+    # Remove weight= kwarg from MathTex/Tex (not supported; causes Mobject init error)
+    code = re.sub(r',\s*weight\s*=\s*[A-Z_]+', '', code)
+    code = re.sub(r'\bweight\s*=\s*[A-Z_]+\s*,?\s*', '', code)
+    return code
+from problem_curator import ProblemGenerator, ProblemScorer
+from src.narration_generator_v2 import NarrationGeneratorV2
+from src.audio_generator_v2 import AudioGeneratorV2
+from src.code_generator_v2 import CodeGeneratorV2
+from src.visual_validator_v2 import VisualValidatorV2
+from src.video_assembler_v2 import VideoAssemblerV2
+from upload_all_videos import upload_videos_batch
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s  %(levelname)-8s  %(message)s",
+    handlers=[
+        logging.FileHandler(settings.LOG_FILE, encoding="utf-8"),
+        logging.StreamHandler(sys.stdout),
+    ],
+)
+logger = logging.getLogger(__name__)
+
+MAX_CODE_ATTEMPTS = 3
+MIN_VISUAL_SCORE  = 8   # out of 15
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+class PipelineV2:
+
+    def __init__(self, skip_validate: bool = False):
+        self.problem_gen    = ProblemGenerator()
+        self.problem_scorer = ProblemScorer()
+        self.narration_gen  = NarrationGeneratorV2(backend="gemini")
+        self.audio_gen      = AudioGeneratorV2(voice="female_us")
+        self.code_gen       = CodeGeneratorV2()
+        self.assembler      = VideoAssemblerV2()
+        self.skip_validate  = skip_validate
+
+        try:
+            self.validator = VisualValidatorV2(logger=logger)
+        except Exception as e:
+            logger.warning(f"Visual validator unavailable: {e}")
+            self.validator = None
+
+    # ── Problem selection ─────────────────────────────────────────────────
+    def select_problems(self, categories: List[str]) -> List[Dict]:
+        logger.info(f"🎲 Selecting problems for: {categories}")
+        import json as _json, random as _random
+        from pathlib import Path as _Path
+
+        # Dedup source: ONLY uploaded_videos.json (source of truth — on YouTube)
+        # used_problems.json is unreliable (marks failures as used) — ignored
+        _bank_path     = _Path(__file__).parent / 'data' / 'problems.json'
+        _uploaded_path = _Path(__file__).parent / 'output' / 'uploaded_videos.json'
+        _bank     = _json.loads(_bank_path.read_text()) if _bank_path.exists() else []
+        _uploaded = set(_json.loads(_uploaded_path.read_text())) if _uploaded_path.exists() else set()
+        # Also skip problems selected this session (avoid same title twice in one run)
+        _session_ids = set()
+
+        approved = []
+        for cat in categories:
+            # Try bank first — only skip what's actually on YouTube
+            _candidates = [
+                p for p in _bank
+                if p.get('category', '').lower() == cat.lower()
+                and p['id'] not in _uploaded
+                and p['id'] not in _session_ids
+            ]
+            if _candidates:
+                best = _random.choice(_candidates)
+                best['quality_score'] = 85
+                approved.append(best)
+                _session_ids.add(best['id'])
+                logger.info(f"  ✅ {cat} (bank): {best['title']}")
+                continue
+
+            # 2. Fall back to Gemini generation if bank exhausted
+            logger.info(f"  Bank exhausted for '{cat}' — generating with AI")
+            candidates = self.problem_gen.generate_problems(count=3, category=cat)
+            if not candidates:
+                logger.error(f"  No candidates for {cat}")
+                continue
+            scored = sorted(
+                [(self.problem_scorer.score_problem(p)["total_score"], i, p) for i, p in enumerate(candidates)],
+                reverse=True
+            )
+            score, _, best = scored[0]
+            best["quality_score"] = score
+            if score >= 70:
+                approved.append(best)
+                logger.info(f"  ✅ {cat} (AI): {best['title']} ({score}/100)")
+            else:
+                logger.warning(f"  ⚠️  {cat}: best score {score}/100 — skipped")
+        return approved
+
+    # ── Single video ──────────────────────────────────────────────────────
+    def make_video(self, problem: Dict, upload: bool = True) -> Optional[Path]:
+        pid = problem["id"]
+        out_dir = settings.VIDEOS_DIR / pid
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        logger.info(f"\n{'─'*60}")
+        logger.info(f"🎬  {pid}: {problem['title']}")
+        logger.info(f"{'─'*60}")
+
+        # 1. Narration
+        logger.info("  [1/5] Generating narration script...")
+        narration = self.narration_gen.generate(problem)
+        word_count = len(narration.split())
+        logger.info(f"  ✅ {word_count} words")
+
+        # 2. Audio + SRT
+        logger.info("  [2/5] Generating audio + subtitles...")
+        mp3_path, srt_path, duration = self.audio_gen.generate(
+            narration, settings.AUDIO_DIR, pid
+        )
+        logger.info(f"  ✅ Audio: {mp3_path.name} ({duration:.1f}s)")
+        logger.info(f"  ✅ SRT:   {srt_path.name}")
+
+        # 3. Manim code — with retries
+        logger.info("  [3/5] Generating visual-only Manim code...")
+        script_path = None
+        class_name  = None
+
+        for attempt in range(1, MAX_CODE_ATTEMPTS + 1):
+            logger.info(f"    Attempt {attempt}/{MAX_CODE_ATTEMPTS}...")
+            try:
+                code = self.code_gen.generate(problem, duration=duration)
+                class_name = self.code_gen.extract_class_name(code, pid)
+
+                script_path = settings.SCRIPTS_DIR / f"{pid}_v2.py"
+                script_path.parent.mkdir(parents=True, exist_ok=True)
+                code = _sanitize_manim_code(code)
+                script_path.write_text(code, encoding="utf-8", newline="\n")
+                logger.info(f"    Script: {script_path.name} (class: {class_name})")
+
+                # Optional visual validation
+                if self.validator and not self.skip_validate:
+                    score, feedback = self.validator.validate(code, pid)
+                    if score < MIN_VISUAL_SCORE:
+                        logger.warning(f"    ✗ Visual score {score}/15 — retrying")
+                        for fb in feedback:
+                            logger.warning(f"      {fb}")
+                        continue
+                    logger.info(f"    ✅ Visual score {score}/15")
+
+                break  # code approved
+            except Exception as e:
+                logger.error(f"    Code gen error: {e}")
+                if attempt == MAX_CODE_ATTEMPTS:
+                    logger.error(f"  ❌ All {MAX_CODE_ATTEMPTS} attempts failed")
+                    return None
+
+        if not script_path:
+            return None
+
+        # 4. Render silent video
+        logger.info("  [4/5] Rendering silent video with Manim...")
+        silent_path = self._render(script_path, class_name, pid, out_dir, duration)
+        if silent_path is None:
+            return None
+
+        # 5. Assemble final video
+        logger.info("  [5/5] Assembling final video...")
+        final_path = out_dir / f"{pid}_final.mp4"
+        try:
+            # Pad/trim if Manim duration drifted from audio
+            rendered_dur = VideoAssemblerV2.get_video_duration(silent_path)
+            if abs(rendered_dur - duration) > 2.0:
+                logger.info(f"    Duration drift {rendered_dur:.1f}s vs {duration:.1f}s — padding/trimming")
+                padded = out_dir / f"{pid}_padded.mp4"
+                silent_path = self.assembler.pad_video_to_duration(silent_path, duration, padded)
+
+            self.assembler.assemble(silent_path, mp3_path, srt_path, final_path)
+            logger.info(f"  ✅ Final: {final_path}")
+            return final_path
+        except Exception as e:
+            logger.error(f"  ❌ Assembly failed: {e}")
+            return None
+
+    # ── Manim render ──────────────────────────────────────────────────────
+    def _render(
+        self, script_path: Path, class_name: str, pid: str,
+        out_dir: Path, expected_duration: float
+    ) -> Optional[Path]:
+        """Run Manim, return path to rendered mp4."""
+        cmd = [
+            "manim", "-qh",
+            "--format=mp4",
+            f"--media_dir={out_dir}",
+            str(script_path),
+            class_name,
+        ]
+        logger.info(f"    Running: {' '.join(cmd)}")
+        try:
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=300, encoding='utf-8', errors='replace')
+        except subprocess.TimeoutExpired:
+            logger.error("    ❌ Manim timed out (300s)")
+            return None
+        except FileNotFoundError:
+            logger.error("    ❌ manim not found — is it installed?")
+            return None
+
+        if result.returncode != 0:
+            logger.error(f"    ❌ Manim failed:\n{result.stderr[-800:]}")
+            return None
+
+        # Find rendered mp4
+        mp4s = list(out_dir.rglob("*.mp4"))
+        if not mp4s:
+            logger.error("    ❌ No mp4 found after render")
+            return None
+
+        video = max(mp4s, key=lambda p: p.stat().st_mtime)
+        logger.info(f"    ✅ Rendered: {video.name}")
+        return video
+
+    # ── Problem cache ─────────────────────────────────────────────────────
+    @staticmethod
+    def _save_problems_cache(problems: List[Dict]):
+        """Upsert generated problems into data/pipeline_v2_cache.json keyed by id."""
+        import json as _json
+        cache_path = Path("data/pipeline_v2_cache.json")
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache = {}
+        if cache_path.exists():
+            try:
+                cache = _json.loads(cache_path.read_text(encoding="utf-8"))
+            except Exception:
+                cache = {}
+        for p in problems:
+            cache[p["id"]] = p
+        cache_path.write_text(_json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8")
+        logger.info(f"  Saved {len(problems)} problems to pipeline_v2_cache.json")
+
+    # ── Full daily run ────────────────────────────────────────────────────
+    def run(self, categories: List[str], upload: bool = True) -> Dict:
+        start = datetime.now()
+
+        logger.info("=" * 60)
+        logger.info("🚀  DAILY PIPELINE V2")
+        logger.info(f"    Date:       {start.strftime('%Y-%m-%d %H:%M')}")
+        logger.info(f"    Categories: {categories}")
+        logger.info(f"    Upload:     {upload}")
+        logger.info("=" * 60)
+
+        problems = self.select_problems(categories)
+        if not problems:
+            logger.error("❌ No problems approved — aborting")
+            return {"success": False, "videos": 0}
+
+        final_videos = []
+        video_problems = []  # keep problem dict paired with video path
+        for problem in problems:
+            path = self.make_video(problem, upload=upload)
+            if path:
+                final_videos.append(str(path))
+                video_problems.append(problem)
+
+        # Save generated problems to cache so uploader can find metadata by ID
+        self._save_problems_cache(video_problems)
+
+        uploaded = 0
+        if upload and final_videos:
+            logger.info(f"\n📤 Uploading {len(final_videos)} videos...")
+            uploaded = upload_videos_batch(
+                video_files=final_videos,
+                privacy="public",
+                category="28"
+            )
+
+        duration_min = (datetime.now() - start).total_seconds() / 60
+        logger.info("\n" + "=" * 60)
+        logger.info(f"✅  DONE — {len(final_videos)}/{len(problems)} videos, {uploaded} uploaded")
+        logger.info(f"    Duration: {duration_min:.1f} min")
+        logger.info("=" * 60)
+
+        return {
+            "success": len(final_videos) > 0,
+            "problems": len(problems),
+            "videos": len(final_videos),
+            "uploaded": uploaded,
+        }
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+def main():
+    parser = argparse.ArgumentParser(description="Manim daily pipeline v2")
+    parser.add_argument(
+        "--categories", nargs="+",
+        default=["geometry", "algebra", "probability"],
+    )
+    parser.add_argument("--no-upload",      action="store_true")
+    parser.add_argument("--skip-validate",  action="store_true",
+                        help="Skip Gemini Vision frame check (faster)")
+    args = parser.parse_args()
+
+    pipeline = PipelineV2(skip_validate=args.skip_validate)
+    result = pipeline.run(
+        categories=args.categories,
+        upload=not args.no_upload,
+    )
+    sys.exit(0 if result["success"] else 1)
+
+
+if __name__ == "__main__":
+    main()

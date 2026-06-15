@@ -28,12 +28,16 @@ logs/*.json
 # Output (generated content)
 output/scripts/*.py
 output/scripts/*.txt
-output/videos/*
-output/Tex/*
-output/texts/*
-output/images/*
-!output/scripts/.gitkeep
-!output/videos/.gitkeep
+output/videos/
+output/audio/
+output/Tex/
+output/texts/
+output/images/
+output/assemble_geo.py
+output/test_regex.py
+
+# Track only the upload log
+!output/uploaded_videos.json
 
 # Temporary files
 *.tmp
@@ -48,3 +52,12 @@ desktop.ini
 # Manim cache
 media/
 client_secrets.json
+
+# Auth tokens (sensitive)
+token.pickle
+
+# Daily generated data (too noisy for git)
+data/daily_problems_*.json
+data/daily_picked_*.json
+data/pipeline_v2_cache.json
+data/rotation_state.json

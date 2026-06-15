@@ -17,7 +17,8 @@ ROTATION_CATEGORIES = [
     "logic_puzzles",
     "combinatorics",
     "chemistry",
-    "physics"
+    "physics",
+    "linear_algebra",
 ]
 
 # DSA is always included
@@ -80,7 +81,7 @@ def generate_category_batch(category, count, workers, max_retries=3):
         print(f"\n[Attempt {attempts}] Generating {remaining} video(s) from {category}...")
         
         cmd = [
-            "python",
+            "python3",
             "generate_supervised_parallel.py",
             "--count", str(remaining),
             "--workers", str(workers),
@@ -122,7 +123,7 @@ def main():
     print(f"  Always: {DSA_CATEGORY} ({DSA_COUNT} videos)")
     print(f"  Total: {TOTAL_DAILY} videos")
     
-    input("\nPress Enter to start generation...")
+    # input("\nPress Enter to start generation...")  # disabled for cron/non-interactive
     
     # Track results
     successful_categories = []
@@ -204,16 +205,14 @@ def main():
     # Ask about upload
     if successful_categories:
         print("\n" + "="*70)
-        response = input("\nUpload all videos to YouTube? (y/n): ")
+        response = 'y'  # auto-upload for cron runs
         
         if response.lower() == 'y':
             print("\nUploading to YouTube...")
             
-            privacy = input("Privacy (public/unlisted/private) [public]: ").strip().lower()
-            if not privacy:
-                privacy = "public"
+            privacy = "public"  # default for cron runs
             
-            cmd = ["python", "upload_all_videos.py", "--privacy", privacy]
+            cmd = ["python3", "upload_all_videos.py", "--privacy", privacy]
             
             try:
                 subprocess.run(cmd, check=True)

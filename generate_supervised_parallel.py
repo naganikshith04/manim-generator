@@ -209,7 +209,8 @@ def render_single_video(problem_id, script_path, audio_file, worker_id):
 
 
 def generate_supervised_batch_parallel(count: int = 1, render_videos: bool = True, 
-                                       category: str = None, max_workers: int = 3):
+                                       category: str = None, max_workers: int = 3,
+                                       problem_source=None, render: bool = None):
     """
     Generate videos with quality supervision - PARALLEL VERSION
     
@@ -218,7 +219,12 @@ def generate_supervised_batch_parallel(count: int = 1, render_videos: bool = Tru
         render_videos: Whether to actually render videos
         category: Optional category filter
         max_workers: Maximum number of parallel workers (default: 3)
+        problem_source: Optional path to JSON file with pre-selected problems
+        render: Alias for render_videos (for compatibility)
     """
+    # Handle render alias
+    if render is not None:
+        render_videos = render
     thread_safe_log('info', "=" * 80)
     thread_safe_log('info', f"🎬 PARALLEL SUPERVISED VIDEO GENERATION")
     if category:
@@ -249,11 +255,19 @@ def generate_supervised_batch_parallel(count: int = 1, render_videos: bool = Tru
     try:
         # Step 1: Select problems
         thread_safe_log('info', "\n[1/3] Selecting problems...")
-        if category:
-            thread_safe_log('info', f"  Filtering by category: {category}")
         
-        prob_gen = ProblemGenerator()
-        problems = prob_gen.select_problems(count=count, category=category)
+        if problem_source is not None:
+            # Load pre-selected problems from file
+            thread_safe_log('info', f"  Loading problems from: {problem_source}")
+            with open(problem_source, 'r') as _f:
+                problems = json.load(_f)
+            thread_safe_log('info', f"  Loaded {len(problems)} pre-selected problems")
+        else:
+            if category:
+                thread_safe_log('info', f"  Filtering by category: {category}")
+            prob_gen = ProblemGenerator()
+            problems = prob_gen.select_problems(count=count, category=category)
+        
         results['problems_selected'] = len(problems)
         
         if not problems:

@@ -57,9 +57,9 @@ class YouTubeMetadataGenerator:
         prompt = f"""Generate YouTube Shorts metadata for an educational video.
 
 **Content Details:**
+- Hook (USE THIS as basis for title): {hook}
 - Topic: {problem_title}
 - Category: {category_type}
-- Hook: {hook}
 - Problem: {problem_statement[:200]}
 - Answer: {answer[:100]}
 
@@ -79,10 +79,11 @@ class YouTubeMetadataGenerator:
    - Professional and engaging tone
    
 3. **Hashtags** (10-15 tags):
+   - MUST start with #Shorts (YouTube shows first 3 above the title)
    - Mix of broad and specific tags
-   - Include: #Shorts, #{category}, #Education
+   - Include: #Shorts, #Math, #{category}, #MathShorts
    - Trending educational hashtags
-   - Platform: YouTube Shorts
+   - All on ONE line separated by spaces
 
 **Output Format (JSON):**
 {{
@@ -152,25 +153,20 @@ Generate the metadata now:"""
         title = problem.get('title', 'Educational Challenge')
         hook = problem.get('hook', '')
         
-        # Create catchy title
-        catchy_title = f"{title} - Can You Solve It?"
-        
-        # Create basic description (without emojis to avoid encoding issues)
-        description = f"""{hook}
+        # Use hook as title base — never use problem_id
+        hook_text = problem.get('hook', '') or title
+        catchy_title = hook_text[:57] + ("..." if len(hook_text) > 57 else "")
 
-{problem.get('problem_statement', 'An interesting challenge to test your knowledge!')}
+        description = f"""{hook_text}
 
-Think you know the answer? Drop it in the comments!
+{problem.get('problem_statement', 'A challenging math problem.')}
 
-Subscribe for more educational shorts
-Like if you learned something new
-Share with friends who love learning
+Drop your answer in the comments!
+Subscribe for daily math shorts.
 
-#Shorts #{category.title()} #Education #Learning #Challenge
+#Shorts #Math #MathShorts #{category.title()} #Education #STEM #MathPuzzle #Brain #Learning #FYP #ForYouPage"""
 
-Difficulty: {problem.get('difficulty', 'medium').title()}"""
-
-        hashtags = f"#Shorts #{category.title()} #Education #Learning #Challenge #STEM #Brain #Quiz #Viral #Trending #FYP #ForYou #Educational"
+        hashtags = f"#Shorts #Math #MathShorts #{category.title()} #Education #STEM #MathPuzzle #Brain #Learning #FYP #ForYouPage"
         
         return {
             'title': catchy_title[:100],
