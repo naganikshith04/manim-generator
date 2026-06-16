@@ -28,7 +28,7 @@ DSA_CATEGORY = "dsa"
 ROTATION_COUNT = 3  # 3 videos from rotating categories
 DSA_COUNT = 2       # 2 DSA videos always
 TOTAL_DAILY = ROTATION_COUNT + DSA_COUNT  # 5 videos total
-WORKERS = 2  # Parallel workers
+WORKERS = 1  # Sequential — parallel causes OOM in WSL2 (7.6GB RAM)
 ROTATION_STATE_FILE = Path("data/rotation_state.json")
 
 def print_banner(text):
