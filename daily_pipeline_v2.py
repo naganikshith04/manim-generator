@@ -43,7 +43,7 @@ from src.audio_generator_v2 import AudioGeneratorV2
 from src.code_generator_v2 import CodeGeneratorV2
 from src.visual_validator_v2 import VisualValidatorV2
 from src.video_assembler_v2 import VideoAssemblerV2
-from upload_all_videos import upload_videos_batch
+from upload_all_videos import upload_videos_batch, upload_multi_platform_batch
 
 logging.basicConfig(
     level=logging.INFO,
@@ -269,7 +269,8 @@ class PipelineV2:
         logger.info(f"  Saved {len(problems)} problems to pipeline_v2_cache.json")
 
     # ── Full daily run ────────────────────────────────────────────────────
-    def run(self, categories: List[str], upload: bool = True) -> Dict:
+    def run(self, categories: List[str], upload: bool = True, platforms: List[str] = None) -> Dict:
+        platforms = platforms or ["youtube"]
         start = datetime.now()
 
         logger.info("=" * 60)
@@ -277,6 +278,7 @@ class PipelineV2:
         logger.info(f"    Date:       {start.strftime('%Y-%m-%d %H:%M')}")
         logger.info(f"    Categories: {categories}")
         logger.info(f"    Upload:     {upload}")
+        logger.info(f"    Platforms:  {', '.join(platforms)}")
         logger.info("=" * 60)
 
         problems = self.select_problems(categories)
@@ -297,11 +299,12 @@ class PipelineV2:
 
         uploaded = 0
         if upload and final_videos:
-            logger.info(f"\n📤 Uploading {len(final_videos)} videos...")
-            uploaded = upload_videos_batch(
+            logger.info(f"\n📤 Uploading {len(final_videos)} video(s) to: {', '.join(platforms)}...")
+            uploaded = upload_multi_platform_batch(
                 video_files=final_videos,
+                problems=video_problems,
+                platforms=platforms,
                 privacy="public",
-                category="28"
             )
 
         duration_min = (datetime.now() - start).total_seconds() / 60
@@ -323,17 +326,24 @@ def main():
     parser = argparse.ArgumentParser(description="Manim daily pipeline v2")
     parser.add_argument(
         "--categories", nargs="+",
-        default=["geometry", "algebra", "probability"],
+        default=["geometry", "algebra", "probability", "dsa", "dsa"],
     )
     parser.add_argument("--no-upload",      action="store_true")
     parser.add_argument("--skip-validate",  action="store_true",
                         help="Skip Gemini Vision frame check (faster)")
+    parser.add_argument(
+        "--platforms", nargs="+",
+        default=["youtube"],
+        choices=["youtube", "instagram", "tiktok"],
+        help="Platforms to upload to (default: youtube)",
+    )
     args = parser.parse_args()
 
     pipeline = PipelineV2(skip_validate=args.skip_validate)
     result = pipeline.run(
         categories=args.categories,
         upload=not args.no_upload,
+        platforms=args.platforms,
     )
     sys.exit(0 if result["success"] else 1)
 
