@@ -250,7 +250,8 @@ Be specific with colors, positions, and timing adjustments needed!
             
         except Exception as e:
             self.logger.error(f"  Gemini Vision analysis error: {e}")
-            return f"SCORE: 0\n\nISSUES:\n- Vision analysis failed: {str(e)}"
+            # Use same sentinel as render failure so supervisor falls back to code-based
+            return f"SCORE: 0\n\nISSUES:\n- Could not render preview for visual validation (Gemini Vision error): {str(e)}"
     
     def _calculate_code_timing(self, code: str) -> float:
         """

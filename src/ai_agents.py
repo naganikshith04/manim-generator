@@ -315,7 +315,7 @@ PROBLEM DETAILS:
 - Difficulty: {problem['difficulty']}
 - Hook: {problem['hook']}
 - Problem: {problem['problem_statement']}
-- Solution Steps: {', '.join(problem['solution_steps'])}
+- Solution Steps: {', '.join(problem.get('solution_steps') or problem.get('solution_outline') or [problem.get('solution', 'See answer')])}
 - Answer: {problem['answer']}
 - Audio file: {audio_file}
 
@@ -634,7 +634,7 @@ PROBLEM:
 - Category: {problem['category']}
 - Hook: {problem['hook']}
 - Statement: {problem['problem_statement']}
-- Solution: {', '.join(problem['solution_steps'])}
+- Solution: {', '.join(problem.get('solution_steps') or problem.get('solution_outline') or [problem.get('solution', 'See answer')])}
 - Answer: {problem['answer']}
 
 STYLE GUIDE:
