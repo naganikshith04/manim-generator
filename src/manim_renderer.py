@@ -53,12 +53,13 @@ class ManimRenderer:
         ]
         
         try:
-            # Run manim
+            # Run manim (600s timeout — hangs cause OOM in WSL2)
             result = subprocess.run(
                 cmd,
                 capture_output=True,
                 text=True,
-                cwd=script_file.parent
+                cwd=script_file.parent,
+                timeout=600
             )
             
             if result.returncode == 0:
@@ -78,6 +79,9 @@ class ManimRenderer:
                 print(f"Error: {result.stderr}")
                 return None
                 
+        except subprocess.TimeoutExpired:
+            print("✗ Manim render timed out (>600s) — killed")
+            return None
         except FileNotFoundError:
             print("✗ Manim not found! Please install manim:")
             print("  pip install manim")
