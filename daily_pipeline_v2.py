@@ -16,10 +16,12 @@ Usage:
     python daily_pipeline_v2.py --skip-validate   # skip Gemini Vision check
 """
 import argparse
+import gc
 import json
 import logging
 import subprocess
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -220,7 +222,7 @@ class PipelineV2:
     ) -> Optional[Path]:
         """Run Manim, return path to rendered mp4."""
         cmd = [
-            "manim", "-qh",
+            "manim", "-qm",  # medium quality (1280x720/30fps) — less memory than -qh
             "--format=mp4",
             f"--media_dir={out_dir}",
             str(script_path),
@@ -288,11 +290,16 @@ class PipelineV2:
 
         final_videos = []
         video_problems = []  # keep problem dict paired with video path
-        for problem in problems:
+        for i, problem in enumerate(problems):
             path = self.make_video(problem, upload=upload)
             if path:
                 final_videos.append(str(path))
                 video_problems.append(problem)
+            # Free memory between renders; Manim leaves large objects on the heap
+            gc.collect()
+            if i < len(problems) - 1:
+                logger.info("  💤 Sleeping 15s between renders to let memory settle...")
+                time.sleep(15)
 
         # Save generated problems to cache so uploader can find metadata by ID
         self._save_problems_cache(video_problems)
