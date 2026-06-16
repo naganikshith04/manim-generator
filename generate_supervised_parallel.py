@@ -191,7 +191,12 @@ def render_single_video(problem_id, script_path, audio_file, worker_id):
             "-y", str(final_video)
         ]
         
-        subprocess_result = subprocess.run(cmd, capture_output=True, text=True)
+        try:
+            subprocess_result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        except subprocess.TimeoutExpired:
+            result['error'] = 'FFmpeg merge timed out (>120s)'
+            thread_safe_log('error', f"❌ Worker-{worker_id}: FFmpeg merge timed out for {problem_id}")
+            return result
         
         if subprocess_result.returncode == 0:
             result['success'] = True
