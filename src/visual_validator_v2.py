@@ -1,16 +1,17 @@
 """
-Visual Validator V2 - Gemini Vision validates rendered preview frame.
-Migrated from google.generativeai (deprecated) to google.genai.
-Simpler job now: just check "is the animation visually clear"
-(no text-layout fighting since narration is in subtitles, not on screen).
+Visual Validator V2 - Gemini Vision validates multiple sampled frames + Manim source code.
+
+Samples frames at evenly-spaced timestamps across the full rendered video, then sends
+all frames together with the Manim source code to Gemini in a single call so it can
+cross-reference what it sees with the animation logic.
 """
 import subprocess
 import tempfile
 import logging
-import base64
+import re
 import sys
 from pathlib import Path
-from typing import Tuple, List
+from typing import List, Tuple
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from config import settings
@@ -31,25 +32,100 @@ except ImportError:
     GENAI_OLD = False
 
 
-VISION_PROMPT = """You are reviewing a frame from a math/science YouTube Shorts animation.
-The video is VISUAL ONLY — narration happens via subtitles, not on-screen text.
+# Fraction of total video duration at which to sample frames
+SAMPLE_PERCENTAGES = [0.10, 0.30, 0.50, 0.70, 0.90]
 
-Score this frame out of 15 for visual quality. Check:
 
-1. Mathematical clarity (0-5): Are the shapes/equations clearly drawn and readable?
-2. Layout (0-5): Is everything inside the frame? No cutoff objects? Nothing overlapping badly?
-3. Visual appeal (0-5): Dark background, good colors, engaging composition?
+VISION_PROMPT = """You are reviewing {n_frames} frames sampled from a math/science YouTube Shorts animation.
+Frames were captured at {percentages}% of the total video duration.
 
-Return your response as:
-SCORE: <number>/15
-ISSUES: <comma-separated list of issues, or "none">
-FEEDBACK: <one sentence>
+The full Manim source code is included below so you can cross-reference what you see in each frame with the animation logic.
 
-Be strict. A score < 8 means the frame will be retried."""
+════════════════════════════════════════════════════════
+MANIM SOURCE CODE
+════════════════════════════════════════════════════════
+{code}
+════════════════════════════════════════════════════════
+
+VIDEO SPECS
+- Format: 9×16 vertical (1080×1920 px)
+- Dark background
+- Visual only — narration plays as audio + burned-in subtitles (no on-screen narration text)
+- Bottom 35% of the frame (y < −2.5 in Manim units) is reserved for subtitles + YouTube UI overlay
+
+════════════════════════════════════════════════════════
+PRIMARY TASK: DETECT OVERLAPPING ELEMENTS
+════════════════════════════════════════════════════════
+
+Your most important job is to find cases where TWO OR MORE elements occupy the same screen region at the same time, making content unreadable. Examine every frame carefully.
+
+OVERLAP TYPES TO FLAG:
+
+1. TEXT ON TEXT
+   Two or more Text() / MathTex() / Tex() objects rendered at the same or nearly identical
+   position. Look for: blurry/doubled characters, one label hidden under another.
+
+2. TEXT COVERING A SHAPE (or vice versa)
+   A label or equation rendered directly on top of a geometric shape so that neither is
+   clearly readable. Check whether labels sit inside shapes rather than beside them.
+
+3. CROWDED VERTICAL STACK
+   More than 3–4 text lines packed into the same vertical zone with spacing so tight
+   (< 0.3 Manim units) that lines blur together visually.
+
+4. CENTRE PILE-UP
+   Multiple elements all placed at or very near ORIGIN (0, 0). This is the most common
+   AI-generated mistake: everything defaults to the centre and silently stacks.
+
+5. EDGE / FRAME CUTOFF
+   Any text, shape, or equation partially clipped by the frame boundary.
+   Safe horizontal range: x ∈ [−3.5, 3.5]. Safe vertical: y ∈ [−2.5, 7.5].
+
+6. SUBTITLE ZONE INTRUSION
+   Important visual content placed in the bottom 35% of the frame (y < −2.5), where it
+   will be covered by burned-in subtitles and the YouTube channel overlay.
+
+For each overlap or layout issue found, report:
+  • Which frame it appears in (e.g. "Frame 2 — 30%")
+  • Which elements are colliding — cite by color, text content, or code variable name
+  • Approximate screen region (top / middle / bottom + left / centre / right)
+  • A specific fix referencing the actual code (e.g. "change .move_to(ORIGIN) to .next_to(title, DOWN, buff=0.5)")
+
+════════════════════════════════════════════════════════
+SECONDARY CHECKS (review across all frames)
+════════════════════════════════════════════════════════
+
+• Are equations and shapes mathematically clear, correctly drawn, and readable at this resolution?
+• Does the visual story progress logically from frame to frame?
+• Is color contrast sufficient (text legible against dark background)?
+• Do animations stay within the safe content zone (top 65% of frame)?
+
+════════════════════════════════════════════════════════
+SCORING (out of 15)
+════════════════════════════════════════════════════════
+
+  Overlap / layout safety  (0–7)  — no overlapping elements, nothing cut off, subtitle zone clear
+  Mathematical clarity     (0–5)  — equations and shapes visible, correct, and readable
+  Visual progression       (0–3)  — content builds coherently across frames
+
+Score below 8 = REJECTED and code is regenerated. Be strict.
+A single obvious overlap in the centre of the frame is a major readability failure, not a minor issue.
+
+════════════════════════════════════════════════════════
+RESPONSE FORMAT (use exactly — do not add extra sections)
+════════════════════════════════════════════════════════
+
+SCORE: <n>/15
+ISSUES: <comma-separated short issue phrases, or "none">
+FEEDBACK: <2–4 sentences citing specific element names or code patterns with actionable fixes>
+"""
 
 
 class VisualValidatorV2:
-    """Validate a rendered Manim frame using Gemini Vision."""
+    """
+    Validate a Manim animation by sampling multiple frames across the full video
+    and analysing them together with the source code using Gemini Vision.
+    """
 
     def __init__(self, logger: logging.Logger = None):
         self.logger = logger or logging.getLogger(__name__)
@@ -59,121 +135,198 @@ class VisualValidatorV2:
         if not GENAI_NEW and not GENAI_OLD:
             raise ImportError("Install google-genai: pip install google-genai")
 
+    # ------------------------------------------------------------------
+    # Public interface (unchanged signature — called by daily_pipeline_v2.py)
+    # ------------------------------------------------------------------
+
     def validate(self, code: str, problem_id: str) -> Tuple[int, List[str]]:
         """
-        Render one preview frame from code and validate with Gemini Vision.
+        Render video, sample frames, send frames + code to Gemini Vision.
 
         Returns:
             (score 0-15, feedback_list)
         """
-        frame_path = self._render_frame(code, problem_id)
-        if frame_path is None:
+        frame_paths = self._render_frames(code, problem_id)
+        if not frame_paths:
             self.logger.warning(f"  Frame render failed for {problem_id} — skipping visual check")
-            return 0, ["Could not render preview frame"]
+            return 0, ["Could not render preview frames"]
 
         try:
-            score, issues, feedback = self._analyze_frame(frame_path)
-            self.logger.info(f"  Visual score: {score}/15 — {feedback}")
-            if issues and issues != ["none"]:
-                for issue in issues:
-                    self.logger.warning(f"    Issue: {issue}")
+            score, issues, feedback = self._analyze_frames(frame_paths, code)
+            self.logger.info(
+                f"  Visual score: {score}/15  ({len(frame_paths)} frames sampled) — {feedback}"
+            )
+            for issue in issues:
+                self.logger.warning(f"    Issue: {issue}")
             return score, [feedback] + issues
         finally:
-            try:
-                frame_path.unlink()
-            except Exception:
-                pass
+            for p in frame_paths:
+                try:
+                    p.unlink()
+                except Exception:
+                    pass
 
     # ------------------------------------------------------------------
+    # Frame rendering
+    # ------------------------------------------------------------------
 
-    def _render_frame(self, code: str, problem_id: str) -> Path | None:
-        """Write code to temp file and render a single low-quality frame."""
+    def _render_frames(self, code: str, problem_id: str) -> List[Path]:
+        """
+        Render the full low-quality video then extract one frame per sample percentage.
+        Frames are written to persistent temp files outside the tmpdir so they survive
+        after the temp directory is cleaned up.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
             script = tmp / f"preview_{problem_id}.py"
             script.write_text(code, encoding="utf-8")
 
-            # Extract class name
-            import re
             match = re.search(r"class\s+(\w+)\s*\(", code)
             if not match:
-                return None
+                self.logger.warning("  Could not find Scene class in generated code")
+                return []
             class_name = match.group(1)
 
-            frame_dir = tmp / "frames"
-            frame_dir.mkdir()
+            video_dir = tmp / "video"
+            video_dir.mkdir()
 
-            # Render single frame at low quality
+            # Render full video at low quality
             cmd = [
                 "manim", "-ql",
-                "--save_last_frame",
-                f"--media_dir={frame_dir}",
+                "--format=mp4",
+                f"--media_dir={video_dir}",
                 str(script),
                 class_name,
             ]
+            self.logger.info(f"  Rendering low-quality video for frame sampling...")
             try:
-                result = subprocess.run(
-                    cmd,
-                    capture_output=True, text=True, timeout=60
-                )
-            except (subprocess.TimeoutExpired, FileNotFoundError):
-                return None
+                result = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+            except subprocess.TimeoutExpired:
+                self.logger.warning("  Manim render timed out (180s)")
+                return []
+            except FileNotFoundError:
+                self.logger.warning("  manim not found in PATH")
+                return []
 
-            # Find the output frame
-            frames = list(frame_dir.rglob("*.png"))
-            if not frames:
-                return None
+            if result.returncode != 0:
+                self.logger.warning(f"  Manim render failed:\n{result.stderr[-400:]}")
+                return []
 
-            # Copy to a persistent temp file
-            import shutil
-            dest = Path(tempfile.mktemp(suffix=".png"))
-            shutil.copy(frames[0], dest)
-            return dest
+            mp4s = list(video_dir.rglob("*.mp4"))
+            if not mp4s:
+                self.logger.warning("  No mp4 found after low-quality render")
+                return []
+            video_path = max(mp4s, key=lambda p: p.stat().st_mtime)
 
-    def _analyze_frame(self, frame_path: Path) -> Tuple[int, List[str], str]:
-        """Send frame to Gemini Vision and parse response."""
+            duration = self._get_video_duration(video_path)
+            if duration <= 0:
+                self.logger.warning("  Could not determine video duration")
+                return []
+
+            self.logger.info(f"  Video duration: {duration:.1f}s — extracting {len(SAMPLE_PERCENTAGES)} frames")
+
+            # Extract frames to persistent temp files (outside tmpdir)
+            frame_paths = []
+            for pct in SAMPLE_PERCENTAGES:
+                ts = duration * pct
+                dest = Path(tempfile.mktemp(suffix=f"_f{int(pct * 100):02d}.png"))
+                try:
+                    subprocess.run(
+                        [
+                            "ffmpeg", "-y",
+                            "-ss", f"{ts:.3f}",
+                            "-i", str(video_path),
+                            "-frames:v", "1",
+                            "-q:v", "2",
+                            str(dest),
+                        ],
+                        capture_output=True, timeout=20, check=True,
+                    )
+                    if dest.exists() and dest.stat().st_size > 0:
+                        frame_paths.append(dest)
+                        self.logger.info(f"    Frame at {int(pct * 100)}% ({ts:.1f}s) — OK")
+                    else:
+                        self.logger.warning(f"    Frame at {int(pct * 100)}% — empty output")
+                except Exception as e:
+                    self.logger.warning(f"    Frame at {int(pct * 100)}% — extraction failed: {e}")
+
+            return frame_paths
+
+    @staticmethod
+    def _get_video_duration(video_path: Path) -> float:
+        try:
+            result = subprocess.run(
+                [
+                    "ffprobe", "-v", "error",
+                    "-show_entries", "format=duration",
+                    "-of", "default=noprint_wrappers=1:nokey=1",
+                    str(video_path),
+                ],
+                capture_output=True, text=True, timeout=10,
+            )
+            return float(result.stdout.strip())
+        except Exception:
+            return 0.0
+
+    # ------------------------------------------------------------------
+    # Gemini analysis
+    # ------------------------------------------------------------------
+
+    def _analyze_frames(self, frame_paths: List[Path], code: str) -> Tuple[int, List[str], str]:
+        percentages = ", ".join(str(int(SAMPLE_PERCENTAGES[i] * 100)) for i in range(len(frame_paths)))
+        prompt = VISION_PROMPT.format(
+            n_frames=len(frame_paths),
+            percentages=percentages,
+            code=code,
+        )
+
         if GENAI_NEW:
-            return self._analyze_new_sdk(frame_path)
+            return self._analyze_new_sdk(frame_paths, prompt)
         else:
-            return self._analyze_old_sdk(frame_path)
+            return self._analyze_old_sdk(frame_paths, prompt)
 
-    def _analyze_new_sdk(self, frame_path: Path) -> Tuple[int, List[str], str]:
+    def _analyze_new_sdk(self, frame_paths: List[Path], prompt: str) -> Tuple[int, List[str], str]:
         client = google_genai.Client(api_key=settings.GOOGLE_API_KEY)
-        img_bytes = frame_path.read_bytes()
+        parts = [
+            genai_types.Part.from_bytes(data=fp.read_bytes(), mime_type="image/png")
+            for fp in frame_paths
+        ]
+        parts.append(prompt)
 
         response = client.models.generate_content(
             model="gemini-3-flash-preview",
-            contents=[
-                genai_types.Part.from_bytes(data=img_bytes, mime_type="image/png"),
-                VISION_PROMPT,
-            ],
+            contents=parts,
         )
         return self._parse_response(response.text)
 
-    def _analyze_old_sdk(self, frame_path: Path) -> Tuple[int, List[str], str]:
+    def _analyze_old_sdk(self, frame_paths: List[Path], prompt: str) -> Tuple[int, List[str], str]:
         genai_old.configure(api_key=settings.GOOGLE_API_KEY)
         model = genai_old.GenerativeModel("gemini-3-flash-preview")
-        img = Image.open(frame_path)
-        response = model.generate_content([VISION_PROMPT, img])
+        contents = [Image.open(fp) for fp in frame_paths]
+        contents.append(prompt)
+        response = model.generate_content(contents)
         return self._parse_response(response.text)
 
     @staticmethod
     def _parse_response(text: str) -> Tuple[int, List[str], str]:
-        import re
         score = 0
-        issues = []
+        issues: List[str] = []
         feedback = text.strip()
 
         score_match = re.search(r"SCORE:\s*(\d+)\s*/\s*15", text, re.IGNORECASE)
         if score_match:
-            score = int(score_match.group(1))
+            score = min(15, max(0, int(score_match.group(1))))
 
-        issues_match = re.search(r"ISSUES:\s*(.+)", text, re.IGNORECASE)
+        issues_match = re.search(r"ISSUES:\s*(.+?)(?=\nFEEDBACK:|\Z)", text, re.IGNORECASE | re.DOTALL)
         if issues_match:
             raw = issues_match.group(1).strip()
-            issues = [i.strip() for i in raw.split(",") if i.strip().lower() != "none"]
+            # Accept comma-separated or newline-separated items
+            for item in re.split(r"[,\n]", raw):
+                item = item.strip().lstrip("-•* ")
+                if item and item.lower() != "none" and len(item) > 3:
+                    issues.append(item)
 
-        fb_match = re.search(r"FEEDBACK:\s*(.+)", text, re.IGNORECASE)
+        fb_match = re.search(r"FEEDBACK:\s*(.+)", text, re.IGNORECASE | re.DOTALL)
         if fb_match:
             feedback = fb_match.group(1).strip()
 
