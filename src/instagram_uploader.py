@@ -94,19 +94,28 @@ class InstagramUploader:
         with open(video_path, "rb") as f:
             video_bytes = f.read()
 
-        upload_resp = requests.post(
-            upload_uri,
-            headers={
-                "Authorization":  f"OAuth {self.access_token}",
-                "offset":         "0",
-                "file_size":      str(file_size),
-                "Content-Type":   "application/octet-stream",
-            },
-            data=video_bytes,
-            timeout=300,
-        )
-        upload_resp.raise_for_status()
-        print(f"[IG] Upload complete (HTTP {upload_resp.status_code})")
+        for attempt in range(3):
+            upload_resp = requests.post(
+                upload_uri,
+                headers={
+                    "Authorization":    f"Bearer {self.access_token}",
+                    "Content-Type":     "application/octet-stream",
+                    "Offset":           "0",
+                    "X-Entity-Length":  str(file_size),
+                    "X-Entity-Type":    "video/mp4",
+                    "X-Entity-Name":    video_path.name,
+                },
+                data=video_bytes,
+                timeout=300,
+            )
+            if upload_resp.status_code == 200:
+                print(f"[IG] Upload complete (HTTP {upload_resp.status_code})")
+                break
+            print(f"[IG] Upload attempt {attempt+1}/3 failed ({upload_resp.status_code}): {upload_resp.text[:200]}")
+            if attempt < 2:
+                time.sleep(15 * (attempt + 1))
+        else:
+            upload_resp.raise_for_status()
 
         # ── Step 3: Poll container status ──────────────────────────────────
         print("[IG] Step 3/4: Waiting for processing...")
