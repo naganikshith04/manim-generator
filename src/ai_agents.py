@@ -120,7 +120,7 @@ class ClaudeBedrockAgent(AIAgent):
 class GeminiAgent(AIAgent):
     """Gemini AI agent via Google AI API"""
     
-    def __init__(self, model_name: str = "gemini-3-flash-preview"):
+    def __init__(self, model_name: str = "gemini-2.0-flash"):
         super().__init__(model_name)
         
         if not GEMINI_AVAILABLE:

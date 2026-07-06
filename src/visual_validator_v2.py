@@ -309,7 +309,7 @@ class VisualValidatorV2:
             ]
             parts.append(prompt)
             response = client.models.generate_content(
-                model="gemini-3-flash-preview",
+                model="gemini-2.0-flash",
                 contents=parts,
             )
             return self._parse_response(response.text)
@@ -323,7 +323,7 @@ class VisualValidatorV2:
     def _analyze_old_sdk(self, frame_paths: List[Path], prompt: str) -> Tuple[int, List[str], str]:
         try:
             genai_old.configure(api_key=settings.GOOGLE_API_KEY)
-            model = genai_old.GenerativeModel("gemini-3-flash-preview")
+            model = genai_old.GenerativeModel("gemini-2.0-flash")
             contents = [Image.open(fp) for fp in frame_paths]
             contents.append(prompt)
             response = model.generate_content(contents)

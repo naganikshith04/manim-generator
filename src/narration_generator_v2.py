@@ -103,13 +103,13 @@ class NarrationGeneratorV2:
         if GENAI_NEW:
             client = google_genai.Client(api_key=settings.GOOGLE_API_KEY)
             response = client.models.generate_content(
-                model="gemini-3-flash-preview",
+                model="gemini-2.0-flash",
                 contents=prompt,
             )
             return response.text.strip()
         elif GENAI_OLD:
             genai_old.configure(api_key=settings.GOOGLE_API_KEY)
-            model = genai_old.GenerativeModel("gemini-3-flash-preview")
+            model = genai_old.GenerativeModel("gemini-2.0-flash")
             response = model.generate_content(prompt)
             return response.text.strip()
         else:

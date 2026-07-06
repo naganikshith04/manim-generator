@@ -38,7 +38,7 @@ class VisualLayoutValidator:
         
         # Configure Gemini
         genai.configure(api_key=google_api_key)
-        self.model = genai.GenerativeModel('gemini-3-flash-preview')
+        self.model = genai.GenerativeModel('gemini-2.0-flash')
         
     def validate_layout(self, code: str, problem_id: str, audio_duration: float = None) -> Tuple[int, list]:
         """
