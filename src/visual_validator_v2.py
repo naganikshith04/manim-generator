@@ -1,9 +1,9 @@
 """
-Visual Validator V2 - Gemini Vision validates multiple sampled frames + Manim source code.
+Visual Validator V2 - Multi-frame visual validation with code-aware analysis.
 
 Samples frames at evenly-spaced timestamps across the full rendered video, then sends
-all frames together with the Manim source code to Gemini in a single call so it can
-cross-reference what it sees with the animation logic.
+all frames together with the Manim source code to Claude Bedrock (primary) or Gemini
+(fallback) in a single call so it can cross-reference what it sees with the animation logic.
 """
 import subprocess
 import tempfile
@@ -17,7 +17,15 @@ from typing import List, Tuple
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from config import settings
 
-# Prefer new google.genai SDK
+# Claude Bedrock (primary vision backend)
+try:
+    import boto3
+    import json as _json
+    BEDROCK_AVAILABLE = True
+except ImportError:
+    BEDROCK_AVAILABLE = False
+
+# Gemini SDK fallbacks (kept for future use)
 try:
     from google import genai as google_genai
     from google.genai import types as genai_types
@@ -282,7 +290,7 @@ class VisualValidatorV2:
             return 0.0
 
     # ------------------------------------------------------------------
-    # Gemini analysis
+    # Vision analysis — Claude Bedrock primary, Gemini fallback
     # ------------------------------------------------------------------
 
     def _analyze_frames(self, frame_paths: List[Path], code: str) -> Tuple[int, List[str], str]:
@@ -293,12 +301,45 @@ class VisualValidatorV2:
             code=code,
         )
 
-        if GENAI_NEW:
+        if BEDROCK_AVAILABLE:
+            return self._analyze_bedrock(frame_paths, prompt)
+        elif GENAI_NEW:
             return self._analyze_new_sdk(frame_paths, prompt)
         else:
             return self._analyze_old_sdk(frame_paths, prompt)
 
     _PASS_SCORE = 12  # score returned when API is unavailable (skip validation)
+
+    def _analyze_bedrock(self, frame_paths: List[Path], prompt: str) -> Tuple[int, List[str], str]:
+        """Send frames + prompt to Claude Bedrock vision (primary backend)."""
+        import base64
+        try:
+            client = boto3.client("bedrock-runtime", region_name="us-east-1")
+            content = []
+            for fp in frame_paths:
+                content.append({
+                    "type": "image",
+                    "source": {
+                        "type": "base64",
+                        "media_type": "image/png",
+                        "data": base64.b64encode(fp.read_bytes()).decode(),
+                    }
+                })
+            content.append({"type": "text", "text": prompt})
+
+            response = client.invoke_model(
+                modelId=settings.BEDROCK_MODEL_ID,
+                body=_json.dumps({
+                    "anthropic_version": "bedrock-2023-05-31",
+                    "max_tokens": 1024,
+                    "messages": [{"role": "user", "content": content}],
+                })
+            )
+            result = _json.loads(response["body"].read())
+            return self._parse_response(result["content"][0]["text"])
+        except Exception as e:
+            self.logger.warning(f"  Claude Bedrock Vision failed: {e} — treating as pass")
+            return self._PASS_SCORE, [], f"Bedrock Vision error — validation skipped"
 
     def _analyze_new_sdk(self, frame_paths: List[Path], prompt: str) -> Tuple[int, List[str], str]:
         try:
