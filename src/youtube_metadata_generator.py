@@ -54,6 +54,20 @@ class YouTubeMetadataGenerator:
         
         category_type = category_context.get(category, 'education')
         
+        # Read series day number if available
+        series_day = ""
+        try:
+            import json as _json
+            from pathlib import Path as _Path
+            _sf = _Path(__file__).parent.parent / 'data' / 'series_state.json'
+            if _sf.exists():
+                _state = _json.loads(_sf.read_text())
+                _day = _state.get('day', 0)
+                if _day > 0:
+                    series_day = f" [Day {_day}/30]"
+        except Exception:
+            pass
+
         prompt = f"""Generate YouTube Shorts metadata for an educational video.
 
 **Content Details:**
@@ -62,13 +76,15 @@ class YouTubeMetadataGenerator:
 - Category: {category_type}
 - Problem: {problem_statement[:200]}
 - Answer: {answer[:100]}
+- Series marker to append at end of title: "{series_day}"
 
 **Requirements:**
-1. **Title** (40-60 characters):
+1. **Title** (40-60 characters BEFORE the series marker):
    - Catchy and click-worthy for YouTube Shorts
    - Include emotional hook or curiosity gap
    - Use numbers or questions when possible
-   - Examples: "This Math Trick Will Blow Your Mind!", "Can You Solve This in 10 Seconds?", "99% Get This Wrong!"
+   - MUST end with: {series_day}
+   - Examples: "This Math Trick Will Blow Your Mind! [Day 1/30]", "99% Get This Wrong! [Day 2/30]"
    
 2. **Description** (150-200 words):
    - Start with an engaging hook

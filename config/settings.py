@@ -26,6 +26,16 @@ TOGETHER_API_KEY = os.getenv("TOGETHER_API_KEY", "")
 AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
 YOUTUBE_CLIENT_SECRETS = os.getenv("YOUTUBE_CLIENT_SECRETS", "client_secrets.json")
 
+# Instagram settings (Meta Graph API)
+INSTAGRAM_ACCESS_TOKEN = os.getenv("INSTAGRAM_ACCESS_TOKEN", "")
+INSTAGRAM_USER_ID      = os.getenv("INSTAGRAM_USER_ID", "")
+
+# TikTok settings (Content Posting API v2)
+TIKTOK_ACCESS_TOKEN   = os.getenv("TIKTOK_ACCESS_TOKEN", "")
+TIKTOK_REFRESH_TOKEN  = os.getenv("TIKTOK_REFRESH_TOKEN", "")
+TIKTOK_CLIENT_KEY     = os.getenv("TIKTOK_CLIENT_KEY", "")
+TIKTOK_CLIENT_SECRET  = os.getenv("TIKTOK_CLIENT_SECRET", "")
+
 # AI Agents Configuration
 USE_AI_GENERATION = os.getenv("USE_AI_GENERATION", "true").lower() == "true"
 MANIM_CODE_AGENT = os.getenv("MANIM_CODE_AGENT", "claude_bedrock")  # claude, claude_bedrock, gemini, together

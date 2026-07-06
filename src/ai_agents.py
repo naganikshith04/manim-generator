@@ -323,6 +323,13 @@ PROBLEM DETAILS:
 
 CRITICAL REQUIREMENTS (MUST FOLLOW OR CODE WILL BE REJECTED):
 
+0. HOOK RULE — FRAME 1 MUST HAVE MOTION:
+   - NEVER start with a blank/dark screen and then fade text in
+   - Frame 1 (the very first frame) must show something already moving or appearing
+   - Use GrowFromCenter, Flash, DrawBorderThenFill, or SpinInFromNothing on a shape FIRST
+   - Shape animation must start before any text appears
+   - This is non-negotiable: viewers swipe away in <0.5 seconds if frame 1 is static
+
 1. Scene class: "MathShort_{problem['id']}"
 
 2. Vertical format config at top:
@@ -359,19 +366,24 @@ CRITICAL REQUIREMENTS (MUST FOLLOW OR CODE WILL BE REJECTED):
 COMPLETE WORKING TEMPLATE (FOLLOW THIS PATTERN):
 
 ```python
-# SECTION 1: HOOK
+# SECTION 1: HOOK — CRITICAL: Motion must exist in frame 1. Never start on blank screen.
+# Start with shape already animating BEFORE any text appears.
+# Viewer's first frame must show something moving — this prevents swipe-away.
+
+# Step 1a: Shape bursts into existence immediately (frame 1 = motion)
+shape = Circle(radius=1.8, color=BLUE).shift(DOWN*1.5)
+self.play(GrowFromCenter(shape), run_time=0.4)  # Fast — visual impact in first 0.5s
+self.play(shape.animate.set_color(YELLOW).scale(1.1), run_time=0.3)
+
+# Step 1b: Title slams in after shape is established
 hook_title = Text("Amazing Math Fact!", font_size=52, color=YELLOW, weight=BOLD, width=6.5)
-hook_title.to_edge(UP, buff=0.8)  # Top of screen
+hook_title.to_edge(UP, buff=0.8)
+self.play(Write(hook_title), run_time=0.6)
 
 hook_subtitle = Text("Can you solve this?", font_size=42, color=WHITE, width=6)
-hook_subtitle.next_to(hook_title, DOWN, buff=0.5)  # Below title
-
-# Create shape (positioned separately)
-shape = Circle(radius=1.5, color=BLUE).shift(DOWN*1.5)
-
-self.play(Write(hook_title), Create(shape))
-self.play(FadeIn(hook_subtitle))
-self.wait(2)
+hook_subtitle.next_to(hook_title, DOWN, buff=0.5)
+self.play(FadeIn(hook_subtitle), run_time=0.4)
+self.wait(1.5)
 self.play(FadeOut(hook_title), FadeOut(hook_subtitle), FadeOut(shape))
 
 # SECTION 2: PROBLEM

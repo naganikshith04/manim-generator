@@ -67,7 +67,7 @@ class PipelineV2:
     def __init__(self, skip_validate: bool = False):
         self.problem_gen    = ProblemGenerator()
         self.problem_scorer = ProblemScorer()
-        self.narration_gen  = NarrationGeneratorV2(backend="gemini")
+        self.narration_gen  = NarrationGeneratorV2(backend="claude_bedrock")  # gemini 403'd, direct key 401'd
         self.audio_gen      = AudioGeneratorV2(voice="female_us")
         self.code_gen       = CodeGeneratorV2()
         self.assembler      = VideoAssemblerV2()

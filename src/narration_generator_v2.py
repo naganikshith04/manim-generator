@@ -29,6 +29,13 @@ try:
 except ImportError:
     ANTHROPIC_AVAILABLE = False
 
+try:
+    import boto3
+    import json as _json
+    BOTO3_AVAILABLE = True
+except ImportError:
+    BOTO3_AVAILABLE = False
+
 
 NARRATION_PROMPT = """You are writing a 45-60 second spoken narration for a YouTube Shorts math/science video.
 The narration will be spoken aloud by a text-to-speech voice while animations play on screen.
@@ -86,6 +93,8 @@ class NarrationGeneratorV2:
             return self._generate_gemini(prompt)
         elif self.backend == "claude":
             return self._generate_claude(prompt)
+        elif self.backend == "claude_bedrock":
+            return self._generate_claude_bedrock(prompt)
         else:
             raise ValueError(f"Unknown backend: {self.backend}")
 
@@ -116,6 +125,25 @@ class NarrationGeneratorV2:
             messages=[{"role": "user", "content": prompt}],
         )
         return message.content[0].text.strip()
+
+    def _generate_claude_bedrock(self, prompt: str) -> str:
+        if not BOTO3_AVAILABLE:
+            raise ImportError("Install boto3: pip install boto3")
+        model_id = getattr(settings, "BEDROCK_MODEL_ID",
+                           "us.anthropic.claude-sonnet-4-5-20250929-v1:0")
+        client = boto3.client("bedrock-runtime", region_name=settings.AWS_REGION)
+        response = client.invoke_model(
+            modelId=model_id,
+            body=_json.dumps({
+                "anthropic_version": "bedrock-2023-05-31",
+                "max_tokens": 512,
+                "messages": [{"role": "user", "content": prompt}],
+            }),
+            contentType="application/json",
+            accept="application/json",
+        )
+        body = _json.loads(response["body"].read())
+        return body["content"][0]["text"].strip()
 
 
 # Quick test

@@ -157,7 +157,27 @@ class CodeGeneratorV2:
             if line.strip() not in ("```python", "```", "~~~python", "~~~")
         )
 
-        return raw.strip()
+        raw = raw.strip()
+
+        # Auto-inject missing stdlib imports that Claude sometimes omits
+        missing_imports = []
+        if re.search(r'\brandom\.', raw) and 'import random' not in raw:
+            missing_imports.append('import random')
+        if re.search(r'\bmath\.', raw) and 'import math' not in raw:
+            missing_imports.append('import math')
+
+        if missing_imports:
+            # Insert after 'from manim import *' line
+            lines = raw.split("\n")
+            insert_at = next(
+                (i + 1 for i, l in enumerate(lines) if l.strip().startswith('from manim') or l.strip().startswith('import manim')),
+                1
+            )
+            for imp in reversed(missing_imports):
+                lines.insert(insert_at, imp)
+            raw = "\n".join(lines)
+
+        return raw
 
     @staticmethod
     def extract_class_name(code: str, problem_id: str) -> str:

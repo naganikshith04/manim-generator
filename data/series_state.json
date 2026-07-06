@@ -1,0 +1,22 @@
+{
+  "day": 4,
+  "phase": "geometry",
+  "phase_schedule": [
+    {
+      "phase": "geometry",
+      "days": 10,
+      "category": "geometry"
+    },
+    {
+      "phase": "algebra",
+      "days": 10,
+      "category": "algebra"
+    },
+    {
+      "phase": "probability",
+      "days": 10,
+      "category": "probability"
+    }
+  ],
+  "started": "2026-07-03"
+}

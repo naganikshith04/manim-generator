@@ -246,5 +246,132 @@ def upload_videos_batch(video_files=None, privacy='public', privacy_status=None,
     return uploaded
 
 
+def upload_multi_platform_batch(
+    video_files=None,
+    problems=None,
+    platforms=None,
+    privacy="public",
+    dry_run=False,
+) -> int:
+    """
+    Upload to one or more platforms: youtube, instagram, tiktok.
+    Returns total successful uploads across all platforms.
+    """
+    from src.social_metadata_generator import SocialMetadataGenerator
+
+    platforms = platforms or ["youtube"]
+    if video_files:
+        videos = [(Path(p), Path(p).parent.name) for p in video_files if Path(p).exists()]
+    else:
+        videos = find_videos_to_upload()
+
+    if not videos:
+        print("No videos to upload.")
+        return 0
+
+    if dry_run:
+        print(f"(dry run) Would upload {len(videos)} video(s) to: {', '.join(platforms)}")
+        return len(videos)
+
+    # Load per-platform upload log
+    platform_log_path = Path("output/uploaded_platforms.json")
+    platform_log: dict = {}
+    if platform_log_path.exists():
+        try:
+            platform_log = json.loads(platform_log_path.read_text(encoding="utf-8"))
+        except Exception:
+            platform_log = {}
+
+    # Build problem map (index by problem_id for fast lookup)
+    problem_map: dict = {}
+    if problems:
+        for p in problems:
+            problem_map[p["id"]] = p
+
+    meta_gen = None  # lazy-init only if instagram/tiktok requested
+
+    total_uploaded = 0
+
+    for video_path, problem_id in videos:
+        problem = problem_map.get(problem_id) or load_problem_metadata(problem_id)
+        already = set(platform_log.get(problem_id, []))
+
+        for platform in platforms:
+            if platform in already:
+                print(f"[{platform.upper()}] Already uploaded: {problem_id} — skipping")
+                continue
+
+            success = False
+
+            # ── YouTube ──────────────────────────────────────────────────
+            if platform == "youtube":
+                try:
+                    uploader = YouTubeUploader(use_ai_metadata=True)
+                    vid_id = uploader.upload_video(video_path, problem)
+                    if vid_id:
+                        print(f"[YT] Uploaded: https://youtube.com/shorts/{vid_id}")
+                        success = True
+                except Exception as e:
+                    print(f"[YT] Error: {e}")
+
+            # ── Instagram ────────────────────────────────────────────────
+            elif platform == "instagram":
+                try:
+                    from src.instagram_uploader import InstagramUploader
+                    if meta_gen is None:
+                        meta_gen = SocialMetadataGenerator()
+                    caption = meta_gen.generate_instagram_caption(problem)
+                    ig = InstagramUploader()
+                    media_id = ig.upload_reel(video_path, caption)
+                    if media_id:
+                        print(f"[IG] Uploaded: {media_id}")
+                        success = True
+                except Exception as e:
+                    print(f"[IG] Error: {e}")
+
+            # ── TikTok ───────────────────────────────────────────────────
+            elif platform == "tiktok":
+                try:
+                    from src.tiktok_uploader import TikTokUploader
+                    if meta_gen is None:
+                        meta_gen = SocialMetadataGenerator()
+                    caption = meta_gen.generate_tiktok_caption(problem)
+                    tt = TikTokUploader()
+                    pub_id = tt.upload_video(video_path, caption)
+                    if pub_id:
+                        print(f"[TT] Uploaded: {pub_id}")
+                        success = True
+                except Exception as e:
+                    print(f"[TT] Error: {e}")
+
+            if success:
+                total_uploaded += 1
+                already.add(platform)
+                platform_log[problem_id] = list(already)
+
+        # Persist after each video to survive partial runs
+        platform_log_path.parent.mkdir(parents=True, exist_ok=True)
+        platform_log_path.write_text(json.dumps(platform_log, indent=2), encoding="utf-8")
+
+    # Keep legacy uploaded_videos.json in sync for YouTube
+    if "youtube" in platforms:
+        yt_log = Path("output/uploaded_videos.json")
+        uploaded_ids = []
+        if yt_log.exists():
+            try:
+                uploaded_ids = json.loads(yt_log.read_text())
+            except Exception:
+                pass
+        new_yt = [
+            pid for pid, plats in platform_log.items()
+            if "youtube" in plats and pid not in uploaded_ids
+        ]
+        uploaded_ids.extend(new_yt)
+        yt_log.write_text(json.dumps(uploaded_ids, indent=2))
+
+    print(f"\n✅ Multi-platform upload done: {total_uploaded} total uploads")
+    return total_uploaded
+
+
 if __name__ == "__main__":
     main()

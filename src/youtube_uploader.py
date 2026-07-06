@@ -33,7 +33,11 @@ except ImportError:
 class YouTubeUploader:
     """Upload videos to YouTube using the Data API"""
     
-    SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+    SCOPES = [
+        "https://www.googleapis.com/auth/youtube.upload",
+        "https://www.googleapis.com/auth/youtube.force-ssl",
+        "https://www.googleapis.com/auth/yt-analytics.readonly",
+    ]
     
     def __init__(self, use_ai_metadata=True):
         if not YOUTUBE_API_AVAILABLE:
@@ -70,7 +74,7 @@ class YouTubeUploader:
                     settings.YOUTUBE_CLIENT_SECRETS,
                     self.SCOPES
                 )
-                creds = flow.run_local_server(port=0)
+                creds = flow.run_console()
             
             # Save credentials for next run
             with open(token_file, 'wb') as token:
