@@ -104,6 +104,27 @@ CRITICAL RULES — FOLLOW EXACTLY OR THE VIDEO WILL BE REJECTED
    BETWEEN BEATS: self.play(FadeOut(*self.mobjects)) to clear the stage
              before each new concept section
 
+7d. Graph / DiGraph LAYOUT RULES (DSA / tree / network topics)
+   VALID layouts only — anything else raises ValueError at render:
+     "spring"          — default, works for any graph (use this when unsure)
+     "circular"        — nodes in a circle
+     "kamada_kawai"    — force-directed, visually balanced
+     "tree"            — hierarchical; REQUIRES root_vertex= kwarg
+     "partite"         — bipartite/k-partite; REQUIRES partitions= kwarg
+     "random"          — random positions
+     "shell"           — concentric circles
+
+   ❌ BANNED layouts: "linear", "hierarchical", "layered", "grid", "dot"
+      (these do NOT exist in Manim and will crash at render)
+
+   Tree example:
+     g = Graph([0,1,2,3], [(0,1),(0,2),(1,3)],
+               layout="tree", root_vertex=0,
+               layout_scale=2.5)
+
+   Safe default for DSA:
+     g = Graph(vertices, edges, layout="spring", layout_scale=2.5)
+
 7c. 3D SCENES — USE WHEN YOUR TOPIC BENEFITS FROM DEPTH/ROTATION
    When to use 3D: point clouds, vector spaces, surfaces, network embeddings,
    PCA/dimensionality reduction, physics fields, 3D geometry.
@@ -334,6 +355,9 @@ You MAY:
 
 If the error is *inside* a rich element (e.g. TransformMatchingTex submobject
 mismatch, Graph layout KeyError), FIX THAT ELEMENT — do not delete it.
+
+Graph layout fix: VALID layouts are spring, circular, kamada_kawai, tree (needs root_vertex=), partite (needs partitions=), random, shell.
+❌ "linear", "hierarchical", "layered", "grid" do NOT exist — replace with "spring" or "tree".
 
 Your fixed code must contain at least one of [{rich_list}] inside self.play()
 or as an updater (≥1, same bar as attempt 1).
