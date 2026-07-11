@@ -355,9 +355,9 @@ class PipelineV2:
         ]
         logger.info(f"    Running: {' '.join(cmd)}")
         try:
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=300, encoding='utf-8', errors='replace')
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=600, encoding='utf-8', errors='replace')
         except subprocess.TimeoutExpired:
-            logger.error("    ❌ Manim timed out (300s)")
+            logger.error("    ❌ Manim timed out (600s)")
             return None
         except FileNotFoundError:
             logger.error("    ❌ manim not found — is it installed?")
