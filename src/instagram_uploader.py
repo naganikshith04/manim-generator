@@ -74,9 +74,26 @@ class InstagramUploader:
             )
 
     # ──────────────────────────────────────────────────────────────────────
-    def upload_reel(self, video_path: Path, caption: str) -> Optional[str]:
+    def upload_reel(self, video_path: Path, caption: str, retries: int = 2) -> Optional[str]:
         """
-        Upload a Reel to Instagram.
+        Upload a Reel to Instagram.  Retries up to `retries` times on failure
+        (PROCESSING_FAILED is often transient — a fresh container fixes it).
+
+        Returns:
+            media_id string on success, None on all attempts exhausted.
+        """
+        for attempt in range(1, retries + 1):
+            result = self._upload_reel_once(video_path, caption)
+            if result:
+                return result
+            if attempt < retries:
+                print(f"[IG] Retry {attempt}/{retries - 1} after 30s...")
+                time.sleep(30)
+        return None
+
+    def _upload_reel_once(self, video_path: Path, caption: str) -> Optional[str]:
+        """
+        Single upload attempt — called by upload_reel.
 
         Returns:
             media_id string on success, None on failure.
@@ -143,23 +160,27 @@ class InstagramUploader:
 
         # ── Step 3: Poll container status ──────────────────────────────────
         print("[IG] Step 3/4: Waiting for processing...")
-        for attempt in range(18):   # up to 90s
+        for attempt in range(30):   # up to 150s (Meta can be slow)
             time.sleep(5)
             status_resp = requests.get(
                 f"{self.API_BASE}/{container_id}",
-                params={"fields": "status_code", "access_token": self.access_token},
+                params={"fields": "status_code,error_message,error_type", "access_token": self.access_token},
                 timeout=15,
             )
-            status_code = status_resp.json().get("status_code", "UNKNOWN")
-            print(f"[IG]   [{attempt+1}] status: {status_code}")
+            resp_json = status_resp.json()
+            status_code = resp_json.get("status_code", "UNKNOWN")
+            error_msg   = resp_json.get("error_message", "")
+            error_type  = resp_json.get("error_type", "")
+            print(f"[IG]   [{attempt+1}] status: {status_code}" + (f" | {error_type}: {error_msg}" if error_msg else ""))
 
             if status_code == "FINISHED":
                 break
-            elif status_code in ("ERROR", "EXPIRED"):
-                print(f"[IG] ❌ Container failed: {status_code}")
+            elif status_code in ("ERROR", "EXPIRED", "PROCESSING_FAILED"):
+                print(f"[IG] ❌ Container failed: {status_code} — {error_type}: {error_msg}")
                 return None
+            # IN_PROGRESS / PUBLISHED / UNKNOWN → keep polling
         else:
-            print("[IG] ❌ Timed out waiting for container processing")
+            print("[IG] ❌ Timed out waiting for container processing (150s)")
             return None
 
         # ── Step 4: Publish ────────────────────────────────────────────────
