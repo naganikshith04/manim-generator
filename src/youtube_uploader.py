@@ -1,6 +1,7 @@
 """
 YouTube upload module using YouTube Data API v3
 """
+import json
 import os
 from pathlib import Path
 from typing import Optional, Dict
@@ -31,7 +32,15 @@ except ImportError:
 
 
 class YouTubeUploader:
-    """Upload videos to YouTube using the Data API"""
+    """Upload videos to YouTube using the Data API.
+    
+    Multi-channel support:
+      channel_name = "math" | "cs" | "ai" (default: "math")
+      Tokens:   token_{channel}.pickle
+      Secrets:  client_secrets_{channel}.json
+      Falls back to legacy token.pickle / client_secrets.json when
+      channel-specific files are not present.
+    """
     
     SCOPES = [
         "https://www.googleapis.com/auth/youtube.upload",
@@ -39,20 +48,37 @@ class YouTubeUploader:
         "https://www.googleapis.com/auth/yt-analytics.readonly",
     ]
     
-    def __init__(self, use_ai_metadata=True):
+    def __init__(self, use_ai_metadata=True, channel_name: str = "math"):
         if not YOUTUBE_API_AVAILABLE:
             raise ImportError("YouTube API dependencies not installed. Run: pip install google-api-python-client google-auth-oauthlib")
         
+        self.channel_name = channel_name.lower()
         self.credentials = None
         self.youtube = None
         self.use_ai_metadata = use_ai_metadata
         self.metadata_generator = YouTubeMetadataGenerator() if use_ai_metadata else None
         self._authenticate()
     
+    def _token_file(self) -> Path:
+        """Return channel-specific token path, falling back to legacy."""
+        channel_token = settings.PROJECT_ROOT / f"token_{self.channel_name}.pickle"
+        if channel_token.exists():
+            return channel_token
+        # Legacy fallback (single-channel setups)
+        return settings.PROJECT_ROOT / "token.pickle"
+
+    def _secrets_file(self) -> Path:
+        """Return channel-specific secrets path, falling back to legacy."""
+        channel_secrets = settings.PROJECT_ROOT / f"client_secrets_{self.channel_name}.json"
+        if channel_secrets.exists():
+            return channel_secrets
+        # Legacy fallback
+        return Path(settings.YOUTUBE_CLIENT_SECRETS)
+
     def _authenticate(self):
-        """Authenticate with YouTube API"""
+        """Authenticate with YouTube API (channel-aware)"""
         creds = None
-        token_file = settings.PROJECT_ROOT / "token.pickle"
+        token_file = self._token_file()
         
         # Load saved credentials
         if token_file.exists():
@@ -64,25 +90,28 @@ class YouTubeUploader:
             if creds and creds.expired and creds.refresh_token:
                 creds.refresh(Request())
             else:
-                if not Path(settings.YOUTUBE_CLIENT_SECRETS).exists():
+                secrets_file = self._secrets_file()
+                if not secrets_file.exists():
                     raise FileNotFoundError(
-                        f"YouTube client secrets file not found: {settings.YOUTUBE_CLIENT_SECRETS}\n"
-                        "Please download from Google Cloud Console and save as client_secrets.json"
+                        f"YouTube client secrets not found: {secrets_file}\n"
+                        f"For channel '{self.channel_name}', create client_secrets_{self.channel_name}.json\n"
+                        "Download from Google Cloud Console → OAuth 2.0 credentials."
                     )
                 
                 flow = InstalledAppFlow.from_client_secrets_file(
-                    settings.YOUTUBE_CLIENT_SECRETS,
+                    str(secrets_file),
                     self.SCOPES
                 )
                 creds = flow.run_console()
             
-            # Save credentials for next run
-            with open(token_file, 'wb') as token:
+            # Save credentials for next run (channel-specific file)
+            out_token = settings.PROJECT_ROOT / f"token_{self.channel_name}.pickle"
+            with open(out_token, 'wb') as token:
                 pickle.dump(creds, token)
         
         self.credentials = creds
         self.youtube = build('youtube', 'v3', credentials=creds)
-        print("[OK] Successfully authenticated with YouTube API")
+        print(f"[OK] Authenticated with YouTube API — channel: {self.channel_name}")
     
     def upload_video(self, video_path: Path, problem: Dict, 
                     publish_at: Optional[str] = None) -> Optional[str]:
@@ -238,6 +267,87 @@ Subscribe for daily math shorts.
         
         return video_ids
     
+    # ── Playlist management ───────────────────────────────────────────────
+
+    PLAYLIST_STATE_FILE = Path(__file__).parent.parent / "data" / "playlist_state.json"
+
+    def _load_playlist_state(self) -> dict:
+        if self.PLAYLIST_STATE_FILE.exists():
+            try:
+                return json.loads(self.PLAYLIST_STATE_FILE.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        return {}
+
+    def _save_playlist_state(self, state: dict):
+        self.PLAYLIST_STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        self.PLAYLIST_STATE_FILE.write_text(
+            json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+
+    def get_or_create_series_playlist(
+        self,
+        name: str = "30 Days of Math Shorts",
+        description: str = "30-day math challenge — one Shorts video per day covering Geometry, Algebra, and Probability.",
+        key: str = "series_playlist_id",
+    ) -> Optional[str]:
+        """
+        Return cached playlist ID, or create a new public playlist and cache it.
+        `key` allows multiple named playlists in the same state file.
+        """
+        state = self._load_playlist_state()
+        if key in state:
+            return state[key]
+
+        try:
+            body = {
+                "snippet": {
+                    "title": name,
+                    "description": description,
+                    "defaultLanguage": "en",
+                },
+                "status": {"privacyStatus": "public"},
+            }
+            response = self.youtube.playlists().insert(
+                part="snippet,status", body=body
+            ).execute()
+            playlist_id = response["id"]
+            print(f"[OK] Created playlist '{name}': https://www.youtube.com/playlist?list={playlist_id}")
+
+            state[key] = playlist_id
+            state[f"{key}_name"] = name
+            state[f"{key}_created_at"] = __import__('datetime').datetime.now().isoformat()[:10]
+            self._save_playlist_state(state)
+            return playlist_id
+
+        except HttpError as e:
+            print(f"[ERROR] Failed to create playlist: {e}")
+            return None
+
+    def add_video_to_playlist(
+        self, playlist_id: str, video_id: str, position: Optional[int] = None
+    ) -> bool:
+        """
+        Append `video_id` to `playlist_id`.
+        Silently ignores duplicate-insert errors (HTTP 409).
+        """
+        try:
+            resource_id = {"kind": "youtube#video", "videoId": video_id}
+            snippet = {"playlistId": playlist_id, "resourceId": resource_id}
+            if position is not None:
+                snippet["position"] = position
+            self.youtube.playlistItems().insert(
+                part="snippet", body={"snippet": snippet}
+            ).execute()
+            print(f"[OK] Added {video_id} to playlist {playlist_id}")
+            return True
+        except HttpError as e:
+            if e.resp.status == 409:
+                print(f"[INFO] {video_id} already in playlist — skipping")
+                return True
+            print(f"[ERROR] Failed to add {video_id} to playlist: {e}")
+            return False
+
     def update_video(self, video_id: str, title: Optional[str] = None,
                     description: Optional[str] = None,
                     tags: Optional[list] = None) -> bool:

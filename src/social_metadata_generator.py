@@ -32,6 +32,29 @@ class SocialMetadataGenerator:
         category = problem.get("category", "math")
         hook     = problem.get("hook", problem.get("title", "Math challenge"))
 
+        # Read series day number if available (per-channel state)
+        series_day = ""
+        try:
+            import json as _json
+            from pathlib import Path as _Path
+            _cat = category.lower() if category else ''
+            _ai_cats = {'ai','machine_learning','neural_networks','deep_learning','transformers','llms','nlp','computer_vision','reinforcement_learning'}
+            _cs_cats = {'dsa','data_structures','algorithms','systems','os','networking','databases','computer_science'}
+            if _cat in _ai_cats:
+                _state_file = 'series_state_ai.json'
+            elif _cat in _cs_cats:
+                _state_file = 'series_state_cs.json'
+            else:
+                _state_file = 'series_state.json'
+            _sf = _Path(__file__).parent.parent / 'data' / _state_file
+            if _sf.exists():
+                _state = _json.loads(_sf.read_text())
+                _day = _state.get('day', 0)
+                if _day > 0:
+                    series_day = f"[Day {_day}/30]"
+        except Exception:
+            pass
+
         prompt = f"""Generate an Instagram Reels caption for an educational math short video.
 
 Video content:
@@ -39,11 +62,13 @@ Video content:
 - Topic: {problem.get('title', '')}
 - Category: {category}
 - Problem: {problem.get('problem_statement', '')[:200]}
+- Series marker to prepend: "{series_day}"
 
 Requirements:
-1. 2-3 sentence caption. Conversational, curiosity-driven. Ends with a question or call-to-action like "Drop your answer below! 👇"
-2. Emojis are fine (1-2 per sentence max).
-3. Blank line, then 20-25 hashtags starting with #MathShorts.
+1. Start the caption with: {series_day} (if provided, put it on its own line at the very top)
+2. 2-3 sentence caption. Conversational, curiosity-driven. Ends with a question or call-to-action like "Drop your answer below! 👇"
+3. Emojis are fine (1-2 per sentence max).
+4. Blank line, then 20-25 hashtags starting with #MathShorts.
    Mix: niche (#MathShorts #MathDaily #MathTok), broad (#Education #STEM #Learning), engagement (#FYP #Viral #Trending).
 
 Output ONLY the caption + hashtag block, nothing else:"""
@@ -59,7 +84,11 @@ Output ONLY the caption + hashtag block, nothing else:"""
                 }),
             )
             text = json.loads(resp["body"].read())["content"][0]["text"]
-            return text.strip()[:2200]
+            text = text.strip()
+            # Ensure day tag is present if we have one
+            if series_day and not text.startswith(series_day):
+                text = f"{series_day}\n{text}"
+            return text[:2200]
         except Exception as e:
             print(f"[IGMeta] Fallback due to: {e}")
             return self._fallback_instagram(problem)

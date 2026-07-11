@@ -81,7 +81,7 @@ def generate_category_batch(category, count, workers, max_retries=3):
         print(f"\n[Attempt {attempts}] Generating {remaining} video(s) from {category}...")
         
         cmd = [
-            "python3",
+            sys.executable,
             "generate_supervised_parallel.py",
             "--count", str(remaining),
             "--workers", str(workers),
@@ -212,7 +212,7 @@ def main():
             
             privacy = "public"  # default for cron runs
             
-            cmd = ["python3", "upload_all_videos.py", "--privacy", privacy]
+            cmd = [sys.executable, "upload_all_videos.py", "--privacy", privacy]
             
             try:
                 subprocess.run(cmd, check=True)

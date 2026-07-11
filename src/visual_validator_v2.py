@@ -110,6 +110,15 @@ SECONDARY CHECKS (review across all frames)
 • Do animations stay within the safe content zone (top 65% of frame)?
 
 ════════════════════════════════════════════════════════
+COMPLEXITY IS NOT A FAULT
+════════════════════════════════════════════════════════
+Scene complexity is not a defect. Judge ONLY actual spatial failures: overlap,
+cutoff, and subtitle zone intrusion. A complex scene with Axes, Graph, or
+equation morphs that has clean layout MUST score higher than a sparse text-only
+scene. Do NOT reward emptiness. "Be strict" means strict about spatial failures,
+not strict about richness.
+
+════════════════════════════════════════════════════════
 SCORING (out of 15)
 ════════════════════════════════════════════════════════
 
@@ -117,8 +126,9 @@ SCORING (out of 15)
   Mathematical clarity     (0–5)  — equations and shapes visible, correct, and readable
   Visual progression       (0–3)  — content builds coherently across frames
 
-Score below 8 = REJECTED and code is regenerated. Be strict.
-A single obvious overlap in the centre of the frame is a major readability failure, not a minor issue.
+Score below 8 triggers repair (not full regeneration). Be strict about spatial
+failures only. A single obvious overlap in the centre of the frame is a major
+readability failure — but a complex scene with clean layout is a success.
 
 ════════════════════════════════════════════════════════
 RESPONSE FORMAT (use exactly — do not add extra sections)
@@ -126,7 +136,10 @@ RESPONSE FORMAT (use exactly — do not add extra sections)
 
 SCORE: <n>/15
 ISSUES: <comma-separated short issue phrases, or "none">
-FEEDBACK: <2–4 sentences citing specific element names or code patterns with actionable fixes>
+REPAIRS:
+- Expected: <what should be happening> / Observed: <what the frames show> / Suggested: <specific code fix, e.g. "change .move_to(ORIGIN) to .next_to(title, DOWN, buff=0.5) in the axes setup">
+- (one line per distinct spatial issue; omit section if ISSUES is "none")
+FEEDBACK: <1–2 sentences summary — cite variable names or code patterns where possible>
 """
 
 
@@ -386,17 +399,28 @@ class VisualValidatorV2:
         if score_match:
             score = min(15, max(0, int(score_match.group(1))))
 
-        issues_match = re.search(r"ISSUES:\s*(.+?)(?=\nFEEDBACK:|\Z)", text, re.IGNORECASE | re.DOTALL)
+        issues_match = re.search(r"ISSUES:\s*(.+?)(?=\nREPAIRS:|\nFEEDBACK:|\Z)", text, re.IGNORECASE | re.DOTALL)
         if issues_match:
             raw = issues_match.group(1).strip()
-            # Accept comma-separated or newline-separated items
             for item in re.split(r"[,\n]", raw):
                 item = item.strip().lstrip("-•* ")
                 if item and item.lower() != "none" and len(item) > 3:
                     issues.append(item)
 
+        # REPAIRS: structured Expected/Observed/Suggested lines — include verbatim
+        # in the feedback string so fix() receives them as repair instructions.
+        repairs_match = re.search(r"REPAIRS:\s*(.+?)(?=\nFEEDBACK:|\Z)", text, re.IGNORECASE | re.DOTALL)
+        repairs_text = ""
+        if repairs_match:
+            repairs_text = repairs_match.group(1).strip()
+
         fb_match = re.search(r"FEEDBACK:\s*(.+)", text, re.IGNORECASE | re.DOTALL)
         if fb_match:
-            feedback = fb_match.group(1).strip()
+            fb = fb_match.group(1).strip()
+            # Prepend structured repairs so fix() gets the full picture
+            feedback = (f"REPAIR INSTRUCTIONS:\n{repairs_text}\n\nSUMMARY: {fb}"
+                        if repairs_text else fb)
+        elif repairs_text:
+            feedback = f"REPAIR INSTRUCTIONS:\n{repairs_text}"
 
         return score, issues, feedback

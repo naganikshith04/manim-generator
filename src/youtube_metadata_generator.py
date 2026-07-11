@@ -54,12 +54,21 @@ class YouTubeMetadataGenerator:
         
         category_type = category_context.get(category, 'education')
         
-        # Read series day number if available
+        # Read series day number if available (per-channel state)
         series_day = ""
         try:
             import json as _json
             from pathlib import Path as _Path
-            _sf = _Path(__file__).parent.parent / 'data' / 'series_state.json'
+            _cat = category.lower() if category else ''
+            _ai_cats = {'ai','machine_learning','neural_networks','deep_learning','transformers','llms','nlp','computer_vision','reinforcement_learning'}
+            _cs_cats = {'dsa','data_structures','algorithms','systems','os','networking','databases','computer_science'}
+            if _cat in _ai_cats:
+                _state_file = 'series_state_ai.json'
+            elif _cat in _cs_cats:
+                _state_file = 'series_state_cs.json'
+            else:
+                _state_file = 'series_state.json'
+            _sf = _Path(__file__).parent.parent / 'data' / _state_file
             if _sf.exists():
                 _state = _json.loads(_sf.read_text())
                 _day = _state.get('day', 0)

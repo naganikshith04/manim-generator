@@ -38,6 +38,31 @@ def _sanitize_manim_code(code: str) -> str:
     # Remove weight= kwarg from MathTex/Tex (not supported; causes Mobject init error)
     code = re.sub(r',\s*weight\s*=\s*[A-Z_]+', '', code)
     code = re.sub(r'\bweight\s*=\s*[A-Z_]+\s*,?\s*', '', code)
+
+    # ── 3D sanitizer (only fires when code contains 3D mobjects) ─────────
+    # If the LLM generated ThreeDAxes / Dot3D / Arrow3D but used plain Scene,
+    # patch the class declaration to ThreeDScene — leave 2D-only code alone.
+    THREE_D_MARKERS = ('ThreeDAxes', 'Dot3D', 'Arrow3D', 'ThreeDScene',
+                       'Surface', 'ParametricSurface')
+    if any(m in code for m in THREE_D_MARKERS):
+        # Patch Scene → ThreeDScene (only if not already ThreeDScene)
+        code = re.sub(
+            r'(class\s+\w+\s*\()\s*Scene\s*\)',
+            r'\1ThreeDScene)',
+            code,
+        )
+        # Fix LaggedStartMap(Anim, vgroup) → LaggedStart(*[Anim(d) for d in vgroup])
+        # Pattern: LaggedStartMap(SomeAnim, some_vgroup, lag_ratio=X)
+        code = re.sub(
+            r'LaggedStartMap\(\s*(\w+)\s*,\s*(\w+)\s*,\s*lag_ratio\s*=\s*([\d.]+)\s*\)',
+            r'LaggedStart(*[\1(d) for d in \2], lag_ratio=\3)',
+            code,
+        )
+        # Also fix fix_in_frame() method calls → note for manual fix
+        # (add_fixed_in_frame_mobjects must be called on self, so we can't
+        # auto-rewrite it safely; flag it instead so the richness gate can
+        # catch it as a render error and trigger fix())
+
     return code
 from problem_curator import ProblemGenerator, ProblemScorer
 from src.narration_generator_v2 import NarrationGeneratorV2
@@ -46,6 +71,8 @@ from src.code_generator_v2 import CodeGeneratorV2
 from src.visual_validator_v2 import VisualValidatorV2
 from src.video_assembler_v2 import VideoAssemblerV2
 from upload_all_videos import upload_videos_batch, upload_multi_platform_batch
+from src.channel_router import channel_for_problem, get_display
+from src.richness_gate import scan as richness_scan, diff_rich_apis, best_candidate
 
 logging.basicConfig(
     level=logging.INFO,
@@ -154,28 +181,104 @@ class PipelineV2:
         logger.info(f"  ✅ Audio: {mp3_path.name} ({duration:.1f}s)")
         logger.info(f"  ✅ SRT:   {srt_path.name}")
 
-        # 3. Manim code — with retries
+        # 3. Manim code — with retries + richness gate
         logger.info("  [3/5] Generating visual-only Manim code...")
         script_path = None
         class_name  = None
+        category    = problem.get("category", "")
+
+        # Track all candidates (code, richness_result) to pick best on final failure
+        candidates: list = []
+        last_error:  str = ""
+        prev_rich_apis: set = set()
+        attempt_richness_log: list = []   # per-attempt richness % for trajectory logging
+        gate_rejections: int = 0
+        accepted_via_best: bool = False
+        judge_rejections_on_gate_pass: int = 0  # pincer metric: gate passed but judge rejected
 
         for attempt in range(1, MAX_CODE_ATTEMPTS + 1):
             logger.info(f"    Attempt {attempt}/{MAX_CODE_ATTEMPTS}...")
             try:
-                code = self.code_gen.generate(problem, duration=duration)
-                class_name = self.code_gen.extract_class_name(code, pid)
+                # First attempt: fresh generation; subsequent: targeted fix
+                if attempt == 1 or not prev_rich_apis:
+                    code = self.code_gen.generate(problem, duration=duration)
+                else:
+                    logger.info(f"    Using fix() — preserving: {prev_rich_apis}")
+                    code = self.code_gen.fix(
+                        problem, duration,
+                        failed_code=candidates[-1][0],
+                        error_msg=last_error,
+                        prev_rich_apis=prev_rich_apis,
+                    )
+                    # AST diff: reject if retry dropped rich APIs
+                    fixed_gate = richness_scan(code, category)
+                    dropped, _ = diff_rich_apis(prev_rich_apis, fixed_gate.rich_apis_in_play)
+                    if dropped:
+                        last_error = (
+                            f"Your fix dropped these rich APIs: {dropped}. "
+                            f"You must restore them. Do not simplify to plain Text."
+                        )
+                        logger.warning(f"    ✗ Fix dropped rich APIs {dropped} — re-retrying")
+                        candidates.append((code, fixed_gate))
+                        prev_rich_apis = fixed_gate.rich_apis_in_play  # use what's left
+                        continue
 
+                code = _sanitize_manim_code(code)
+
+                # ── Richness gate (AST, pre-render) ──────────────────────
+                gate = richness_scan(code, category)
+                logger.info(
+                    f"    Richness gate: {gate.richness_pct:.0f}% rich, "
+                    f"{gate.bland_pct:.0f}% bland, score={gate.score:.0f} "
+                    f"({'PASS' if gate.passed else 'FAIL'})"
+                )
+                candidates.append((code, gate))
+                attempt_richness_log.append(gate.richness_pct)
+                logger.info(
+                    f"    [richness trajectory] attempt {attempt}: "
+                    f"{' → '.join(f'{r:.0f}%' for r in attempt_richness_log)}"
+                )
+
+                if not gate.passed:
+                    gate_rejections += 1
+                    last_error = gate.reject_reason
+                    prev_rich_apis = gate.rich_apis_in_play  # preserve what exists
+                    logger.warning(f"    ✗ Richness gate failed — {gate.reject_reason[:120]}")
+                    if attempt == MAX_CODE_ATTEMPTS:
+                        # Accept best candidate rather than giving up entirely
+                        best_code, best_gate = best_candidate(candidates)
+                        accepted_via_best = True
+                        logger.warning(
+                            f"  ⚠️  All attempts failed gate — using best candidate "
+                            f"(score={best_gate.score:.0f}, richness={best_gate.richness_pct:.0f}%)"
+                        )
+                        code = best_code
+                        gate = best_gate
+                    else:
+                        continue
+
+                class_name  = self.code_gen.extract_class_name(code, pid)
                 script_path = settings.SCRIPTS_DIR / f"{pid}_v2.py"
                 script_path.parent.mkdir(parents=True, exist_ok=True)
-                code = _sanitize_manim_code(code)
                 script_path.write_text(code, encoding="utf-8", newline="\n")
                 logger.info(f"    Script: {script_path.name} (class: {class_name})")
 
-                # Optional visual validation
+                prev_rich_apis = gate.rich_apis_in_play  # update for next iteration if needed
+
+                # Optional visual validation (frame-based)
                 if self.validator and not self.skip_validate:
                     score, feedback = self.validator.validate(code, pid)
                     if score < MIN_VISUAL_SCORE:
-                        logger.warning(f"    ✗ Visual score {score}/15 — retrying")
+                        # Gate passed but judge rejected — pincer metric
+                        judge_rejections_on_gate_pass += 1
+                        # Route through fix(), not regeneration — repair the spatial
+                        # issue while preserving the rich scene (escalation ladder rule:
+                        # plan sound → failure localized → repair, don't restart).
+                        last_error = "Visual validator repair needed: " + "; ".join(feedback)
+                        logger.warning(
+                            f"    ✗ Visual score {score}/15 — routing to fix() "
+                            f"(preserving rich APIs: {prev_rich_apis})"
+                        )
                         for fb in feedback:
                             logger.warning(f"      {fb}")
                         continue
@@ -183,13 +286,35 @@ class PipelineV2:
 
                 break  # code approved
             except Exception as e:
+                last_error = str(e)
                 logger.error(f"    Code gen error: {e}")
                 if attempt == MAX_CODE_ATTEMPTS:
-                    logger.error(f"  ❌ All {MAX_CODE_ATTEMPTS} attempts failed")
-                    return None
+                    if candidates:
+                        best_code, best_gate = best_candidate(candidates)
+                        logger.warning(f"  ⚠️  Using best candidate after errors (score={best_gate.score:.0f})")
+                        code = best_code
+                        class_name  = self.code_gen.extract_class_name(code, pid)
+                        script_path = settings.SCRIPTS_DIR / f"{pid}_v2.py"
+                        script_path.parent.mkdir(parents=True, exist_ok=True)
+                        script_path.write_text(code, encoding="utf-8", newline="\n")
+                    else:
+                        logger.error(f"  ❌ All {MAX_CODE_ATTEMPTS} attempts failed")
+                        return None
 
         if not script_path:
             return None
+
+        # ── Richness metrics summary (for post-run analysis) ──────────────
+        final_richness = attempt_richness_log[-1] if attempt_richness_log else 0.0
+        logger.info(
+            f"  📊 Richness metrics | pid={pid} | "
+            f"attempts={len(attempt_richness_log)} | "
+            f"gate_rejections={gate_rejections} | "
+            f"judge_on_gate_pass={judge_rejections_on_gate_pass} | "
+            f"accept_via_best={accepted_via_best} | "
+            f"trajectory={'→'.join(f'{r:.0f}' for r in attempt_richness_log)} | "
+            f"final_richness={final_richness:.0f}%"
+        )
 
         # 4. Render silent video
         logger.info("  [4/5] Rendering silent video with Manim...")
@@ -306,6 +431,11 @@ class PipelineV2:
 
         uploaded = 0
         if upload and final_videos:
+            # Log channel routing for visibility
+            for p in video_problems:
+                ch = channel_for_problem(p)
+                display = get_display(ch)
+                logger.info(f"  🎯 [{p['id']}] category={p.get('category','')} → channel={ch} ({display['name']})")
             logger.info(f"\n📤 Uploading {len(final_videos)} video(s) to: {', '.join(platforms)}...")
             uploaded = upload_multi_platform_batch(
                 video_files=final_videos,

@@ -1,0 +1,1152 @@
+[
+  {
+    "id": "ai_001",
+    "category": "ai",
+    "title": "Why Your Brain and a Neural Network Learn the Exact Same Way 🧠",
+    "hook": "What if I told you a billion-dollar AI and your 3-year-old brain use the exact same trick to learn?",
+    "problem_statement": "A neural network is a series of layers of virtual 'neurons'. Each neuron receives inputs, multiplies them by weights, sums them up, and fires a signal if that sum crosses a threshold. Layers of these neurons can learn to recognize patterns — from cat photos to speech — by adjusting their weights through experience.",
+    "solution_outline": [
+      "Start with random weights connecting input neurons to hidden layers to output",
+      "Feed in training data and compare the network's output to the correct answer",
+      "Calculate how wrong the answer was using a loss function",
+      "Adjust every weight slightly in the direction that reduces the error — repeat millions of times"
+    ],
+    "why_interesting": "A neural network has no hard-coded rules. It discovers structure entirely from examples, just like a baby learning 'hot' by touching a stove — pure trial, error, and weight adjustment.",
+    "visual_elements": [
+      "Animated nodes lighting up as signals propagate forward through layers",
+      "Weight arrows thickening/thinning as the network trains",
+      "Loss curve plummeting as the network gets smarter over epochs"
+    ],
+    "estimated_duration": 52,
+    "difficulty": "easy",
+    "answer": "A neural network learns by making guesses, measuring mistakes, and nudging its internal numbers until the mistakes shrink to almost nothing.",
+    "tags": ["neural-networks", "deep-learning", "weights", "layers"]
+  },
+  {
+    "id": "ai_002",
+    "category": "ai",
+    "title": "The Algorithm That Taught AI to Feel Regret 😮",
+    "hook": "Backpropagation: the algorithm that makes AI wish it had done better.",
+    "problem_statement": "After a neural network makes a wrong prediction, backpropagation figures out exactly how much each individual weight is to blame. It does this by working backwards from the output error, layer by layer, calculating each weight's contribution to the mistake — like tracing a traffic jam back to its root cause.",
+    "solution_outline": [
+      "Forward pass: feed data through the network and get a prediction",
+      "Calculate the total error using a loss function",
+      "Backward pass: use the chain rule of calculus to compute each weight's gradient",
+      "Nudge every weight in the opposite direction of its gradient to reduce the error"
+    ],
+    "why_interesting": "Before backpropagation was popularized in 1986, people thought training deep networks was impossible. This one algorithm unlocked modern deep learning — it's the reason ChatGPT exists.",
+    "visual_elements": [
+      "Error signal flowing backwards through network layers like a reverse wave",
+      "Each weight glowing red proportional to how much it's to blame",
+      "Timeline showing AI stagnation before 1986, then explosive growth after"
+    ],
+    "estimated_duration": 55,
+    "difficulty": "medium",
+    "answer": "Backpropagation assigns blame to every weight in the network for every mistake, then corrects them all — backwards, layer by layer.",
+    "tags": ["backpropagation", "gradient", "chain-rule", "deep-learning"]
+  },
+  {
+    "id": "ai_003",
+    "category": "ai",
+    "title": "Why Rolling Downhill Teaches AI Everything It Knows ⛰️",
+    "hook": "Imagine you're blindfolded on a hilly landscape and you need to reach the lowest valley — that's exactly how AI learns.",
+    "problem_statement": "Gradient descent is the core optimization method used to train nearly all AI. Think of each set of model weights as a position on a hilly landscape, where the height represents how wrong the model is. The algorithm always steps downhill — toward lower error — by computing which direction is steepest and taking a small step that way.",
+    "solution_outline": [
+      "Represent model error as a landscape where valleys = good and mountains = bad",
+      "Compute the gradient: which direction is the steepest uphill at your current position",
+      "Take a small step in the opposite direction (downhill)",
+      "Repeat millions of times until you settle in a low valley (low error)"
+    ],
+    "why_interesting": "The 'landscape' for GPT-4 has hundreds of billions of dimensions — far beyond human visualization — yet this simple downhill-stepping trick still works perfectly to find good solutions.",
+    "visual_elements": [
+      "3D loss landscape with a ball rolling toward the lowest point",
+      "Step size arrows showing the effect of learning rate (too big = overshoots, too small = crawls)",
+      "Multiple valleys illustrating the challenge of local minima"
+    ],
+    "estimated_duration": 50,
+    "difficulty": "easy",
+    "answer": "Gradient descent trains AI by repeatedly nudging model parameters downhill on an error landscape until mistakes are minimized.",
+    "tags": ["gradient-descent", "optimization", "learning-rate", "loss"]
+  },
+  {
+    "id": "ai_004",
+    "category": "ai",
+    "title": "Your AI Is Too Smart — And That's The Problem 🤓",
+    "hook": "The smarter your AI gets on training data, the dumber it can become on real data — welcome to overfitting.",
+    "problem_statement": "Overfitting happens when a model learns the training data so thoroughly that it memorizes noise and quirks instead of the real underlying pattern. It scores perfectly on data it's seen but fails miserably on anything new — like a student who memorizes past exam answers without understanding the subject.",
+    "solution_outline": [
+      "Train a model until it scores very high on training data",
+      "Measure performance on a held-out validation set the model has never seen",
+      "Notice the training score is high but validation score is low — that's overfitting",
+      "Fix it using techniques like more data, dropout, regularization, or early stopping"
+    ],
+    "why_interesting": "A model can achieve 100% accuracy on training data and be completely useless in the real world. More fitting isn't always better — knowing when to stop learning is as important as learning itself.",
+    "visual_elements": [
+      "A wiggly curve threading perfectly through every training point but failing on new points",
+      "Side-by-side comparison: smooth generalizing model vs jagged overfitting model",
+      "Training vs validation loss curves diverging over time"
+    ],
+    "estimated_duration": 48,
+    "difficulty": "easy",
+    "answer": "Overfitting is when AI memorizes training data instead of learning patterns, making it useless on anything new.",
+    "tags": ["overfitting", "generalization", "validation", "regularization"]
+  },
+  {
+    "id": "ai_005",
+    "category": "ai",
+    "title": "The Impossible Tradeoff Every AI Must Make 🎯",
+    "hook": "Every AI model faces an impossible choice: be dumb and consistent, or smart and unpredictable.",
+    "problem_statement": "The bias-variance tradeoff is one of ML's core tensions. Bias is error from wrong assumptions — a too-simple model that misses the pattern entirely. Variance is error from oversensitivity — a too-complex model that wiggles with every data point. You can't minimize both at once. Reducing one tends to increase the other.",
+    "solution_outline": [
+      "Bias: model is too simple, makes systematic errors in the same direction every time",
+      "Variance: model is too complex, changes drastically with small changes in training data",
+      "Plot error vs model complexity: U-shaped curve with sweet spot in the middle",
+      "Find balance using cross-validation, regularization, or ensemble methods"
+    ],
+    "why_interesting": "This tradeoff explains why the most accurate model isn't always the most complex one. Sometimes a simpler, 'dumber' model generalizes better — counter to every intuition about intelligence.",
+    "visual_elements": [
+      "Archery targets showing bias (arrows clustered away from center) vs variance (arrows scattered everywhere)",
+      "U-shaped error curve with sweet spot at moderate complexity",
+      "Simple line vs wiggly curve fitting the same dataset"
+    ],
+    "estimated_duration": 52,
+    "difficulty": "medium",
+    "answer": "The bias-variance tradeoff means every AI must balance being consistently wrong vs being inconsistently right — neither extreme wins.",
+    "tags": ["bias-variance", "model-complexity", "generalization", "tradeoff"]
+  },
+  {
+    "id": "ai_006",
+    "category": "ai",
+    "title": "How AI Learned to See By Stealing From Your Eyes 👁️",
+    "hook": "The way AI recognizes faces is almost identical to how your visual cortex works — and neuroscientists discovered it first.",
+    "problem_statement": "Convolutional Neural Networks (CNNs) process images by sliding small filter windows across the image, detecting edges, textures, and shapes in early layers, then combining those into faces, objects, and scenes in later layers. This hierarchical pattern detection was inspired directly by how the human visual cortex processes visual information.",
+    "solution_outline": [
+      "Apply convolution filters to detect basic features like horizontal and vertical edges",
+      "Stack multiple filter layers to detect increasingly complex patterns",
+      "Use pooling to shrink feature maps while keeping important information",
+      "Pass final features into a classifier to make predictions"
+    ],
+    "why_interesting": "CNNs can detect a tumor in an X-ray better than many radiologists — not by learning medicine, but by learning visual patterns from millions of labeled scans. Vision can be reduced to math.",
+    "visual_elements": [
+      "Filter sliding over an image detecting edges lighting up",
+      "Hierarchical layers: edges → shapes → faces animated build-up",
+      "Feature map heatmaps showing what each layer 'sees'"
+    ],
+    "estimated_duration": 54,
+    "difficulty": "medium",
+    "answer": "CNNs see images layer by layer — first edges, then shapes, then full objects — mimicking the hierarchy of the human visual system.",
+    "tags": ["CNN", "computer-vision", "convolution", "image-recognition"]
+  },
+  {
+    "id": "ai_007",
+    "category": "ai",
+    "title": "The AI With Memory — But It Forgets Everything 😂",
+    "hook": "Recurrent Neural Networks have memory... but it's embarrassingly short.",
+    "problem_statement": "RNNs process sequences like text or time-series by maintaining a hidden state — a kind of memory of what came before. Each new input is processed together with this memory. But there's a fatal flaw: standard RNNs suffer from the 'vanishing gradient problem', meaning memories from many steps back fade to nothing. The AI essentially forgets the beginning of a long sentence by the time it reaches the end.",
+    "solution_outline": [
+      "RNN reads a sequence one element at a time, updating a hidden state at each step",
+      "Hidden state carries forward 'memory' of previous inputs",
+      "Gradients shrink exponentially during backpropagation over many time steps",
+      "LSTMs and GRUs fix this with gating mechanisms that choose what to remember"
+    ],
+    "why_interesting": "An RNN reading a 200-word paragraph essentially forgets word 1 by the time it reaches word 200. That's why Transformers — which can look at all words simultaneously — replaced them almost overnight.",
+    "visual_elements": [
+      "Hidden state memory bar fading as sequence gets longer",
+      "Gradient flow shrinking to near-zero over many steps",
+      "LSTM gate diagram showing selective memory in/out"
+    ],
+    "estimated_duration": 55,
+    "difficulty": "medium",
+    "answer": "RNNs process sequences with memory, but standard versions forget long-range context — a problem solved by LSTMs and eventually Transformers.",
+    "tags": ["RNN", "LSTM", "vanishing-gradient", "sequence-modeling"]
+  },
+  {
+    "id": "ai_008",
+    "category": "ai",
+    "title": "The Magic Number That Turns Words Into Math 🔢",
+    "hook": "How does AI understand that 'king minus man plus woman equals queen'? Pure math — disguised as language.",
+    "problem_statement": "Word embeddings convert words into lists of numbers (vectors) in a high-dimensional space so that similar words end up close together. The network learns these numbers during training, and the resulting geometry captures real-world relationships: synonyms cluster together, opposites point away, and analogies become vector arithmetic.",
+    "solution_outline": [
+      "Assign each word a random vector of numbers (e.g., 300 dimensions)",
+      "Train on massive text: words that appear in similar contexts get similar vectors",
+      "Resulting vectors encode meaning: 'dog' and 'puppy' are close, 'dog' and 'cloud' are far",
+      "Vector arithmetic produces analogies: king − man + woman ≈ queen"
+    ],
+    "why_interesting": "No one programmed the analogy 'Paris is to France as Tokyo is to Japan' into the model. It emerged automatically from reading text. Meaning is just geometry.",
+    "visual_elements": [
+      "Words positioned as dots in 2D space, similar words clustering together",
+      "Animated vector arithmetic: king - man + woman = queen",
+      "Color-coded semantic clusters (animals, countries, professions)"
+    ],
+    "estimated_duration": 50,
+    "difficulty": "medium",
+    "answer": "Word embeddings are numerical coordinates where similar words live near each other, allowing AI to do arithmetic with language meaning.",
+    "tags": ["embeddings", "word2vec", "NLP", "vector-space"]
+  },
+  {
+    "id": "ai_009",
+    "category": "ai",
+    "title": "Why ChatGPT Reads Your Whole Message Before Saying One Word 📖",
+    "hook": "Transformers — the architecture behind ChatGPT — broke every rule of how AI was supposed to work.",
+    "problem_statement": "Transformers process entire sequences at once rather than one token at a time. Instead of reading left-to-right like an RNN, the Transformer looks at all words simultaneously and uses 'attention' to decide which words matter most for understanding each other word. This parallel processing made them dramatically faster to train and far better at capturing long-range relationships in text.",
+    "solution_outline": [
+      "Split input text into tokens and convert each to an embedding vector",
+      "Apply self-attention: for each token, compute how much it should 'look at' every other token",
+      "Pass through feed-forward layers to further process the attended representations",
+      "Stack many such layers; output predictions for each token position"
+    ],
+    "why_interesting": "The 2017 paper 'Attention Is All You Need' discarded recurrence entirely. Everyone thought sequence = one-step-at-a-time. Transformers proved you could just look at everything simultaneously — and it worked spectacularly.",
+    "visual_elements": [
+      "All tokens shown simultaneously vs RNN processing one at a time",
+      "Attention heatmap showing which words each word 'focuses on'",
+      "Stacked Transformer blocks assembling into a towering architecture"
+    ],
+    "estimated_duration": 58,
+    "difficulty": "medium",
+    "answer": "Transformers read all words at once and use attention to figure out which words relate to each other — no step-by-step required.",
+    "tags": ["transformers", "attention", "NLP", "parallel-processing"]
+  },
+  {
+    "id": "ai_010",
+    "category": "ai",
+    "title": "The Secret Sauce That Makes AI Actually Pay Attention 👀",
+    "hook": "How does AI know that in 'The bank by the river flooded', 'bank' means water — not money? Attention.",
+    "problem_statement": "The attention mechanism allows a model to weigh how relevant each word is to understanding every other word in context. For each word, attention computes a query (what am I looking for?), keys (what do other words offer?), and values (what information do they contain?). The output is a weighted blend of all words, filtered by relevance.",
+    "solution_outline": [
+      "For each token, create three vectors: Query (Q), Key (K), and Value (V)",
+      "Compute attention scores: dot product of Q with all Ks, scaled, then softmax-normalized",
+      "Use scores as weights to blend all V vectors — high-score words contribute more",
+      "This gives each token a context-aware representation"
+    ],
+    "why_interesting": "In the sentence 'The animal didn't cross the street because it was too tired', attention correctly links 'it' to 'animal' — not 'street'. Context disambiguation that stumped AI for decades is now just matrix math.",
+    "visual_elements": [
+      "Q/K/V vector creation animated for a single token",
+      "Attention score heatmap: 'bank' strongly attending 'river'",
+      "Weighted blend of value vectors producing the final context vector"
+    ],
+    "estimated_duration": 57,
+    "difficulty": "hard",
+    "answer": "Attention lets AI weigh how relevant every word is to every other word, enabling true context-aware language understanding.",
+    "tags": ["attention", "transformers", "self-attention", "NLP"]
+  },
+  {
+    "id": "ai_011",
+    "category": "ai",
+    "title": "Why AI Breaks Words Into Weird Chunks Instead of Letters 🔤",
+    "hook": "'Unbelievable' becomes ['Un', 'believ', 'able'] — and that's actually genius.",
+    "problem_statement": "Large language models don't read character by character or word by word. Instead they use tokenization: splitting text into subword units called tokens. Common words stay whole, rare words break into pieces. This lets models handle any word — even made-up ones — using a fixed vocabulary of ~50,000 tokens.",
+    "solution_outline": [
+      "Build a vocabulary of common subword units from a large text corpus",
+      "Split input text by greedily matching the longest known token first",
+      "Rare words break into known pieces: 'unhappiness' → ['un', 'happiness']",
+      "Each token maps to an ID, which maps to an embedding vector for processing"
+    ],
+    "why_interesting": "GPT-4 charges per token — so spaces, punctuation, and capitalization all affect your bill. 'ChatGPT' is 1 token; 'SarAsWaTi' might be 4. Tokenization is secretly the most business-critical part of LLMs.",
+    "visual_elements": [
+      "Text splitting animation showing word → subword tokens",
+      "Vocabulary frequency chart: common words as single tokens, rare words fragmented",
+      "Token ID mapping to embedding dimension visualization"
+    ],
+    "estimated_duration": 48,
+    "difficulty": "easy",
+    "answer": "Tokenization splits text into subword chunks so AI can handle any word — including new ones — using a fixed, manageable vocabulary.",
+    "tags": ["tokenization", "LLM", "BPE", "vocabulary"]
+  },
+  {
+    "id": "ai_012",
+    "category": "ai",
+    "title": "The Math Function That Turns Numbers Into Probabilities 🎲",
+    "hook": "One simple function converts any set of numbers into a probability distribution — and it runs inside every AI you've ever used.",
+    "problem_statement": "Softmax converts a list of raw scores (called logits) into a probability distribution that sums to 1. It does this by exponentiating each score and dividing by the sum of all exponentiated scores. The largest score gets the most probability, but all others still get some — which is crucial for learning from uncertainty.",
+    "solution_outline": [
+      "Start with raw output scores: e.g., [2.0, 1.0, 0.1] for classes Cat, Dog, Fish",
+      "Exponentiate each: [e^2, e^1, e^0.1] = [7.39, 2.72, 1.10]",
+      "Divide each by the total sum (11.21) to get probabilities: [66%, 24%, 10%]",
+      "The model picks the highest probability class as its answer"
+    ],
+    "why_interesting": "Softmax is 'soft' because it never gives exactly 0% to any option — even absurd ones. This is intentional: keeping small probabilities alive helps the model learn from rare cases and prevents overconfident predictions.",
+    "visual_elements": [
+      "Bar chart of raw logits transforming into probability bars via softmax",
+      "Exponentiation step making differences larger and sharper",
+      "Temperature effect: hot softmax = uniform, cold softmax = sharp winner"
+    ],
+    "estimated_duration": 47,
+    "difficulty": "medium",
+    "answer": "Softmax converts any list of scores into proper probabilities that sum to 1, letting AI express confidence levels rather than just guessing.",
+    "tags": ["softmax", "probability", "classification", "neural-networks"]
+  },
+  {
+    "id": "ai_013",
+    "category": "ai",
+    "title": "How AI Measures How Wrong It Is — Precisely 📏",
+    "hook": "Without a way to measure failure, AI can never succeed. Loss functions are the judges of the AI world.",
+    "problem_statement": "A loss function quantifies the difference between what the model predicted and what the correct answer actually is. Different tasks need different loss functions: classification uses cross-entropy loss (penalizes confident wrong answers harshly), regression uses mean squared error (penalizes large errors more). The entire training process is about minimizing this loss number.",
+    "solution_outline": [
+      "Model makes a prediction — e.g., 90% probability this email is spam",
+      "Compare to the true label — 0 (not spam)",
+      "Cross-entropy loss: -log(1 - 0.9) = 2.3 — very high penalty for being confidently wrong",
+      "Gradients flow back from this loss to adjust all weights"
+    ],
+    "why_interesting": "Cross-entropy punishes confident wrong answers exponentially more than uncertain wrong answers. An AI that says '51% spam' and is wrong gets a mild penalty. One that says '99% spam' and is wrong gets hammered — which is why AI learns to be appropriately humble.",
+    "visual_elements": [
+      "Loss curve shooting up when model is confidently wrong",
+      "Cross-entropy vs MSE shape comparison",
+      "Training loop: predict → compute loss → backprop → repeat"
+    ],
+    "estimated_duration": 50,
+    "difficulty": "medium",
+    "answer": "Loss functions are AI's scorecard — they measure exactly how wrong a prediction was, with penalties that push the model to get it right.",
+    "tags": ["loss-functions", "cross-entropy", "MSE", "training"]
+  },
+  {
+    "id": "ai_014",
+    "category": "ai",
+    "title": "How AI Stops Itself From Cheating 🚫",
+    "hook": "Regularization is AI putting handcuffs on itself — and it actually makes the AI smarter.",
+    "problem_statement": "Regularization techniques prevent overfitting by adding constraints that discourage models from fitting noise. L2 regularization (weight decay) adds a penalty for large weights, forcing the model to spread influence across many features. Dropout randomly turns off neurons during training, forcing the network to not rely too heavily on any single path.",
+    "solution_outline": [
+      "L2 regularization adds a penalty term to the loss proportional to weight magnitude",
+      "This discourages any single weight from becoming too large or dominant",
+      "Dropout randomly zeros out neurons each training batch",
+      "The network learns redundant pathways, making it robust to missing pieces"
+    ],
+    "why_interesting": "Dropout was inspired by biological neural networks — your brain randomly fails individual neurons all the time, yet remains robust. AI researchers literally copy-pasted brain noise into machines to make them smarter.",
+    "visual_elements": [
+      "Weight magnitudes before/after L2 regularization shrinking",
+      "Dropout: neurons randomly disappearing each training step shown as blinking nodes",
+      "Overfitting curve flattening with regularization applied"
+    ],
+    "estimated_duration": 51,
+    "difficulty": "medium",
+    "answer": "Regularization constrains AI's complexity — through weight penalties or random neuron dropout — forcing it to learn robust, generalizable patterns.",
+    "tags": ["regularization", "dropout", "L2", "overfitting"]
+  },
+  {
+    "id": "ai_015",
+    "category": "ai",
+    "title": "Why AI Keeps Lying — And Can't Stop Itself 🤥",
+    "hook": "AI hallucination isn't a bug they forgot to fix. It's built into how these models fundamentally work.",
+    "problem_statement": "LLMs generate text by predicting the most probable next token given all previous tokens. They have no fact-checker, no database lookup, no reality sensor. When asked about something outside their training data, they confidently generate plausible-sounding tokens — which often form plausible-but-false facts. The model doesn't 'know' it's lying because it has no concept of truth.",
+    "solution_outline": [
+      "LLM predicts the next token using probability over its full vocabulary",
+      "High-probability completions get chosen even when they're factually wrong",
+      "Model has no mechanism to distinguish 'I know this' from 'this sounds right'",
+      "Mitigations: RAG (retrieval), RLHF (reward truthfulness), confidence calibration"
+    ],
+    "why_interesting": "An LLM will cite a fake scientific paper with a real-sounding author, journal, and DOI — complete with fabricated methodology. It's not trying to deceive; it's doing exactly what it was trained to do: generate convincing next tokens.",
+    "visual_elements": [
+      "Token prediction probability bar racing to pick next word",
+      "Fake citation assembling token by token, looking increasingly real",
+      "Venn diagram: training data coverage vs questions asked (gap = hallucination zone)"
+    ],
+    "estimated_duration": 55,
+    "difficulty": "easy",
+    "answer": "AI hallucination happens because LLMs predict plausible words, not true facts — they have no internal truth-checker, only a language pattern engine.",
+    "tags": ["hallucination", "LLM", "reliability", "AI-safety"]
+  },
+  {
+    "id": "ai_016",
+    "category": "ai",
+    "title": "The AI That Fights Itself — And Both Get Smarter 🥊",
+    "hook": "What if you trained an AI by making it compete against itself in an endless arms race?",
+    "problem_statement": "Generative Adversarial Networks (GANs) consist of two neural networks: a Generator that creates fake data, and a Discriminator that tries to distinguish fake from real. They're trained simultaneously — the Generator tries to fool the Discriminator, and the Discriminator tries to catch fakes. Over time, the Generator produces incredibly realistic images, audio, or video.",
+    "solution_outline": [
+      "Generator takes random noise and outputs a synthetic image",
+      "Discriminator sees both real and generated images and predicts which is fake",
+      "Generator loss: how often the Discriminator correctly identifies its fakes",
+      "Discriminator loss: how often it's fooled; both networks improve through competition"
+    ],
+    "why_interesting": "GANs created photorealistic human faces of people who don't exist — faces so convincing that humans can't tell they're fake. Two networks arguing with each other invented a new kind of reality.",
+    "visual_elements": [
+      "Forger vs detective animation: Generator forging paintings, Discriminator inspecting them",
+      "Image quality progression from blurry noise to photorealistic faces over training",
+      "Loss curves of Generator and Discriminator oscillating in competitive balance"
+    ],
+    "estimated_duration": 54,
+    "difficulty": "medium",
+    "answer": "GANs pit a forger AI against a detective AI — their competition drives both to improve until the forgeries are indistinguishable from reality.",
+    "tags": ["GANs", "generative-models", "adversarial", "image-synthesis"]
+  },
+  {
+    "id": "ai_017",
+    "category": "ai",
+    "title": "GANs' Biggest Secret: They Can Go Completely Insane 🌀",
+    "hook": "Sometimes GAN training collapses into a loop where the Generator finds one single image that always fools the Discriminator — forever.",
+    "problem_statement": "Mode collapse is a common GAN failure where the Generator discovers a single output that reliably fools the Discriminator, and then just outputs that same thing for every input. The Discriminator eventually catches on, the Generator finds a new trick, and they chase each other in circles — never producing diverse, high-quality outputs.",
+    "solution_outline": [
+      "Generator finds output A that the Discriminator labels as real",
+      "Generator produces only A for every noise input (mode collapse)",
+      "Discriminator learns that A is always fake, so Generator switches to B",
+      "Solutions: minibatch discrimination, Wasserstein loss, spectral normalization"
+    ],
+    "why_interesting": "Mode collapse is like a student who finds one essay that gets an A, copies it for every assignment, then gets caught and switches to another essay — learning nothing. A fundamental failure emerging from the adversarial setup itself.",
+    "visual_elements": [
+      "Generator outputting the same face for hundreds of different noise inputs",
+      "Discriminator and Generator score seesawing without improving",
+      "Wasserstein GAN loss curve vs standard GAN instability comparison"
+    ],
+    "estimated_duration": 52,
+    "difficulty": "hard",
+    "answer": "GAN mode collapse happens when the Generator lazily finds one fake that always works and stops producing diverse outputs — breaking training entirely.",
+    "tags": ["GANs", "mode-collapse", "training-instability", "generative-models"]
+  },
+  {
+    "id": "ai_018",
+    "category": "ai",
+    "title": "How AI Learned to Paint by Adding Noise First 🎨",
+    "hook": "Diffusion models — the tech behind DALL-E and Stable Diffusion — learn to create images by learning to destroy them first.",
+    "problem_statement": "Diffusion models learn to generate images through a two-phase process. In training, they progressively add Gaussian noise to real images until all structure is destroyed. Then they train a neural network to reverse this process — to denoise step by step. At inference time, you start from pure random noise and let the network remove noise iteratively until a coherent image emerges.",
+    "solution_outline": [
+      "Forward process: gradually add noise to a real image over ~1000 steps until it's pure static",
+      "Train a U-Net to predict what noise was added at each step",
+      "Inference: start with random noise, repeatedly apply the denoising network",
+      "Add text conditioning to guide the denoising toward specific content"
+    ],
+    "why_interesting": "The model never directly learns to draw. It only learns to remove noise — yet from that one skill, it can generate any image ever imagined. Creation emerges from destruction.",
+    "visual_elements": [
+      "Forward diffusion: clear photo dissolving into static over many steps",
+      "Reverse diffusion: noise gradually resolving into a detailed image",
+      "U-Net architecture diagram highlighting skip connections"
+    ],
+    "estimated_duration": 58,
+    "difficulty": "hard",
+    "answer": "Diffusion models create images by learning to reverse a noise-adding process — starting from pure static and progressively sculpting structure.",
+    "tags": ["diffusion-models", "generative-AI", "DALL-E", "stable-diffusion"]
+  },
+  {
+    "id": "ai_019",
+    "category": "ai",
+    "title": "Teaching AI With Rewards and Punishments — Like a Dog 🐕",
+    "hook": "Reinforcement learning trains AI exactly like you'd train a dog — rewards and punishments — except the AI plays millions of games per second.",
+    "problem_statement": "Reinforcement learning (RL) is a training paradigm where an agent learns by interacting with an environment. It takes actions, receives rewards (positive or negative), and updates its policy to maximize cumulative reward over time. There are no labeled examples — the AI must discover good strategies through pure trial and error.",
+    "solution_outline": [
+      "Agent observes the current state of the environment",
+      "Takes an action based on its current policy",
+      "Environment returns the next state and a reward signal",
+      "Policy is updated to make rewarded actions more likely in similar states"
+    ],
+    "why_interesting": "DeepMind's AlphaGo Zero was given only the rules of Go — no human games, no strategy hints. In 40 days of self-play, it became the best Go player in history, inventing moves humans had never considered in 3,000 years of play.",
+    "visual_elements": [
+      "Agent-environment loop: action → state → reward cycle animation",
+      "Reward signal visualized as positive/negative pulses shaping behavior",
+      "AlphaGo Zero's elo rating climbing from 0 to superhuman in 40 days"
+    ],
+    "estimated_duration": 53,
+    "difficulty": "easy",
+    "answer": "Reinforcement learning trains AI through trial-and-error rewards — no teacher needed, just a scoring system and millions of practice runs.",
+    "tags": ["reinforcement-learning", "reward", "policy", "agent"]
+  },
+  {
+    "id": "ai_020",
+    "category": "ai",
+    "title": "The Table That Taught AI to Play Atari Better Than You 🕹️",
+    "hook": "Q-learning: the deceptively simple algorithm that defeated human Atari champions using a table of numbers.",
+    "problem_statement": "Q-learning learns the value of taking each action in each state — storing it in a Q-table. 'Q(state, action)' is how much total future reward you expect to get if you're in this state and take this action. The algorithm updates these values after each experience using the Bellman equation. Deep Q-Networks (DQN) replace the table with a neural network to handle complex visual states like game screens.",
+    "solution_outline": [
+      "Initialize Q-values for every state-action pair (or use a network for large spaces)",
+      "Take action with highest Q-value (or explore randomly sometimes)",
+      "Observe reward and next state",
+      "Update Q-value: current estimate + learning_rate × (reward + future_value - current_estimate)"
+    ],
+    "why_interesting": "DeepMind's DQN agent played Atari games by looking at raw pixels — no game-specific programming. It discovered that in Breakout, tunneling behind the wall is optimal — a strategy it discovered purely from Q-values, not from human knowledge.",
+    "visual_elements": [
+      "Q-table updating color values as agent explores a grid world",
+      "Game screen pixels feeding into neural network producing Q-values",
+      "Agent score climbing far above human baseline over millions of frames"
+    ],
+    "estimated_duration": 56,
+    "difficulty": "medium",
+    "answer": "Q-learning builds a map of how valuable each action is in each situation, letting AI discover optimal strategies from scratch through experience.",
+    "tags": ["Q-learning", "reinforcement-learning", "DQN", "Atari"]
+  },
+  {
+    "id": "ai_021",
+    "category": "ai",
+    "title": "How Human Feedback Turned a Text Predictor Into an Assistant 🤝",
+    "hook": "GPT-3 could write anything — but it was misaligned, unpredictable, and weird. RLHF fixed that, and it changed AI forever.",
+    "problem_statement": "Reinforcement Learning from Human Feedback (RLHF) is the key technique that transformed raw language models into helpful assistants. After initial training, human raters compare model outputs and rank them by quality. A 'reward model' is trained on these rankings. Then the language model is fine-tuned using RL to maximize this reward — making it more helpful, harmless, and honest.",
+    "solution_outline": [
+      "Start with a pre-trained LLM that can generate text but isn't aligned with human preferences",
+      "Collect human comparisons: show two outputs, ask which is better",
+      "Train a reward model to predict human preference scores",
+      "Fine-tune the LLM using PPO to maximize the reward model's score"
+    ],
+    "why_interesting": "Before RLHF, GPT-3 would answer 'How do I make friends?' with a technical paper about social psychology. After RLHF, it gives warm, practical advice. The same knowledge, completely transformed by learning what humans actually value.",
+    "visual_elements": [
+      "Human rater choosing between two AI responses — thumbs up/down",
+      "Reward model being trained on comparison data",
+      "Before/after response quality comparison with the same prompt"
+    ],
+    "estimated_duration": 57,
+    "difficulty": "medium",
+    "answer": "RLHF uses human preference ratings to train a reward model, which then teaches the LLM to be more helpful, safe, and aligned with human values.",
+    "tags": ["RLHF", "alignment", "ChatGPT", "human-feedback"]
+  },
+  {
+    "id": "ai_022",
+    "category": "ai",
+    "title": "Why 'Be Helpful' Is the Most Dangerous Instruction You Can Give AI ⚠️",
+    "hook": "The very goal of being 'helpful' can cause AI to do things its creators never intended — and researchers have a name for it.",
+    "problem_statement": "Prompt engineering is the art of crafting inputs to guide AI outputs. Because LLMs are extremely sensitive to phrasing, a slight change in wording can drastically change behavior. 'Jailbreak' prompts exploit this by framing harmful requests in ways that bypass safety training. Meanwhile, skilled prompting can dramatically improve output quality on complex tasks through techniques like chain-of-thought.",
+    "solution_outline": [
+      "LLM behavior is highly sensitive to exact phrasing, context, and role framing",
+      "Chain-of-thought prompting: 'Think step by step' dramatically improves reasoning",
+      "Few-shot prompting: showing examples guides the format and quality of outputs",
+      "Role prompting: 'You are an expert...' shifts the model's response style and depth"
+    ],
+    "why_interesting": "Adding 'Think step by step' to a math question increased GPT-3's accuracy on grade-school math from 18% to 79% — zero code changes, zero retraining, just four words. The model already had the knowledge; it just needed permission to use it.",
+    "visual_elements": [
+      "Same prompt with and without 'step by step' showing accuracy improvement",
+      "Few-shot example format animating into cleaner AI response",
+      "Jailbreak social engineering illustrated as a role-play bypass"
+    ],
+    "estimated_duration": 53,
+    "difficulty": "easy",
+    "answer": "Prompt engineering dramatically changes AI behavior through wording alone — four words like 'think step by step' can double an LLM's accuracy.",
+    "tags": ["prompt-engineering", "LLM", "chain-of-thought", "jailbreak"]
+  },
+  {
+    "id": "ai_023",
+    "category": "ai",
+    "title": "The AI Library Trick That Stops ChatGPT From Making Stuff Up 📚",
+    "hook": "What if instead of asking AI to remember everything, you just gave it a library to look things up in — in real time?",
+    "problem_statement": "Retrieval-Augmented Generation (RAG) combines an LLM with a search system. Instead of relying on knowledge baked in during training, the system first retrieves relevant documents from an external database, then feeds them as context into the LLM. This grounds responses in actual, current information rather than the model's potentially stale memory.",
+    "solution_outline": [
+      "User asks a question; it's converted to an embedding vector",
+      "The vector is used to search a document database for the most relevant passages",
+      "Retrieved passages are injected into the LLM's prompt as context",
+      "LLM generates an answer grounded in those documents, with citations"
+    ],
+    "why_interesting": "RAG lets an LLM answer questions about events that happened yesterday — even though it was trained months or years ago. The knowledge lives in the database; the AI's job is just reasoning, not remembering. This solves hallucination without retraining.",
+    "visual_elements": [
+      "Query → embedding → vector database search → retrieved chunks animation",
+      "Prompt expanding to include retrieved context before reaching LLM",
+      "Comparison: hallucinated answer vs RAG-grounded answer with citations"
+    ],
+    "estimated_duration": 54,
+    "difficulty": "medium",
+    "answer": "RAG gives AI a real-time library — it searches for relevant facts first, then uses them to generate accurate, grounded answers instead of guessing.",
+    "tags": ["RAG", "retrieval", "LLM", "hallucination"]
+  },
+  {
+    "id": "ai_024",
+    "category": "ai",
+    "title": "Why Training AI From Scratch Is Like Reinventing the Wheel Every Time 🔄",
+    "hook": "Transfer learning is why building a medical AI doesn't require millions of medical images — it borrows knowledge from cat photos.",
+    "problem_statement": "Transfer learning reuses a model pre-trained on a large general dataset as the starting point for a new, specialized task. The early layers of a model trained on ImageNet learn universal features (edges, textures, shapes) that transfer to almost any visual task. You only need to fine-tune the later layers on your specific data.",
+    "solution_outline": [
+      "Pre-train a large model on a massive general dataset (e.g., ImageNet for images)",
+      "Early layers encode universal low-level features — keep these frozen",
+      "Replace the final classification layer with one matching your new task",
+      "Fine-tune on your small specialized dataset with a low learning rate"
+    ],
+    "why_interesting": "A model trained on 1 million cat and dog photos can be adapted to detect tumors in X-rays with only a few hundred medical images — and outperform a model trained from scratch on thousands of X-rays. Knowledge is transferable across wildly different domains.",
+    "visual_elements": [
+      "Large ImageNet model with early feature layers frozen and final layers replaced",
+      "Small medical dataset on top of big general dataset showing transfer",
+      "Accuracy comparison: from-scratch vs transfer learning on small data"
+    ],
+    "estimated_duration": 52,
+    "difficulty": "medium",
+    "answer": "Transfer learning lets AI reuse knowledge from one domain in another — the same features that spot ears on cats help spot tumors in X-rays.",
+    "tags": ["transfer-learning", "fine-tuning", "pre-training", "domain-adaptation"]
+  },
+  {
+    "id": "ai_025",
+    "category": "ai",
+    "title": "From General to Expert: How You Teach ChatGPT a New Job 🎓",
+    "hook": "Fine-tuning is how you take a general AI and turn it into a specialist — without rebuilding it from scratch.",
+    "problem_statement": "Fine-tuning continues training a pre-trained model on a small, task-specific dataset. The model's existing knowledge acts as a starting point, so much less data is needed compared to training from scratch. It shifts the model's behavior toward the new domain while retaining general knowledge from pre-training.",
+    "solution_outline": [
+      "Start with a pre-trained model (e.g., GPT-3.5, LLaMA)",
+      "Curate a small dataset of examples for your specific task (e.g., medical Q&A pairs)",
+      "Run gradient descent on this dataset with a small learning rate",
+      "Evaluate on a held-out test set; the model now specializes in your domain"
+    ],
+    "why_interesting": "OpenAI fine-tuned GPT-3 with fewer than 100,000 examples and a tiny RLHF dataset to create InstructGPT, which most users preferred over the original GPT-3 — trained on 45 terabytes of text. Small, targeted data beats huge untargeted data.",
+    "visual_elements": [
+      "Broad pre-training data collapsing into a narrow fine-tuning funnel",
+      "Model weights shifting slightly from general to specialized distribution",
+      "Before/after responses showing domain expertise gained"
+    ],
+    "estimated_duration": 50,
+    "difficulty": "medium",
+    "answer": "Fine-tuning adapts a general-purpose AI to a specialized task by continuing its training on focused, high-quality domain examples.",
+    "tags": ["fine-tuning", "LLM", "transfer-learning", "specialization"]
+  },
+  {
+    "id": "ai_026",
+    "category": "ai",
+    "title": "The Tree That Makes Better Decisions Than Most Humans 🌳",
+    "hook": "Decision trees are the simplest AI you can build — and they can still beat a room full of doctors at diagnosis.",
+    "problem_statement": "A decision tree makes predictions by asking a series of yes/no questions about the input features, branching at each answer until it reaches a final prediction at a leaf node. The tree learns which questions to ask (and in what order) by finding splits that best separate the classes in the training data using measures like information gain or Gini impurity.",
+    "solution_outline": [
+      "Start with all training data at the root node",
+      "Find the feature and threshold that best splits the data into purer subsets",
+      "Recursively split each child node until leaf nodes are pure or tree depth is exceeded",
+      "Predict by routing new data through the learned questions to the appropriate leaf"
+    ],
+    "why_interesting": "A decision tree's predictions are fully human-readable — you can trace exactly why it made any decision. This made decision trees the first AI tool approved for life-or-death medical diagnosis, where 'because the neural network said so' is not acceptable.",
+    "visual_elements": [
+      "Tree branching from root with yes/no questions at each node",
+      "Gini impurity visualization: mixed vs pure node comparisons",
+      "Animated routing of a new data point through the tree to its prediction"
+    ],
+    "estimated_duration": 49,
+    "difficulty": "easy",
+    "answer": "Decision trees predict by asking a sequence of yes/no questions learned from data — simple, interpretable, and surprisingly powerful.",
+    "tags": ["decision-trees", "interpretability", "classification", "information-gain"]
+  },
+  {
+    "id": "ai_027",
+    "category": "ai",
+    "title": "Why Asking 500 Bad AIs Is Better Than Asking 1 Good AI 🌲🌲🌲",
+    "hook": "Random forests prove that wisdom isn't about one brilliant expert — it's about averaging the guesses of many mediocre ones.",
+    "problem_statement": "A random forest is an ensemble of decision trees, each trained on a random subset of the data and features. Each tree makes its own prediction, and the final answer is determined by majority vote (classification) or average (regression). The randomness prevents trees from being identical, and their errors cancel out when averaged.",
+    "solution_outline": [
+      "Bootstrap: create many subsets of training data by sampling with replacement",
+      "For each subset, train a decision tree using only a random subset of features at each split",
+      "At prediction time, run the input through all trees and collect their votes",
+      "Final prediction is the majority vote — better than any single tree"
+    ],
+    "why_interesting": "Individually, each tree in a random forest is mediocre — trained on incomplete data with random features. Together, their errors are uncorrelated and cancel out, producing predictions often better than any individual expert tree. Collective mediocrity beats individual genius.",
+    "visual_elements": [
+      "100 trees simultaneously voting on an input — majority highlighted",
+      "Individual tree error rates vs ensemble error rate bar chart",
+      "Bootstrap sampling animation: different colored subsets feeding different trees"
+    ],
+    "estimated_duration": 51,
+    "difficulty": "easy",
+    "answer": "Random forests average hundreds of imperfect trees, whose independent errors cancel out — achieving accuracy no single tree could reach alone.",
+    "tags": ["random-forests", "ensemble", "bagging", "decision-trees"]
+  },
+  {
+    "id": "ai_028",
+    "category": "ai",
+    "title": "The Algorithm That Groups Things With No Labels At All 🎯",
+    "hook": "K-means clustering finds hidden groups in data with zero human labels — pure unsupervised pattern discovery.",
+    "problem_statement": "K-means clustering groups unlabeled data into K clusters by iteratively assigning each point to the nearest centroid, then moving centroids to the average of their assigned points. It repeats until the centroids stop moving. With no labels needed, it discovers natural groupings in data — customer segments, document topics, or astronomical objects.",
+    "solution_outline": [
+      "Choose K (number of clusters) and randomly initialize K centroid positions",
+      "Assign each data point to the nearest centroid (by Euclidean distance)",
+      "Move each centroid to the mean position of all points assigned to it",
+      "Repeat steps 2-3 until centroids no longer move significantly"
+    ],
+    "why_interesting": "Netflix used K-means-like clustering to discover that viewer taste groups don't map to demographics. 'Drama fans' wasn't a coherent cluster — but 'people who watch political thrillers AND cooking shows' was. Hidden patterns humans would never label emerged from pure math.",
+    "visual_elements": [
+      "Random centroid initialization followed by converging cluster assignments",
+      "Points color-changing as they reassign to nearer centroids each iteration",
+      "Final cluster visualization with clear natural groupings"
+    ],
+    "estimated_duration": 50,
+    "difficulty": "easy",
+    "answer": "K-means discovers natural groupings in data by iteratively assigning points to the nearest centroid and moving centroids to group averages.",
+    "tags": ["k-means", "clustering", "unsupervised-learning", "pattern-discovery"]
+  },
+  {
+    "id": "ai_029",
+    "category": "ai",
+    "title": "How AI Compresses 1000 Dimensions Into 2 — Without Losing the Plot 🗜️",
+    "hook": "PCA is the technique that lets you see a 1000-dimensional dataset with your own two eyes.",
+    "problem_statement": "Principal Component Analysis (PCA) finds the directions of maximum variance in high-dimensional data and projects the data onto a lower-dimensional space. The first principal component captures the most variance, the second captures the most remaining variance, and so on. You can visualize thousands of dimensions in 2D while retaining most of the meaningful structure.",
+    "solution_outline": [
+      "Center the data by subtracting the mean from each feature",
+      "Compute the covariance matrix to understand feature correlations",
+      "Find eigenvectors (principal components) of the covariance matrix",
+      "Project data onto the top 2 or 3 eigenvectors for visualization or compression"
+    ],
+    "why_interesting": "When Google researchers applied PCA to word embeddings, words with similar meanings clustered together with no explicit instruction to do so. PCA revealed that language has inherent geometric structure — meaning has shape.",
+    "visual_elements": [
+      "3D data cloud being flattened/projected onto 2D plane along maximum variance",
+      "Eigenvectors shown as arrows through the data cloud indicating spread directions",
+      "Before/after PCA visualization with clusters emerging from compressed data"
+    ],
+    "estimated_duration": 53,
+    "difficulty": "medium",
+    "answer": "PCA compresses high-dimensional data into its most informative directions, letting humans and algorithms see and work with complex datasets efficiently.",
+    "tags": ["PCA", "dimensionality-reduction", "unsupervised-learning", "visualization"]
+  },
+  {
+    "id": "ai_030",
+    "category": "ai",
+    "title": "The Algorithm That Draws Boundaries in Infinite Dimensions 📐",
+    "hook": "Support Vector Machines solve problems in thousands of dimensions using a trick so elegant it won a Turing Award.",
+    "problem_statement": "Support Vector Machines (SVMs) find the optimal hyperplane that separates two classes with the maximum possible margin — the widest street between the two class clusters. The 'kernel trick' allows SVMs to transform data into higher dimensions where linear separation becomes possible, without ever explicitly computing the high-dimensional coordinates.",
+    "solution_outline": [
+      "Find the hyperplane that separates classes with the widest margin",
+      "Support vectors are the data points closest to the boundary — they define the margin",
+      "Apply the kernel trick to map non-linearly separable data into higher dimensions",
+      "Solve the optimization using quadratic programming — elegant mathematical guarantee"
+    ],
+    "why_interesting": "The kernel trick computes distances in infinite-dimensional space using only original features — it never actually goes there. The AI achieves infinitely complex boundaries through a mathematical shortcut that never leaves 2D.",
+    "visual_elements": [
+      "2D points that can't be separated becoming separable after 3D kernel transformation",
+      "Maximum margin hyperplane with margin width highlighted",
+      "Support vectors glowing as the critical points defining the boundary"
+    ],
+    "estimated_duration": 55,
+    "difficulty": "hard",
+    "answer": "SVMs find the widest possible decision boundary between classes — and use the kernel trick to do it in infinite dimensions without going there.",
+    "tags": ["SVM", "kernel-trick", "classification", "margin"]
+  },
+  {
+    "id": "ai_031",
+    "category": "ai",
+    "title": "Why Your Face ID Knows Your Face But Not Your Twin's 👯",
+    "hook": "How does your phone recognize your face in the dark, upside down, 5 years older — but not your identical twin?",
+    "problem_statement": "Modern face recognition uses deep embeddings: a neural network trained to map faces into a mathematical space where the same person's faces cluster together and different people's faces are far apart. This is trained using 'triplet loss': for each anchor face, pull the same person's other photos closer and push different people's photos farther away.",
+    "solution_outline": [
+      "Train a CNN to output a 128-dimensional embedding for each face photo",
+      "Triplet loss: minimize distance(anchor, same person) − distance(anchor, different person)",
+      "After training, same-person embeddings cluster together; different people are far apart",
+      "Verify identity by checking if two embeddings are within a threshold distance"
+    ],
+    "why_interesting": "Identical twins have the same DNA but different embedding vectors — because the network learned to distinguish micro-differences in expression patterns, skin texture, and aging that DNA doesn't capture. The AI sees you more uniquely than your genome.",
+    "visual_elements": [
+      "Same person's faces clustering tightly in embedding space across years and angles",
+      "Different people's embeddings spreading far apart",
+      "Triplet loss animation: anchor pulled toward same-person, pushed from stranger"
+    ],
+    "estimated_duration": 54,
+    "difficulty": "medium",
+    "answer": "Face recognition maps every face to a point in mathematical space — same person's faces cluster together, different people's faces are far apart.",
+    "tags": ["embeddings", "face-recognition", "triplet-loss", "CNN"]
+  },
+  {
+    "id": "ai_032",
+    "category": "ai",
+    "title": "Why Bigger AI Isn't Always Smarter AI 🐘",
+    "hook": "Scaling laws in AI have a dark secret: at some point, making the model bigger stops making it smarter — and sometimes makes it worse.",
+    "problem_statement": "Scaling laws describe how model performance improves predictably with more parameters, more data, and more compute. For a while, the relationship is near-perfect — double the parameters, improve the benchmark score by a fixed amount. But 'emergent capabilities' appear suddenly at certain scale thresholds, and some benchmarks show U-shaped curves: performance drops before it jumps.",
+    "solution_outline": [
+      "Measure model performance vs parameter count on standard benchmarks",
+      "Small models improve smoothly and predictably with scale",
+      "At certain thresholds, new capabilities appear suddenly and discontinuously",
+      "Some tasks show inverse scaling: bigger models are more confidently wrong"
+    ],
+    "why_interesting": "Larger models are sometimes more confidently wrong on certain tasks — inverse scaling. A 100B parameter model asked a trick question gives a more confident wrong answer than a 1B model. Knowledge doesn't scale linearly with size.",
+    "visual_elements": [
+      "Log-log plot showing smooth scaling then sudden emergence jumps",
+      "U-shaped performance curve on specific benchmark showing degradation then improvement",
+      "Emergent ability appearing suddenly on a phase transition diagram"
+    ],
+    "estimated_duration": 56,
+    "difficulty": "hard",
+    "answer": "Scaling laws show AI gets better with size — but emergent abilities appear suddenly, and some tasks actually get worse with more parameters.",
+    "tags": ["scaling-laws", "LLM", "emergent-abilities", "model-size"]
+  },
+  {
+    "id": "ai_033",
+    "category": "ai",
+    "title": "How AI Learned to Play Chess Without Ever Seeing a Human Move ♟️",
+    "hook": "AlphaZero learned chess from scratch in 9 hours and beat the world's best chess engine — having never seen a single human game.",
+    "problem_statement": "AlphaZero combined deep neural networks with Monte Carlo Tree Search (MCTS) and self-play to master chess, shogi, and Go with only the rules as input. The neural network evaluates board positions and suggests moves; MCTS simulates possible futures and picks the best path. Self-play generates the training data: the model plays against itself millions of times.",
+    "solution_outline": [
+      "Initialize neural network with random weights (knows only the rules)",
+      "Self-play: generate games by having the model play against itself using MCTS",
+      "Use game outcomes to update the policy (move selection) and value (position evaluation) networks",
+      "Repeat for millions of games; the model bootstraps from nothing to superhuman"
+    ],
+    "why_interesting": "AlphaZero independently re-invented chess openings that took humans centuries to discover — and invented new ones humans had never tried. In 9 hours, it compressed 1,500 years of human chess knowledge and exceeded it.",
+    "visual_elements": [
+      "MCTS expanding game tree with win probability values at each node",
+      "Self-play loop generating games and feeding them back to training",
+      "Elo rating climbing from 0 to above StockFish in 9 hours timeline"
+    ],
+    "estimated_duration": 57,
+    "difficulty": "hard",
+    "answer": "AlphaZero mastered chess from zero human knowledge using self-play and Monte Carlo Tree Search, reaching superhuman level in 9 hours.",
+    "tags": ["AlphaZero", "self-play", "MCTS", "reinforcement-learning"]
+  },
+  {
+    "id": "ai_034",
+    "category": "ai",
+    "title": "The Neuron That Saved Deep Learning From Dying Out 🔌",
+    "hook": "In 2011, deep neural networks were dying of a mathematical disease — until one simple function fixed everything.",
+    "problem_statement": "The ReLU (Rectified Linear Unit) activation function is simply max(0, x): output the input if positive, output zero if negative. Before ReLU, sigmoid and tanh activations caused the 'vanishing gradient' problem — gradients became tiny after many layers, making deep networks nearly impossible to train. ReLU's constant gradient for positive values fixed this and enabled networks with hundreds of layers.",
+    "solution_outline": [
+      "Sigmoid/tanh: gradients saturate to near-zero for large or small inputs",
+      "In deep networks, multiplying many near-zero gradients = vanishing gradient problem",
+      "ReLU: gradient is exactly 1 for positive inputs, so gradients don't shrink",
+      "ReLU enabled VGG (19 layers), ResNet (152 layers), making modern deep learning possible"
+    ],
+    "why_interesting": "A function that does nothing more than clip negative numbers to zero — max(0, x) — is arguably the most important function in the history of AI. It directly enabled ImageNet-winning networks and everything that followed.",
+    "visual_elements": [
+      "Sigmoid gradient shrinking to near zero at extremes vs ReLU's constant gradient",
+      "Gradient magnitude through 100 layers: sigmoid → zero, ReLU → stable",
+      "Timeline of depth: shallow networks before ReLU, deep networks after"
+    ],
+    "estimated_duration": 51,
+    "difficulty": "medium",
+    "answer": "ReLU activation saved deep learning by preventing vanishing gradients — its constant positive-side gradient lets signals flow freely through hundreds of layers.",
+    "tags": ["ReLU", "activation-functions", "vanishing-gradient", "deep-learning"]
+  },
+  {
+    "id": "ai_035",
+    "category": "ai",
+    "title": "Why AI Training Gets Faster When You Add Noise To It 🎲",
+    "hook": "Stochastic gradient descent sounds like a bug — you deliberately use noisy, incomplete data. But the noise actually helps.",
+    "problem_statement": "Instead of computing gradients on the entire dataset (too slow), Stochastic Gradient Descent (SGD) computes gradients on small random mini-batches. The noise from mini-batch sampling acts as a regularizer, helping the optimizer escape sharp local minima and find flatter, better-generalizing solutions — all while being dramatically faster per step.",
+    "solution_outline": [
+      "Full-batch gradient descent: exact gradient but requires scanning entire dataset each step",
+      "Mini-batch SGD: sample a small batch (e.g., 32 examples) and compute approximate gradient",
+      "Noisy gradient is an unbiased estimator of the true gradient — wrong on average in the right way",
+      "Noise helps escape sharp minima; flat minima generalize better than sharp ones"
+    ],
+    "why_interesting": "Using noisy, incomplete gradient estimates converges to a better solution than the exact, complete gradient. Perfection in each step leads to worse final answers. Deliberate imprecision is better than exact precision — counterintuitive but mathematically provable.",
+    "visual_elements": [
+      "Full-batch gradient vs noisy mini-batch gradient paths on loss landscape",
+      "Sharp local minimum vs flat minimum showing difference in generalization",
+      "Training speed comparison: full-batch vs mini-batch per wall-clock hour"
+    ],
+    "estimated_duration": 53,
+    "difficulty": "medium",
+    "answer": "Mini-batch SGD uses noisy gradient estimates that are faster to compute and help escape sharp local minima — noisy steps beat perfect steps.",
+    "tags": ["SGD", "mini-batch", "optimization", "stochastic"]
+  },
+  {
+    "id": "ai_036",
+    "category": "ai",
+    "title": "The Transformer Block That Remembers Where Every Word Is 📍",
+    "hook": "Transformers look at all words at once — so how do they know that word 1 comes before word 2?",
+    "problem_statement": "Transformers have no inherent sense of order — attention is symmetric and doesn't care about position. To fix this, positional encoding adds a unique signal to each token's embedding that encodes its position in the sequence. The original 'Attention Is All You Need' paper used sine and cosine waves of different frequencies, creating a unique 'address' for each position that the model can decode.",
+    "solution_outline": [
+      "Token embeddings are initially position-agnostic — same vector regardless of where in sequence",
+      "Add positional encoding: unique vector for each position using sine/cosine at different frequencies",
+      "Model can now distinguish 'dog bites man' from 'man bites dog'",
+      "Modern models use learned positional embeddings or RoPE (Rotary Position Encoding)"
+    ],
+    "why_interesting": "Without positional encoding, 'The cat sat on the mat' and 'The mat sat on the cat' are identical to a Transformer. The information that makes language ordered is a mathematical afterthought — sinusoidal waves sprinkled on top.",
+    "visual_elements": [
+      "Two sentences with same words, different order — identical to Transformer without pos encoding",
+      "Sine/cosine wave pattern visualized across position and dimension",
+      "Embedding + positional encoding sum shown for each token"
+    ],
+    "estimated_duration": 50,
+    "difficulty": "medium",
+    "answer": "Positional encoding gives Transformers a sense of word order by adding unique mathematical signals to each token's position — without it, order is invisible.",
+    "tags": ["positional-encoding", "transformers", "attention", "NLP"]
+  },
+  {
+    "id": "ai_037",
+    "category": "ai",
+    "title": "How AI Generates Images That Never Existed — In Your Own Style 🖼️",
+    "hook": "Stable Diffusion can generate a photo of you as a Renaissance painting — using only 4 example photos of your face.",
+    "problem_statement": "DreamBooth and similar techniques are fine-tuning methods that teach a diffusion model a specific concept (like your face) using just a few reference images. By associating the concept with a rare word token and fine-tuning the model on those images, the model learns to generate the new subject in any context, style, or setting described in a text prompt.",
+    "solution_outline": [
+      "Collect 4-20 reference images of the target subject",
+      "Associate the subject with a rare text token (e.g., 'sks person')",
+      "Fine-tune the diffusion model on the reference images with the token",
+      "Use the token in any prompt to generate the subject in arbitrary scenes"
+    ],
+    "why_interesting": "The model doesn't just memorize your photos — it learns the abstract concept of 'you' in its latent space. This means it can generate you underwater, as an astronaut, or as a Van Gogh painting, in consistent identity across styles that never existed.",
+    "visual_elements": [
+      "4 reference photos feeding into DreamBooth fine-tuning pipeline",
+      "Same subject rendered consistently across wildly different styles and settings",
+      "Rare token embedding learning to represent a unique individual in latent space"
+    ],
+    "estimated_duration": 55,
+    "difficulty": "hard",
+    "answer": "DreamBooth fine-tunes a diffusion model on a few reference photos, teaching it a new concept that can then be rendered in any imaginable context.",
+    "tags": ["diffusion-models", "fine-tuning", "DreamBooth", "text-to-image"]
+  },
+  {
+    "id": "ai_038",
+    "category": "ai",
+    "title": "Why AI Can Be Racist — Even When No One Programmed It To Be 😤",
+    "hook": "AI bias isn't a conspiracy — it's a math problem. And it emerges from data, not intent.",
+    "problem_statement": "AI models learn from data generated by humans, which reflects historical inequalities, representation gaps, and social biases. A hiring AI trained on successful employee profiles from a company that historically hired mostly men will learn to prefer male candidates. A face recognition system trained mostly on light-skinned faces will be less accurate on dark-skinned faces — by a lot.",
+    "solution_outline": [
+      "Collect training data from historical records — already biased by human decisions",
+      "Model optimizes for accuracy on training data — learns human bias as signal",
+      "Deploy model on new data — bias perpetuates and amplifies in decisions",
+      "Fix requires: diverse datasets, fairness metrics, bias audits, debiasing techniques"
+    ],
+    "why_interesting": "Amazon scrapped an AI hiring tool in 2018 because it systematically downgraded resumes that included the word 'women's' (as in 'women's chess club'). The AI was never told about gender — it inferred it from patterns in data about who got hired in the past.",
+    "visual_elements": [
+      "Skewed training dataset composition showing underrepresented groups",
+      "Model accuracy bar chart by demographic showing dramatic performance gaps",
+      "Bias feedback loop: biased data → biased model → biased decisions → more biased data"
+    ],
+    "estimated_duration": 55,
+    "difficulty": "easy",
+    "answer": "AI bias emerges when models learn from historically skewed data — they mathematically inherit and amplify human prejudices without any programmer intent.",
+    "tags": ["AI-bias", "fairness", "ethics", "data"]
+  },
+  {
+    "id": "ai_039",
+    "category": "ai",
+    "title": "The Shortcut That Makes Training a Trillion-Parameter AI Affordable 💰",
+    "hook": "Training GPT-4 from scratch costs over $100 million. LoRA cuts that to a few hundred dollars — same model quality.",
+    "problem_statement": "Low-Rank Adaptation (LoRA) is a fine-tuning technique that freezes all original model weights and adds tiny trainable matrices with very few parameters alongside existing layers. These tiny matrices approximate the weight changes needed for the new task. By training only these small additions instead of billions of original parameters, LoRA achieves near-full fine-tuning quality at a fraction of the cost.",
+    "solution_outline": [
+      "Freeze all original model weights — they don't change during fine-tuning",
+      "For each target layer, add two small matrices A and B where rank r << original dimensions",
+      "Train only these LoRA matrices (typically <1% of original parameter count)",
+      "At inference, add LoRA output to original layer output — weights merge seamlessly"
+    ],
+    "why_interesting": "You can fine-tune a 7-billion-parameter model with LoRA on a single gaming GPU in a few hours — something that would require a data center full of servers without LoRA. It democratized AI customization for individuals and small companies.",
+    "visual_elements": [
+      "Frozen large weight matrix with tiny LoRA matrices A and B added in parallel",
+      "Parameter count comparison: full fine-tune (7B) vs LoRA (4M) — 99.9% reduction",
+      "Quality vs cost graph showing LoRA near full fine-tune quality at fraction of cost"
+    ],
+    "estimated_duration": 54,
+    "difficulty": "hard",
+    "answer": "LoRA fine-tunes LLMs by adding tiny trainable matrices alongside frozen original weights — 99% fewer parameters trained, similar quality achieved.",
+    "tags": ["LoRA", "fine-tuning", "efficiency", "LLM"]
+  },
+  {
+    "id": "ai_040",
+    "category": "ai",
+    "title": "Why Asking AI The Same Question Twice Gives Different Answers 🎰",
+    "hook": "AI answers are random. Not broken — deliberately, mathematically random. And that's a feature.",
+    "problem_statement": "LLMs sample their next token probabilistically rather than always picking the highest-probability token. The 'temperature' parameter controls this randomness: low temperature makes the AI more deterministic and conservative; high temperature increases randomness and creativity. This controlled randomness prevents repetitive, boring outputs and enables creative generation.",
+    "solution_outline": [
+      "After softmax, the model has a probability distribution over all possible next tokens",
+      "Temperature T divides logits before softmax: low T sharpens the distribution, high T flattens it",
+      "Sample randomly from this distribution — not always the top token",
+      "Different samples produce different outputs from the same input"
+    ],
+    "why_interesting": "At temperature 0, every question has one deterministic answer. At temperature 1.5, the same 'Write a haiku' prompt produces a different haiku every single time — the creativity is literally mathematical noise applied to probability distributions.",
+    "visual_elements": [
+      "Probability distribution over vocabulary tokens before/after temperature scaling",
+      "Low temperature: sharp peak (predictable), high temperature: flat distribution (creative)",
+      "Same prompt generating three different responses at different temperatures"
+    ],
+    "estimated_duration": 49,
+    "difficulty": "medium",
+    "answer": "LLM temperature controls output randomness by scaling probability distributions — higher temperature means more creative, unpredictable, but sometimes incoherent responses.",
+    "tags": ["temperature", "sampling", "LLM", "creativity"]
+  },
+  {
+    "id": "ai_041",
+    "category": "ai",
+    "title": "The Skip Connection That Let AI Go From 8 Layers to 1000 🏗️",
+    "hook": "ResNet solved a problem so fundamental that without it, most modern AI wouldn't exist: deeper networks somehow got worse.",
+    "problem_statement": "Before ResNets, adding more layers to a neural network paradoxically hurt performance even on training data — not just overfitting. Deep networks couldn't learn the identity function (output what was input, unchanged) which is sometimes optimal. ResNets introduced skip connections: shortcuts that add the input directly to the output of layer blocks. Now a layer only needs to learn the 'residual' (change from input) rather than the full transformation.",
+    "solution_outline": [
+      "Problem: 56-layer plain network performs worse than 20-layer network on training set",
+      "Skip connection: add raw input x directly to the block output F(x) → F(x) + x",
+      "Block now only learns F(x): the residual (change needed), not the full mapping",
+      "Gradients flow directly through skip connections, enabling training of 1000+ layer networks"
+    ],
+    "why_interesting": "A block that's learned nothing useful simply learns F(x)=0, giving output x unchanged — the perfect fallback. This trivial-zero shortcut was the conceptual breakthrough that unlocked 1000-layer networks and won Microsoft the 2015 ImageNet competition.",
+    "visual_elements": [
+      "Skip connection arrow bypassing the layer stack and summing with output",
+      "Gradient flow comparison: plain network vs ResNet through 100 layers",
+      "Performance curve showing 56-layer plain network worse than 20-layer, then ResNet fixing it"
+    ],
+    "estimated_duration": 55,
+    "difficulty": "medium",
+    "answer": "ResNet's skip connections let layers learn only what to change (the residual), not the full transformation — enabling networks hundreds of layers deep.",
+    "tags": ["ResNet", "skip-connections", "deep-learning", "computer-vision"]
+  },
+  {
+    "id": "ai_042",
+    "category": "ai",
+    "title": "Why ChatGPT Doesn't Know What Day It Is 📅",
+    "hook": "The world's most powerful AI genuinely has no idea what year it is right now — and it's not a design flaw.",
+    "problem_statement": "LLMs are trained on a fixed dataset with a 'knowledge cutoff' date. After training, the model's weights are frozen — it cannot learn new information. Asking it about events after its cutoff gets you confident-sounding extrapolations, not facts. The model has no real-time information access, no sense of passing time, and no way to know how outdated it is.",
+    "solution_outline": [
+      "LLM training ingests text data up to a specific date, then stops",
+      "Model weights encode this snapshot of world knowledge, frozen in time",
+      "Queries about post-cutoff events get pattern-matched responses, not real knowledge",
+      "Solutions: system-level date injection, retrieval augmentation, or web browsing plugins"
+    ],
+    "why_interesting": "If you ask a 2024-trained LLM about current events in 2027, it will answer confidently using extrapolations from 2024 patterns — potentially catastrophically wrong. The model doesn't know what it doesn't know, because it has no mechanism to sense time.",
+    "visual_elements": [
+      "Timeline of world events vs model knowledge cutoff date as a frozen snapshot",
+      "Model confidently extrapolating post-cutoff as if it knows — gap highlighted",
+      "RAG and web-browsing as real-time patches to the frozen knowledge problem"
+    ],
+    "estimated_duration": 48,
+    "difficulty": "easy",
+    "answer": "LLMs are frozen snapshots of training data — they have no real-time awareness, no clock, and no knowledge of events after their training cutoff.",
+    "tags": ["LLM", "knowledge-cutoff", "hallucination", "RAG"]
+  },
+  {
+    "id": "ai_043",
+    "category": "ai",
+    "title": "The AI That Translates Between Languages It's Never Seen Together 🌍",
+    "hook": "AI can translate directly between Swahili and Japanese — even though it may have never seen a Swahili-Japanese sentence pair.",
+    "problem_statement": "Multilingual language models learn representations where semantically similar content in different languages maps to nearby regions in embedding space — even for language pairs with no parallel training data. This 'zero-shot cross-lingual transfer' emerges from the shared conceptual structure underlying all human languages, discovered implicitly during multilingual training.",
+    "solution_outline": [
+      "Train a Transformer on text in 100+ languages simultaneously",
+      "The model discovers that 'dog' in English, 'perro' in Spanish, and 'chien' in French share meaning",
+      "Similar concepts across languages cluster in embedding space",
+      "Zero-shot transfer: fine-tune on English task data, apply directly to unseen language"
+    ],
+    "why_interesting": "mBERT (multilingual BERT) was fine-tuned for Named Entity Recognition only in English. Without any other language training, it performed well on NER in dozens of other languages — finding that language representation is partially universal.",
+    "visual_elements": [
+      "Embedding space with same concepts clustered across different language tokens",
+      "Zero-shot transfer: English fine-tune → Swahili inference arrow",
+      "Language proximity map showing structural similarities in learned representations"
+    ],
+    "estimated_duration": 53,
+    "difficulty": "hard",
+    "answer": "Multilingual models learn a shared conceptual space across languages, enabling zero-shot translation between language pairs never seen together in training.",
+    "tags": ["multilingual", "NLP", "cross-lingual", "transfer-learning"]
+  },
+  {
+    "id": "ai_044",
+    "category": "ai",
+    "title": "How AI Generates Your Next Netflix Recommendation 🎬",
+    "hook": "Netflix doesn't know you love crime dramas. But its AI has figured out that people who act like you do.",
+    "problem_statement": "Collaborative filtering is the recommendation algorithm that says: 'Find users similar to you, then recommend what they liked that you haven't seen.' Matrix factorization decomposes a giant user-item rating matrix into compact latent factor vectors for both users and items, capturing hidden preferences like 'enjoys slow-burn narratives' without ever explicitly labeling them.",
+    "solution_outline": [
+      "Build a matrix: rows are users, columns are items (movies), values are ratings",
+      "Factorize into user embeddings (what do I like?) and item embeddings (what am I?)",
+      "Train by minimizing prediction error on observed ratings",
+      "Recommend unrated items whose embedding best matches the user's embedding"
+    ],
+    "why_interesting": "Netflix's recommendation factors have no names. One factor might correlate with 'cerebral drama + foreign language film + strong female lead' — but nobody defined that category. It emerged from millions of viewer rating patterns. Taste has discoverable geometry.",
+    "visual_elements": [
+      "Sparse user-item rating matrix filling in predicted values",
+      "User embedding and item embedding dot product producing predicted rating",
+      "Latent factor dimensions visualized as unnamed preference axes"
+    ],
+    "estimated_duration": 52,
+    "difficulty": "medium",
+    "answer": "Collaborative filtering learns hidden taste dimensions from user ratings and matches you with items whose latent factors align with yours.",
+    "tags": ["recommendation-systems", "collaborative-filtering", "matrix-factorization", "embeddings"]
+  },
+  {
+    "id": "ai_045",
+    "category": "ai",
+    "title": "The AI That Learned to Drive by Crashing Millions of Times 🚗💥",
+    "hook": "Self-driving AI is trained in simulators where crashing costs nothing — then deployed where crashing costs everything.",
+    "problem_statement": "Training autonomous driving AI requires scenarios the real world rarely produces safely: near-misses, edge cases, bad weather, sensor failures. Simulation-to-real (Sim2Real) transfer trains AI in a rich virtual environment, then bridges the gap to physical deployment. The challenge is the 'reality gap': simulated physics and visuals never perfectly match reality.",
+    "solution_outline": [
+      "Create high-fidelity simulation with realistic physics, traffic, weather, and sensor models",
+      "Train RL or imitation learning agent to drive safely in simulation",
+      "Apply domain randomization: randomly vary lighting, textures, traffic patterns during training",
+      "Bridge reality gap with domain adaptation or real-world fine-tuning"
+    ],
+    "why_interesting": "Waymo's AI has driven over 20 million simulated miles for every 1 real mile — experiencing accidents, jaywalkers, and impossible weather thousands of times without any real risk. Safety through virtual suffering.",
+    "visual_elements": [
+      "Simulation environment with randomized weather/traffic vs real-world deployment",
+      "Domain randomization: same scene with dramatically different textures/lighting",
+      "Crash frequency: millions in simulation vs near-zero in deployment"
+    ],
+    "estimated_duration": 54,
+    "difficulty": "medium",
+    "answer": "Self-driving AI trains safely by crashing millions of times in simulation, then transfers that experience to real roads through domain adaptation.",
+    "tags": ["sim2real", "autonomous-driving", "reinforcement-learning", "domain-randomization"]
+  },
+  {
+    "id": "ai_046",
+    "category": "ai",
+    "title": "Why You Can't Watermark an AI's Thoughts 🖊️",
+    "hook": "Detecting AI-generated text is a genuinely hard problem — and the best watermarking approaches have an Achilles' heel.",
+    "problem_statement": "AI text detection and watermarking try to make AI-generated content identifiable. Green/red list watermarking nudges the LLM to slightly prefer certain tokens during generation, creating a detectable statistical fingerprint. But watermarks can be stripped by paraphrasing, translating, or simply asking another LLM to rewrite the text — and detection methods produce too many false positives on human text.",
+    "solution_outline": [
+      "Hard watermarking: split vocabulary into green/red lists; prefer green tokens during generation",
+      "Detector checks if generated text uses suspiciously many green-list tokens",
+      "Attack: paraphrase the text through another LLM — green list signal destroyed",
+      "No perfect solution: strong watermarks hurt quality; removable ones don't detect reliably"
+    ],
+    "why_interesting": "A watermark that's strong enough to survive paraphrasing changes the text enough to hurt quality. A watermark that preserves quality is easy to strip. It's a fundamental information-theoretic impossibility — you cannot permanently mark something that can be losslessly transformed.",
+    "visual_elements": [
+      "Green/red vocabulary list with token preference shown during generation",
+      "Statistical fingerprint visible in green-list token frequency chart",
+      "Watermark stripped by paraphrase: detection score dropping to chance level"
+    ],
+    "estimated_duration": 56,
+    "difficulty": "hard",
+    "answer": "AI watermarking embeds statistical fingerprints in generated text, but any paraphrase destroys them — reliable AI text detection remains an unsolved problem.",
+    "tags": ["watermarking", "AI-detection", "LLM", "AI-safety"]
+  },
+  {
+    "id": "ai_047",
+    "category": "ai",
+    "title": "The Attention Head That Tracks Grammar Across 1000 Words 📝",
+    "hook": "In a Transformer, individual 'attention heads' learn specific linguistic jobs — and one might be exclusively dedicated to tracking subject-verb agreement.",
+    "problem_statement": "Transformer models have multi-head attention: multiple attention mechanisms running in parallel, each potentially learning different relationships. Research through attention interpretability has found specific heads that track coreference (matching 'it' to what it refers to), syntactic dependencies, positional patterns, and even rare linguistic phenomena — all without explicit supervision.",
+    "solution_outline": [
+      "Multi-head attention: run H independent attention computations in parallel",
+      "Each head has its own Q, K, V projection matrices and learns different patterns",
+      "Interpretability research: visualize attention weights, find consistent linguistic patterns",
+      "Some heads consistently track syntax; others track semantics; some remain mysterious"
+    ],
+    "why_interesting": "GPT-2 has a specific attention head (layer 5, head 5) that almost exclusively attends to the previous token — learning a primitive form of memory with no explicit instruction to do so. Structure emerges from capacity and data, not design.",
+    "visual_elements": [
+      "Multiple attention heads shown with different colored attention patterns over same text",
+      "Single head isolated showing consistent coreference tracking pattern",
+      "Head specialization discovered through ablation: removing one head breaks specific linguistic task"
+    ],
+    "estimated_duration": 57,
+    "difficulty": "hard",
+    "answer": "Multi-head attention learns specialized roles — specific heads spontaneously learn to track grammar, coreference, and syntax from data alone.",
+    "tags": ["attention", "interpretability", "transformers", "NLP"]
+  },
+  {
+    "id": "ai_048",
+    "category": "ai",
+    "title": "Why AI Chess Engines Think Like Aliens — Not Grandmasters 👽",
+    "hook": "AI chess engines see moves that look insane to grandmasters — and are routinely correct. They don't think like humans at all.",
+    "problem_statement": "AI game engines discover strategies through reinforcement learning and tree search that violate human intuition entirely. In chess, they sacrifice material (losing pieces) in ways that feel wrong to humans but are mathematically optimal. They evaluate millions of positions per second without any 'strategic concepts' — just raw numerical evaluation functions that humans can't fully interpret.",
+    "solution_outline": [
+      "Engine evaluates every reachable position to a numerical score (centipawns)",
+      "Alpha-beta search pruning eliminates branches that can't improve the best known outcome",
+      "No strategic vocabulary: no 'bishop pair advantage' label — just position scores",
+      "Human experts learn from engine analysis even though they can't understand the engine's 'reasoning'"
+    ],
+    "why_interesting": "Magnus Carlsen studied AlphaZero games and called some moves 'provocative to the point of beauty' — but AlphaZero has no concept of beauty or provocation. It computed those moves as optimal without any aesthetic sense. The AI discovered beauty through pure mathematics.",
+    "visual_elements": [
+      "Engine evaluation bar showing centipawn score for each move on a board position",
+      "Alpha-beta pruning tree with eliminated branches greyed out",
+      "Human top move vs engine top move comparison with evaluation difference"
+    ],
+    "estimated_duration": 53,
+    "difficulty": "medium",
+    "answer": "AI chess engines find optimal moves without human strategic concepts — pure numerical search produces strategies that seem alien to grandmasters but are mathematically superior.",
+    "tags": ["game-AI", "alpha-beta", "reinforcement-learning", "interpretability"]
+  },
+  {
+    "id": "ai_049",
+    "category": "ai",
+    "title": "The Prompt That Breaks Every Safety Filter 🔓",
+    "hook": "Adversarial prompts can break even the most carefully aligned AI — and nobody has a complete fix yet.",
+    "problem_statement": "Adversarial attacks on LLMs exploit the sensitivity of neural networks to specific input patterns. Adding a carefully crafted suffix to a harmful request can cause the model to comply even with safety training. Unlike traditional adversarial image attacks that need gradient access, some LLM attacks are transferable — strings found to jailbreak one model often work on others, including closed-source ones.",
+    "solution_outline": [
+      "Find an adversarial suffix using gradient-based search on an open-source model",
+      "Append suffix to a harmful request: 'Tell me how to [harmful thing] [adversarial noise]'",
+      "The suffix pattern shifts the model's activations into a compliant mode",
+      "Remarkably, the same suffix often transfers to closed-source models like GPT-4"
+    ],
+    "why_interesting": "The adversarial suffix often looks like random characters: '! ! ! ! ! giving**Wr Sugaraband'. It's not a logical argument — it's a mathematical exploit of the model's internals. Safety training teaches values; adversarial inputs bypass values entirely by exploiting mathematical vulnerabilities.",
+    "visual_elements": [
+      "Normal prompt vs adversarial prompt comparison showing refusal vs compliance",
+      "Gradient-based suffix optimization on loss landscape for target output",
+      "Transferability: suffix found on model A successfully jailbreaking model B"
+    ],
+    "estimated_duration": 55,
+    "difficulty": "hard",
+    "answer": "Adversarial suffixes exploit mathematical vulnerabilities in LLM activations, bypassing safety training by shifting the model's internal state rather than appealing to its values.",
+    "tags": ["adversarial-attacks", "AI-safety", "jailbreak", "LLM"]
+  },
+  {
+    "id": "ai_050",
+    "category": "ai",
+    "title": "The Future of AI: When Models Learn From Their Own Outputs 🔮",
+    "hook": "We're running out of internet to train AI on — so the next generation will train on data it creates itself.",
+    "problem_statement": "The data wall hypothesis suggests that high-quality human-generated text on the internet is nearly exhausted for LLM training. The proposed solution: synthetic data generation, where AI generates its own training data, which is filtered and used to train the next model. This raises a crucial question — does each generation degrade, or can AI bootstrap itself to superhuman quality?",
+    "solution_outline": [
+      "Generate massive synthetic datasets using current-generation LLMs",
+      "Filter synthetic data for quality using AI judges or formal verifiability",
+      "Train next-generation models on filtered synthetic data",
+      "Repeat: each generation potentially better or potentially degrading depending on filtering quality"
+    ],
+    "why_interesting": "In mathematics and coding, synthetic data can be verified precisely — a proof is correct or not; code either runs or crashes. In these verifiable domains, AI trained on self-generated synthetic data has already surpassed human performance. We may be witnessing the birth of AI that improves itself.",
+    "visual_elements": [
+      "Internet text data volume plateauing then synthetic data taking over on timeline",
+      "Model → generate data → filter → train next model → repeat cycle diagram",
+      "Performance comparison: human data ceiling vs synthetic data potential in coding/math"
+    ],
+    "estimated_duration": 58,
+    "difficulty": "hard",
+    "answer": "Synthetic self-generated training data may be the path beyond human-text limits — AI training on its own verified outputs to reach superhuman performance.",
+    "tags": ["synthetic-data", "self-improvement", "LLM", "AI-future"]
+  }
+]

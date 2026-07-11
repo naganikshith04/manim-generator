@@ -5,6 +5,7 @@ Scans output/videos/ and uploads MP4 files with proper metadata
 import json
 from pathlib import Path
 from src.youtube_uploader import YouTubeUploader
+from src.channel_router import channel_for_problem
 import sys
 # Force UTF-8 on Windows stdout/stderr to avoid charmap errors with emoji
 if hasattr(sys.stdout, 'reconfigure'):
@@ -45,6 +46,38 @@ def load_problem_metadata(problem_id: str) -> dict:
         'answer': 'Watch the video to find out!',
         'tags': ['math', 'education', 'problem-solving']
     }
+
+# ── Series / playlist helpers ──────────────────────────────────────────────────
+def _load_series_state(channel: str = "math") -> dict:
+    fname = f"series_state_{channel}.json" if channel != "math" else "series_state.json"
+    path = Path("data") / fname
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+
+def _get_series_playlist_name(state: dict, channel: str = "math") -> str:
+    """Return a stable playlist name derived from the series state and channel."""
+    channel_labels = {
+        "math": "Math Shorts",
+        "cs":   "CS Shorts",
+        "ai":   "AI Shorts",
+    }
+    label = channel_labels.get(channel, "Shorts")
+    started = state.get("started", "")
+    if started:
+        try:
+            from datetime import datetime
+            dt = datetime.strptime(started, "%Y-%m-%d")
+            month_year = dt.strftime("%b %Y")
+            return f"30 Days of {label} — {month_year}"
+        except Exception:
+            pass
+    return f"30 Days of {label}"
+
 
 def find_videos_to_upload():
     """Find all MP4 files in output/videos/ that haven't been uploaded"""
@@ -296,6 +329,9 @@ def upload_multi_platform_batch(
         problem = problem_map.get(problem_id) or load_problem_metadata(problem_id)
         already = set(platform_log.get(problem_id, []))
 
+        # Resolve channel for this problem (math / cs / ai)
+        channel = channel_for_problem(problem)
+
         for platform in platforms:
             if platform in already:
                 print(f"[{platform.upper()}] Already uploaded: {problem_id} — skipping")
@@ -306,11 +342,52 @@ def upload_multi_platform_batch(
             # ── YouTube ──────────────────────────────────────────────────
             if platform == "youtube":
                 try:
-                    uploader = YouTubeUploader(use_ai_metadata=True)
+                    uploader = YouTubeUploader(use_ai_metadata=True, channel_name=channel)
                     vid_id = uploader.upload_video(video_path, problem)
                     if vid_id:
                         print(f"[YT] Uploaded: https://youtube.com/shorts/{vid_id}")
                         success = True
+                        # ── Add to series playlist ───────────────────────
+                        try:
+                            series_state = _load_series_state(channel)
+                            phase = series_state.get("phase", "")
+                            day  = series_state.get("day", 0)
+                            playlist_name = _get_series_playlist_name(series_state, channel)
+                            playlist_key = f"series_playlist_id_{channel}" if channel != "math" else "series_playlist_id"
+                            channel_descs = {
+                                "math": (
+                                    "30-day math challenge — one YouTube Short per day. "
+                                    "Phase 1: Geometry (Days 1–10), Phase 2: Algebra (Days 11–20), "
+                                    "Phase 3: Probability (Days 21–30)."
+                                ),
+                                "cs": (
+                                    "30-day CS challenge — one YouTube Short per day covering "
+                                    "data structures, algorithms, and computer science fundamentals."
+                                ),
+                                "ai": (
+                                    "30-day AI challenge — one YouTube Short per day covering "
+                                    "machine learning, neural networks, transformers, and LLMs."
+                                ),
+                            }
+                            playlist_desc = channel_descs.get(channel, "30-day challenge — one YouTube Short per day.")
+                            pl_id = uploader.get_or_create_series_playlist(
+                                name=playlist_name, description=playlist_desc, key=playlist_key
+                            )
+                            if pl_id:
+                                uploader.add_video_to_playlist(pl_id, vid_id)
+                            # ── Increment day counter ────────────────────
+                            try:
+                                _fname = f"series_state_{channel}.json" if channel != "math" else "series_state.json"
+                                _sp = Path("data") / _fname
+                                if _sp.exists():
+                                    _st = json.loads(_sp.read_text(encoding="utf-8"))
+                                    _st["day"] = _st.get("day", 0) + 1
+                                    _sp.write_text(json.dumps(_st, indent=2), encoding="utf-8")
+                                    print(f"[Series] {channel} day → {_st['day']}")
+                            except Exception as de:
+                                print(f"[Series] Day increment skipped: {de}")
+                        except Exception as pe:
+                            print(f"[YT] Playlist add skipped: {pe}")
                 except Exception as e:
                     print(f"[YT] Error: {e}")
 
@@ -321,7 +398,7 @@ def upload_multi_platform_batch(
                     if meta_gen is None:
                         meta_gen = SocialMetadataGenerator()
                     caption = meta_gen.generate_instagram_caption(problem)
-                    ig = InstagramUploader()
+                    ig = InstagramUploader(channel_name=channel)
                     media_id = ig.upload_reel(video_path, caption)
                     if media_id:
                         print(f"[IG] Uploaded: {media_id}")

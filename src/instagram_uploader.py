@@ -40,12 +40,36 @@ class InstagramUploader:
     API_BASE    = "https://graph.facebook.com/v21.0"
     UPLOAD_BASE = "https://rupload.facebook.com"
 
-    def __init__(self):
-        self.access_token = os.getenv("INSTAGRAM_ACCESS_TOKEN", "")
-        self.user_id      = os.getenv("INSTAGRAM_USER_ID", "")
+    def __init__(self, channel_name: str = "math"):
+        """
+        Multi-account support via channel_name: "math" | "cs" | "ai"
+
+        Env vars (set in .env):
+          INSTAGRAM_ACCESS_TOKEN_MATH  + INSTAGRAM_USER_ID_MATH
+          INSTAGRAM_ACCESS_TOKEN_CS    + INSTAGRAM_USER_ID_CS
+          INSTAGRAM_ACCESS_TOKEN_AI    + INSTAGRAM_USER_ID_AI
+
+        Falls back to legacy INSTAGRAM_ACCESS_TOKEN / INSTAGRAM_USER_ID
+        when channel-specific vars are absent.
+        """
+        self.channel_name = channel_name.upper()
+        suffix = f"_{self.channel_name}"
+
+        # Try channel-specific env vars first, fall back to legacy
+        self.access_token = (
+            os.getenv(f"INSTAGRAM_ACCESS_TOKEN{suffix}", "")
+            or os.getenv("INSTAGRAM_ACCESS_TOKEN", "")
+        )
+        self.user_id = (
+            os.getenv(f"INSTAGRAM_USER_ID{suffix}", "")
+            or os.getenv("INSTAGRAM_USER_ID", "")
+        )
+
         if not self.access_token or not self.user_id:
             raise ValueError(
-                "INSTAGRAM_ACCESS_TOKEN and INSTAGRAM_USER_ID must be set in .env\n"
+                f"Instagram credentials not found for channel '{channel_name}'.\n"
+                f"Set INSTAGRAM_ACCESS_TOKEN_{self.channel_name} and "
+                f"INSTAGRAM_USER_ID_{self.channel_name} in .env\n"
                 "See module docstring for setup instructions."
             )
 
