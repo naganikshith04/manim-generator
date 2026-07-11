@@ -437,6 +437,9 @@ class PipelineV2:
                 display = get_display(ch)
                 logger.info(f"  🎯 [{p['id']}] category={p.get('category','')} → channel={ch} ({display['name']})")
             logger.info(f"\n📤 Uploading {len(final_videos)} video(s) to: {', '.join(platforms)}...")
+            # Free Manim render memory before upload to avoid OOM SIGKILL
+            gc.collect()
+            time.sleep(10)
             uploaded = upload_multi_platform_batch(
                 video_files=final_videos,
                 problems=video_problems,

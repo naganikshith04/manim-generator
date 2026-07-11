@@ -130,25 +130,25 @@ class InstagramUploader:
 
         print(f"[IG] Container ID: {container_id}")
 
-        # ── Step 2: Upload binary data ─────────────────────────────────────
-        print("[IG] Step 2/4: Uploading video bytes...")
-        with open(video_path, "rb") as f:
-            video_bytes = f.read()
+        # ── Step 2: Upload binary data (streamed — never loads full file into RAM) ──
+        print("[IG] Step 2/4: Uploading video bytes (streaming)...")
 
         for attempt in range(3):
-            upload_resp = requests.post(
-                upload_uri,
-                headers={
-                    "Authorization":    f"Bearer {self.access_token}",
-                    "Content-Type":     "application/octet-stream",
-                    "Offset":           "0",
-                    "X-Entity-Length":  str(file_size),
-                    "X-Entity-Type":    "video/mp4",
-                    "X-Entity-Name":    video_path.name,
-                },
-                data=video_bytes,
-                timeout=300,
-            )
+            with open(video_path, "rb") as f:
+                upload_resp = requests.post(
+                    upload_uri,
+                    headers={
+                        "Authorization":    f"Bearer {self.access_token}",
+                        "Content-Type":     "application/octet-stream",
+                        "Content-Length":   str(file_size),
+                        "Offset":           "0",
+                        "X-Entity-Length":  str(file_size),
+                        "X-Entity-Type":    "video/mp4",
+                        "X-Entity-Name":    video_path.name,
+                    },
+                    data=f,          # stream from disk — no full-file read into RAM
+                    timeout=300,
+                )
             if upload_resp.status_code == 200:
                 print(f"[IG] Upload complete (HTTP {upload_resp.status_code})")
                 break
