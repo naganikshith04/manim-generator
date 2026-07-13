@@ -65,6 +65,7 @@ def _sanitize_manim_code(code: str) -> str:
 
     return code
 from problem_curator import ProblemGenerator, ProblemScorer
+from src.trend_scraper import get_trends
 from src.narration_generator_v2 import NarrationGeneratorV2
 from src.audio_generator_v2 import AudioGeneratorV2
 from src.code_generator_v2 import CodeGeneratorV2
@@ -111,19 +112,29 @@ class PipelineV2:
         logger.info(f"🎲 Selecting problems for: {categories}")
         import json as _json, random as _random
         from pathlib import Path as _Path
+        from src.channel_router import get_channel
 
         # Dedup source: ONLY uploaded_videos.json (source of truth — on YouTube)
-        # used_problems.json is unreliable (marks failures as used) — ignored
         _bank_path     = _Path(__file__).parent / 'data' / 'problems.json'
         _uploaded_path = _Path(__file__).parent / 'output' / 'uploaded_videos.json'
         _bank     = _json.loads(_bank_path.read_text()) if _bank_path.exists() else []
         _uploaded = set(_json.loads(_uploaded_path.read_text())) if _uploaded_path.exists() else set()
-        # Also skip problems selected this session (avoid same title twice in one run)
         _session_ids = set()
+
+        # ── Fetch trends once per channel type in this run ────────────────
+        _trend_cache = {}
+        def _get_trend_data(cat: str) -> dict:
+            ch = get_channel(cat)
+            if ch not in _trend_cache:
+                logger.info(f"  🔍 Fetching trends for channel: {ch}")
+                _trend_cache[ch] = get_trends(ch)
+                td = _trend_cache[ch]
+                logger.info(f"  📈 Concept: {td['concept']} | {len(td['titles'])} titles")
+            return _trend_cache[ch]
 
         approved = []
         for cat in categories:
-            # Try bank first — only skip what's actually on YouTube
+            # Try static bank first
             _candidates = [
                 p for p in _bank
                 if p.get('category', '').lower() == cat.lower()
@@ -138,21 +149,35 @@ class PipelineV2:
                 logger.info(f"  ✅ {cat} (bank): {best['title']}")
                 continue
 
-            # 2. Fall back to Gemini generation if bank exhausted
-            logger.info(f"  Bank exhausted for '{cat}' — generating with AI")
-            candidates = self.problem_gen.generate_problems(count=3, category=cat)
+            # Generate with AI — now trend-aware + concept-locked
+            td      = _get_trend_data(cat)
+            channel = get_channel(cat)
+            concept = td.get("concept") if channel in ("cs", "ai") else None
+            # concept_titles first (topic-specific), then style_titles (hook patterns)
+            hooks   = td.get("concept_titles", []) + td.get("style_titles", [])
+
+            logger.info(f"  🤖 Generating for '{cat}' | concept={concept} | {len(hooks)} trend hooks")
+            candidates = self.problem_gen.generate_problems(
+                count=3,
+                category=cat,
+                trending_hooks=hooks,
+                concept=concept,
+                channel=channel,
+            )
             if not candidates:
-                logger.error(f"  No candidates for {cat}")
+                logger.error(f"  ❌ No candidates for {cat}")
                 continue
+
             scored = sorted(
-                [(self.problem_scorer.score_problem(p)["total_score"], i, p) for i, p in enumerate(candidates)],
+                [(self.problem_scorer.score_problem(p)["total_score"], i, p)
+                 for i, p in enumerate(candidates)],
                 reverse=True
             )
             score, _, best = scored[0]
             best["quality_score"] = score
             if score >= 70:
                 approved.append(best)
-                logger.info(f"  ✅ {cat} (AI): {best['title']} ({score}/100)")
+                logger.info(f"  ✅ {cat} (AI+trends): {best['title']} ({score}/100)")
             else:
                 logger.warning(f"  ⚠️  {cat}: best score {score}/100 — skipped")
         return approved

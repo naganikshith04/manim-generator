@@ -1,5 +1,9 @@
 {
-  "day": 2,
+  "day": 5,
   "phase": "dsa",
-  "started": "2026-07-10"
+  "started": "2026-07-10",
+  "concept": "Recursion",
+  "hook": "A function that calls itself \u2014 and why that's actually elegant",
+  "search_query": "recursion explained visually shorts",
+  "manim_angle": "call stack tree building for fibonacci"
 }

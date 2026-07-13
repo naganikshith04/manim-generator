@@ -1,0 +1,218 @@
+{
+  "channel": "cs",
+  "channel_name": "Vishwakarma",
+  "style": "concept-explanation",
+  "note": "Fireship-style: explain ONE CS concept visually in 60s. Not problem-solving — concept revelation.",
+  "days": [
+    {
+      "day": 1,
+      "concept": "Big O Notation",
+      "hook": "Why your code gets slow — and how to measure it",
+      "search_query": "big O notation explained visually shorts",
+      "manim_angle": "animate O(1) vs O(n) vs O(n²) growth curves"
+    },
+    {
+      "day": 2,
+      "concept": "Binary Search",
+      "hook": "Why searching a sorted list never takes more than 30 steps — even in a billion items",
+      "search_query": "binary search algorithm explained shorts",
+      "manim_angle": "halving animation, log₂ steps visualized"
+    },
+    {
+      "day": 3,
+      "concept": "How Computers Store Numbers",
+      "hook": "There are only 10 types of people: those who understand binary and those who don't",
+      "search_query": "binary numbers explained simply shorts",
+      "manim_angle": "decimal → binary conversion, bits flipping"
+    },
+    {
+      "day": 4,
+      "concept": "The Stack vs The Heap",
+      "hook": "Every time you call a function, something scary happens in memory",
+      "search_query": "stack heap memory explained shorts",
+      "manim_angle": "stack frames growing/shrinking, heap blocks allocating"
+    },
+    {
+      "day": 5,
+      "concept": "Recursion",
+      "hook": "A function that calls itself — and why that's actually elegant",
+      "search_query": "recursion explained visually shorts",
+      "manim_angle": "call stack tree building for fibonacci"
+    },
+    {
+      "day": 6,
+      "concept": "Arrays vs Linked Lists",
+      "hook": "Why Python lists aren't really lists",
+      "search_query": "array vs linked list difference shorts",
+      "manim_angle": "contiguous memory vs pointer chain, insertion comparison"
+    },
+    {
+      "day": 7,
+      "concept": "Hash Maps",
+      "hook": "How Python dictionaries find any key instantly — O(1) explained",
+      "search_query": "hash map hash table explained shorts",
+      "manim_angle": "hash function → bucket → collision resolution"
+    },
+    {
+      "day": 8,
+      "concept": "Binary Trees",
+      "hook": "The data structure that powers every database, every file system",
+      "search_query": "binary tree explained visually shorts",
+      "manim_angle": "tree construction, in/pre/post-order traversal paths"
+    },
+    {
+      "day": 9,
+      "concept": "Heaps & Priority Queues",
+      "hook": "How your OS decides which process runs next",
+      "search_query": "heap priority queue explained shorts",
+      "manim_angle": "heapify animation, min-heap insert/extract"
+    },
+    {
+      "day": 10,
+      "concept": "Graphs",
+      "hook": "Facebook, Google Maps, the internet — all just graphs",
+      "search_query": "graph data structure explained shorts",
+      "manim_angle": "nodes + edges forming, adjacency matrix vs list"
+    },
+    {
+      "day": 11,
+      "concept": "BFS vs DFS",
+      "hook": "Two ways to explore a maze — and when each one wins",
+      "search_query": "BFS DFS graph traversal explained shorts",
+      "manim_angle": "maze with BFS frontier expanding, DFS going deep first"
+    },
+    {
+      "day": 12,
+      "concept": "Merge Sort",
+      "hook": "Divide and conquer: why splitting a problem makes it easier",
+      "search_query": "merge sort explained visually shorts",
+      "manim_angle": "recursive split → merge animation with bars"
+    },
+    {
+      "day": 13,
+      "concept": "Dynamic Programming",
+      "hook": "The algorithm technique that makes the impossible O(n)",
+      "search_query": "dynamic programming explained simply shorts",
+      "manim_angle": "fibonacci memoization table filling, subproblem reuse"
+    },
+    {
+      "day": 14,
+      "concept": "Two Pointers",
+      "hook": "The trick that turns O(n²) into O(n) — and most devs miss it",
+      "search_query": "two pointers technique explained shorts",
+      "manim_angle": "two pointers converging on sorted array, comparisons highlighted"
+    },
+    {
+      "day": 15,
+      "concept": "Dijkstra's Algorithm",
+      "hook": "How Google Maps finds the fastest route in milliseconds",
+      "search_query": "dijkstra algorithm shortest path explained shorts",
+      "manim_angle": "weighted graph, distance table updating step by step"
+    },
+    {
+      "day": 16,
+      "concept": "How Git Works",
+      "hook": "Git isn't storing files — it's storing snapshots of your entire project",
+      "search_query": "how git works internally explained shorts",
+      "manim_angle": "commit DAG forming, blob/tree/commit objects"
+    },
+    {
+      "day": 17,
+      "concept": "Docker & Containers",
+      "hook": "Why 'it works on my machine' became a solved problem",
+      "search_query": "docker containers vs VMs explained shorts",
+      "manim_angle": "VM vs container layer diagram, namespace isolation"
+    },
+    {
+      "day": 18,
+      "concept": "Kubernetes",
+      "hook": "How Netflix runs a million containers without a single person managing them",
+      "search_query": "kubernetes explained simply shorts",
+      "manim_angle": "pods on nodes, scheduler assigning, self-healing restart"
+    },
+    {
+      "day": 19,
+      "concept": "How Databases Store Data",
+      "hook": "The B-tree: why your SQL query is fast even on 100 million rows",
+      "search_query": "database index B-tree explained shorts",
+      "manim_angle": "B-tree node splits, index lookup vs full table scan"
+    },
+    {
+      "day": 20,
+      "concept": "Redis",
+      "hook": "Why putting your database in RAM makes everything 100x faster",
+      "search_query": "redis cache explained simply shorts",
+      "manim_angle": "RAM vs disk speed, cache hit vs miss flow"
+    },
+    {
+      "day": 21,
+      "concept": "Kafka & Message Queues",
+      "hook": "How Uber processes 1 million events per second without losing one",
+      "search_query": "kafka message queue explained shorts",
+      "manim_angle": "producer → topic → consumer group flow, offset tracking"
+    },
+    {
+      "day": 22,
+      "concept": "REST vs GraphQL vs gRPC",
+      "hook": "Three ways to talk between servers — and why they all still exist",
+      "search_query": "REST GraphQL gRPC difference explained shorts",
+      "manim_angle": "request/response flow comparison for each, payload size"
+    },
+    {
+      "day": 23,
+      "concept": "How the Internet Works",
+      "hook": "What actually happens in the 50ms between you pressing Enter and a page loading",
+      "search_query": "how internet works TCP IP explained shorts",
+      "manim_angle": "DNS lookup → TCP handshake → HTTP request journey"
+    },
+    {
+      "day": 24,
+      "concept": "Consistent Hashing",
+      "hook": "How Discord routes millions of users to the right server without reshuffling everything",
+      "search_query": "consistent hashing explained shorts",
+      "manim_angle": "hash ring, virtual nodes, server added/removed impact"
+    },
+    {
+      "day": 25,
+      "concept": "CAP Theorem",
+      "hook": "The law that says distributed systems can only have 2 of 3 guarantees",
+      "search_query": "CAP theorem explained simply shorts",
+      "manim_angle": "triangle diagram, partition scenario choosing C vs A"
+    },
+    {
+      "day": 26,
+      "concept": "SQL Indexes",
+      "hook": "One line that makes your slow query 1000x faster",
+      "search_query": "SQL index explained visually shorts",
+      "manim_angle": "full table scan vs index lookup, CREATE INDEX effect"
+    },
+    {
+      "day": 27,
+      "concept": "Garbage Collection",
+      "hook": "Who cleans up your memory — and why it sometimes freezes your app",
+      "search_query": "garbage collection explained programming shorts",
+      "manim_angle": "mark-and-sweep, reference counting, GC pause"
+    },
+    {
+      "day": 28,
+      "concept": "Concurrency vs Parallelism",
+      "hook": "Doing many things vs doing many things at the same time — not the same",
+      "search_query": "concurrency vs parallelism explained shorts",
+      "manim_angle": "single CPU context switching vs multi-core true parallel"
+    },
+    {
+      "day": 29,
+      "concept": "Why Python is Slow",
+      "hook": "The GIL: why Python can't truly use multiple CPU cores",
+      "search_query": "python GIL slow explained shorts",
+      "manim_angle": "GIL lock visualization, thread contention, async workaround"
+    },
+    {
+      "day": 30,
+      "concept": "WebSockets vs HTTP",
+      "hook": "Why your chat app can't use regular HTTP — and what WebSockets solve",
+      "search_query": "websocket vs HTTP explained shorts",
+      "manim_angle": "polling vs persistent connection, handshake upgrade"
+    }
+  ]
+}

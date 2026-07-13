@@ -1,0 +1,218 @@
+{
+  "channel": "ai",
+  "channel_name": "Saraswati",
+  "style": "concept-explanation",
+  "note": "Explain ONE AI/ML concept visually in 60s. Build from foundations up. Progressive: each week builds on the last.",
+  "days": [
+    {
+      "day": 1,
+      "concept": "What is a Neural Network",
+      "hook": "Your brain has 86 billion neurons. We built a digital imitation — and it learned to beat us",
+      "search_query": "neural network explained simply shorts",
+      "manim_angle": "neurons → layers → output, weights as arrows thickness"
+    },
+    {
+      "day": 2,
+      "concept": "Gradient Descent",
+      "hook": "How a machine learns: roll downhill until you can't go lower",
+      "search_query": "gradient descent explained visually shorts",
+      "manim_angle": "loss landscape bowl, ball rolling to minimum, learning rate steps"
+    },
+    {
+      "day": 3,
+      "concept": "Backpropagation",
+      "hook": "The algorithm that taught every AI in existence — in one backward pass",
+      "search_query": "backpropagation explained simply shorts",
+      "manim_angle": "chain rule error flowing backward through layers"
+    },
+    {
+      "day": 4,
+      "concept": "Overfitting vs Underfitting",
+      "hook": "The ML model that memorised the answers — and failed every real test",
+      "search_query": "overfitting underfitting machine learning shorts",
+      "manim_angle": "scatter plot + fit curves: underfit line, overfit wiggly, goldilocks"
+    },
+    {
+      "day": 5,
+      "concept": "Activation Functions",
+      "hook": "Why ReLU replaced sigmoid — and why it matters more than you think",
+      "search_query": "activation function ReLU sigmoid explained shorts",
+      "manim_angle": "sigmoid vs ReLU curves, vanishing gradient on sigmoid"
+    },
+    {
+      "day": 6,
+      "concept": "Loss Functions",
+      "hook": "The number your AI is obsessed with minimising — and why it defines everything",
+      "search_query": "loss function machine learning explained shorts",
+      "manim_angle": "MSE vs cross-entropy, prediction vs actual distance"
+    },
+    {
+      "day": 7,
+      "concept": "Train / Val / Test Split",
+      "hook": "Why you can't use test data during training — ever",
+      "search_query": "train test validation split explained shorts",
+      "manim_angle": "dataset splitting visualization, leakage scenario"
+    },
+    {
+      "day": 8,
+      "concept": "Convolutional Neural Networks",
+      "hook": "How computers learned to see — by sliding a tiny window across every image",
+      "search_query": "CNN convolutional neural network explained shorts",
+      "manim_angle": "kernel sliding over image, feature map activation"
+    },
+    {
+      "day": 9,
+      "concept": "Recurrent Neural Networks",
+      "hook": "The network with memory — and why it was the best we had before transformers",
+      "search_query": "RNN recurrent neural network explained shorts",
+      "manim_angle": "hidden state passing through time steps"
+    },
+    {
+      "day": 10,
+      "concept": "The Vanishing Gradient Problem",
+      "hook": "Why deep networks stopped learning — and how LSTMs fixed it",
+      "search_query": "vanishing gradient problem LSTM explained shorts",
+      "manim_angle": "gradient shrinking through layers, LSTM gate preserving it"
+    },
+    {
+      "day": 11,
+      "concept": "Word Embeddings",
+      "hook": "King − Man + Woman = Queen. How words became vectors",
+      "search_query": "word embeddings word2vec explained shorts",
+      "manim_angle": "words in vector space, king-man+woman=queen vector arithmetic"
+    },
+    {
+      "day": 12,
+      "concept": "The Attention Mechanism",
+      "hook": "The idea that replaced RNNs entirely — and powers every LLM today",
+      "search_query": "attention mechanism explained simply shorts",
+      "manim_angle": "query/key/value dot product, attention weights as heatmap"
+    },
+    {
+      "day": 13,
+      "concept": "Self-Attention",
+      "hook": "How a word knows which other words to pay attention to — without being told",
+      "search_query": "self attention transformer explained shorts",
+      "manim_angle": "token attending to other tokens, attention matrix visualization"
+    },
+    {
+      "day": 14,
+      "concept": "The Transformer Architecture",
+      "hook": "The architecture behind GPT, BERT, Gemini, Claude — all of them",
+      "search_query": "transformer architecture explained visually shorts",
+      "manim_angle": "encoder-decoder blocks, multi-head attention, feed-forward"
+    },
+    {
+      "day": 15,
+      "concept": "Tokenization",
+      "hook": "LLMs don't read words. They read chunks. And that changes everything",
+      "search_query": "tokenization LLM how it works shorts",
+      "manim_angle": "text → BPE tokens, 'Kubernetes' split into pieces"
+    },
+    {
+      "day": 16,
+      "concept": "How GPT Works",
+      "hook": "Predicting the next word, over and over — until it writes a novel",
+      "search_query": "how GPT works explained simply shorts",
+      "manim_angle": "autoregressive generation, token probabilities, beam search"
+    },
+    {
+      "day": 17,
+      "concept": "Positional Encoding",
+      "hook": "Transformers don't know word order — so we had to tell them",
+      "search_query": "positional encoding transformer explained shorts",
+      "manim_angle": "sine/cosine waves at different frequencies per position"
+    },
+    {
+      "day": 18,
+      "concept": "Prompt Engineering",
+      "hook": "Why 'think step by step' makes an AI 30% more accurate",
+      "search_query": "prompt engineering explained shorts",
+      "manim_angle": "same question, different prompts, different output quality"
+    },
+    {
+      "day": 19,
+      "concept": "In-Context Learning",
+      "hook": "You can teach an LLM a new task with just 3 examples — no retraining",
+      "search_query": "in context learning few shot explained shorts",
+      "manim_angle": "few-shot examples in prompt → pattern recognition"
+    },
+    {
+      "day": 20,
+      "concept": "Fine-Tuning",
+      "hook": "Taking a general model and specialising it — without starting from scratch",
+      "search_query": "fine tuning LLM explained simply shorts",
+      "manim_angle": "pretrained weights → small dataset → shifted weights"
+    },
+    {
+      "day": 21,
+      "concept": "RAG — Retrieval Augmented Generation",
+      "hook": "How to give an LLM a memory it wasn't trained with",
+      "search_query": "RAG retrieval augmented generation explained shorts",
+      "manim_angle": "query → vector search → context injected → grounded answer"
+    },
+    {
+      "day": 22,
+      "concept": "Vector Databases",
+      "hook": "The database that finds meaning, not just exact matches",
+      "search_query": "vector database embedding search explained shorts",
+      "manim_angle": "embeddings in space, cosine similarity, nearest neighbour search"
+    },
+    {
+      "day": 23,
+      "concept": "Fine-Tuning vs RAG",
+      "hook": "Two ways to make an LLM smarter — and why choosing wrong costs you",
+      "search_query": "fine tuning vs RAG when to use shorts",
+      "manim_angle": "decision tree: static knowledge → fine-tune, live data → RAG"
+    },
+    {
+      "day": 24,
+      "concept": "RLHF",
+      "hook": "How ChatGPT learned to be helpful — by being rated by humans",
+      "search_query": "RLHF reinforcement learning human feedback explained shorts",
+      "manim_angle": "reward model training, PPO policy update loop"
+    },
+    {
+      "day": 25,
+      "concept": "AI Agents",
+      "hook": "An LLM that can use tools, search the web, write code, and loop",
+      "search_query": "AI agent explained simply shorts",
+      "manim_angle": "think → act → observe loop, tool call chain"
+    },
+    {
+      "day": 26,
+      "concept": "Diffusion Models",
+      "hook": "How Stable Diffusion generates images: add noise, then learn to reverse it",
+      "search_query": "diffusion model image generation explained shorts",
+      "manim_angle": "image → progressive noise → reverse denoising steps"
+    },
+    {
+      "day": 27,
+      "concept": "Temperature & Sampling",
+      "hook": "The one number that controls whether your AI is creative or boring",
+      "search_query": "LLM temperature sampling explained shorts",
+      "manim_angle": "token probability distribution, temperature scaling effect"
+    },
+    {
+      "day": 28,
+      "concept": "Mixture of Experts",
+      "hook": "How GPT-4 is probably 8 smaller models pretending to be one big one",
+      "search_query": "mixture of experts MoE LLM explained shorts",
+      "manim_angle": "gating network routing token to expert subset"
+    },
+    {
+      "day": 29,
+      "concept": "The Alignment Problem",
+      "hook": "Teaching an AI what we want — when we can barely say what we want ourselves",
+      "search_query": "AI alignment problem explained simply shorts",
+      "manim_angle": "reward hacking example, specification gaming"
+    },
+    {
+      "day": 30,
+      "concept": "MCP — Model Context Protocol",
+      "hook": "The USB-C of AI: one standard so any model can use any tool",
+      "search_query": "MCP model context protocol explained shorts",
+      "manim_angle": "host → MCP server → tool calls, standardised protocol diagram"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 {
-  "day": 2,
+  "day": 4,
   "phase": "ai",
-  "started": "2026-07-10"
+  "started": "2026-07-10",
+  "concept": "Overfitting vs Underfitting",
+  "hook": "The ML model that memorised the answers \u2014 and failed every real test",
+  "search_query": "overfitting underfitting machine learning shorts",
+  "manim_angle": "scatter plot + fit curves: underfit line, overfit wiggly, goldilocks"
 }

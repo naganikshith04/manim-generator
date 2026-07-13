@@ -253,91 +253,183 @@ class ProblemScorer:
 
 
 class ProblemGenerator:
-    """Generate new problems using AI"""
-    
+    """Generate new problems / concept scripts via Claude Bedrock."""
+
     def __init__(self):
         try:
-            genai.configure(api_key=settings.GOOGLE_API_KEY)
-            self.model = genai.GenerativeModel('gemini-3-flash-preview')
+            import boto3
+            self._bedrock = boto3.client(
+                service_name="bedrock-runtime",
+                region_name=getattr(settings, "AWS_REGION", "us-east-1"),
+            )
+            self._model = getattr(
+                settings, "BEDROCK_MODEL_ID",
+                "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+            )
             self.available = True
         except Exception as e:
-            logger.warning(f"AI generation not available: {e}")
+            logger.warning(f"Bedrock not available: {e}")
             self.available = False
     
-    def generate_problems(self, count: int = 10, category: str = None) -> List[Dict]:
-        """Generate new problems using AI"""
+    def generate_problems(self, count: int = 10, category: str = None,
+                           trending_hooks: List[str] = None,
+                           concept: str = None,
+                           channel: str = "math") -> List[Dict]:
+        """Generate new problems / concept scripts using AI.
+
+        Args:
+            count:          Number of candidates to generate.
+            category:       Category filter (math) or concept label (cs/ai).
+            trending_hooks: Real viral YouTube title strings to inspire content.
+            concept:        Specific concept to explain (cs/ai channels only).
+            channel:        "math" | "cs" | "ai" — changes prompt style entirely.
+        """
         if not self.available:
             logger.error("AI generation not available. Check GOOGLE_API_KEY.")
             return []
-        
-        category_filter = f" in the '{category}' category" if category else ""
-        
-        prompt = f"""Generate {count} math problems perfect for 60-second YouTube Shorts{category_filter}.
 
-Requirements for EACH problem:
-1. Surprising "aha!" moment or counterintuitive result
-2. Highly visual (shapes, patterns, transformations)
-3. Solution explainable in 45-60 seconds
-4. High school level or below (accessible)
-5. Makes viewers want to share
+        # ── Trending hooks section ────────────────────────────────────────────
+        hooks_section = ""
+        if trending_hooks:
+            # Split into concept-specific vs style examples if available
+            # trending_hooks = concept_titles + style_titles (passed from pipeline)
+            mid = min(5, len(trending_hooks) // 2) if len(trending_hooks) > 6 else len(trending_hooks)
+            concept_ex = trending_hooks[:mid]
+            style_ex   = trending_hooks[mid:]
+
+            concept_block = "\n".join(f"  • {h}" for h in concept_ex) if concept_ex else ""
+            style_block   = "\n".join(f"  • {h}" for h in style_ex[:5]) if style_ex else ""
+
+            hooks_section = f"""
+TREND DATA — real YouTube Shorts performing well right now:
+
+Concept-specific titles (what people search & click for this topic):
+{concept_block if concept_block else "  (none found)"}
+
+Hook style from top-performing channels (copy the FORMAT, not the content):
+{style_block if style_block else "  (none found)"}
+
+Rules:
+- Do NOT copy these titles verbatim
+- Borrow the QUESTION FORMAT and SURPRISE ANGLE
+- Apply them to the specific concept/problem you're generating
+
+Our channel data shows:
+- Question titles ("Why does X?", "Can you solve X?") get 19% more views
+- 48–61 second sweet spot
+- Counterintuitive surprises drive the most shares
+"""
+
+        # ── Channel-specific prompts ──────────────────────────────────────────
+        if channel in ("cs", "ai") and concept:
+            prompt = self._concept_explanation_prompt(
+                count, concept, category, hooks_section, channel
+            )
+        else:
+            prompt = self._math_problem_prompt(
+                count, category, hooks_section
+            )
+
+        return self._call_gemini(prompt)
+
+    def _math_problem_prompt(self, count: int, category: str, hooks_section: str) -> str:
+        category_filter = f" in the '{category}' category" if category else ""
+        return f"""Generate {count} math problems perfect for 60-second YouTube Shorts{category_filter}.
+{hooks_section}
+PROVEN PATTERNS from our channel (use these):
+- Question-format titles: "Why does X happen?" / "Can you solve X?"
+- Counterintuitive results that make viewers say "wait, what?!"
+- Visual proof style: show don't tell
+- 48–61 second sweet spot
 
 For each problem, provide:
 - id: (format: category_###)
-- title: (catchy, engaging)
-- category: (geometry/probability/number_theory/combinatorics/logic_puzzles/algebra/physics/chemistry/dsa/linear_algebra)
+- title: (question-format, catchy, NO "Day X/30" prefix)
+- category: (geometry/probability/number_theory/combinatorics/logic_puzzles/algebra)
 - difficulty: (easy/medium)
-- problem_statement: (clear, concise)
-- solution_outline: (3-5 key steps as list)
-- why_interesting: (the "wow" factor)
+- problem_statement: (clear, concise, poses the surprise)
+- solution_outline: (3-5 key visual steps as list)
+- why_interesting: (the counterintuitive "wow" factor)
 - visual_elements: (what to animate - list 3-4 items)
-- hook: (engaging first sentence)
-- estimated_duration: (seconds, 40-60)
+- hook: (first spoken sentence — must create curiosity immediately)
+- estimated_duration: (seconds, 48-61)
 
-Return as valid JSON array. Focus on problems that would go viral!"""
+Return as valid JSON array."""
 
+    def _concept_explanation_prompt(self, count: int, concept: str,
+                                     category: str, hooks_section: str,
+                                     channel: str) -> str:
+        channel_context = {
+            "cs": "software engineers and CS students. Think Fireship's 100-Seconds style: explain ONE concept with a surprising real-world angle.",
+            "ai": "AI/ML practitioners and curious learners. Think 3Blue1Brown: visual intuition first, formulas never.",
+        }.get(channel, "curious learners")
+
+        return f"""Generate {count} YouTube Shorts scripts explaining the concept: "{concept}"
+Target audience: {channel_context}
+{hooks_section}
+PROVEN HOOK PATTERNS:
+- "Why [technology] does [surprising thing]" — best retention
+- "The [X] that [unexpected outcome]" 
+- "How [big company] uses [concept] to do [impressive thing]"
+- Direct question: "Can you explain [concept] in 60 seconds?"
+
+For each script, provide exactly this JSON structure:
+- id: (format: {category or channel}_###)
+- title: (question or "Why..." format, under 60 chars, no hashtags)
+- category: ("{category or channel}")
+- difficulty: ("easy" or "medium")
+- problem_statement: (the concept being explained — 1-2 sentences, the surprising angle)
+- solution_outline: (3-5 KEY VISUAL STEPS to explain this concept — what Manim should show)
+- why_interesting: (why this matters / the real-world application or surprising fact)
+- visual_elements: (3-4 specific Manim animations to use)
+- hook: (first spoken sentence — must hook in 3 seconds)
+- estimated_duration: (seconds, 48-61)
+
+Each script must explain ONLY "{concept}" — no other concepts.
+Vary the angle across the {count} variants (different real-world examples, different visual approaches).
+
+Return as valid JSON array."""
+
+    def _call_gemini(self, prompt: str) -> List[Dict]:
+        """Call Claude Bedrock and parse the JSON response."""
+        import re, json as _json
         try:
-            response = self.model.generate_content(prompt)
-            text = response.text.strip()
-            
-            # Extract JSON from markdown code blocks if present
+            body = _json.dumps({
+                "anthropic_version": "bedrock-2023-05-31",
+                "max_tokens": 4000,
+                "temperature": 0.8,
+                "messages": [{"role": "user", "content": prompt}],
+            })
+            resp = self._bedrock.invoke_model(modelId=self._model, body=body)
+            text = _json.loads(resp["body"].read())["content"][0]["text"].strip()
+
             if '```json' in text:
                 text = text.split('```json')[1].split('```')[0].strip()
             elif '```' in text:
                 text = text.split('```')[1].split('```')[0].strip()
-            
-            # Clean up common JSON formatting issues from AI
-            # Remove trailing commas before closing brackets/braces
-            import re
+
             text = re.sub(r',(\s*[}\]])', r'\1', text)
-            
+
             try:
                 problems = json.loads(text)
-            except json.JSONDecodeError as je:
-                logger.error(f"JSON parsing failed: {je}")
-                logger.info("Attempting to fix JSON issues...")
-                
-                # Additional cleanup attempts
-                # Remove comments (if any)
+            except json.JSONDecodeError:
                 text = re.sub(r'//.*?\n', '\n', text)
                 text = re.sub(r'/\*.*?\*/', '', text, flags=re.DOTALL)
-                
-                # Try parsing again
                 try:
                     problems = json.loads(text)
-                except:
-                    logger.error("Could not parse AI response. Try with fewer problems (--generate 5)")
+                except Exception:
+                    logger.error("Could not parse Gemini response as JSON")
                     return []
-            
+
             if not isinstance(problems, list):
-                logger.error("AI response is not a list of problems")
+                logger.error("Gemini response is not a JSON array")
                 return []
-            
-            logger.info(f"✓ Generated {len(problems)} problems with AI")
+
+            logger.info(f"✓ Generated {len(problems)} items")
             return problems
-            
+
         except Exception as e:
-            logger.error(f"Generation failed: {e}")
-            logger.info("Tip: Try with fewer problems (--generate 5 or --generate 10)")
+            logger.error(f"Gemini call failed: {e}")
             return []
 
 
